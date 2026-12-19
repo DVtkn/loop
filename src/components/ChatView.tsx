@@ -316,7 +316,20 @@ export const ChatView: React.FC = () => {
         className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-2 space-y-2.5 no-scrollbar"
       >
         {owlMode === 'solo' ? (
-          aiMessages.map((msg) => {
+          aiMessages.length === 0 ? (
+            <div className="flex flex-col items-center justify-center text-center py-12 px-6 space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center">
+                <Bot className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <div className="space-y-1 max-w-xs">
+                <h3 className="text-base font-bold text-[var(--text)]">ИИ-психолог Сова</h3>
+                <p className="text-xs text-[var(--text-2)] leading-relaxed">
+                  Задайте любой вопрос об отношениях или выберите готовую тему ниже.
+                </p>
+              </div>
+            </div>
+          ) : (
+            aiMessages.map((msg) => {
             if (msg.isError) {
               return (
                 <div
@@ -354,6 +367,31 @@ export const ChatView: React.FC = () => {
               </div>
             );
           })
+          )
+        ) : !isPaired ? (
+          <div className="flex flex-col items-center justify-center text-center py-12 px-6 space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center">
+              <Users className="w-6 h-6" aria-hidden="true" />
+            </div>
+            <div className="space-y-1 max-w-xs">
+              <h3 className="text-base font-bold text-[var(--text)]">Совместный чат пары</h3>
+              <p className="text-xs text-[var(--text-2)] leading-relaxed">
+                Подключите партнёра в Профиле, чтобы общаться здесь вдвоём и звать Сову как медиатора.
+              </p>
+            </div>
+          </div>
+        ) : partnerMessages.length === 0 ? (
+          <div className="flex flex-col items-center justify-center text-center py-12 px-6 space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center">
+              <Heart className="w-6 h-6" aria-hidden="true" />
+            </div>
+            <div className="space-y-1 max-w-xs">
+              <h3 className="text-base font-bold text-[var(--text)]">Напишите {partnerDisplayName}</h3>
+              <p className="text-xs text-[var(--text-2)] leading-relaxed">
+                Это ваш личный чат. В любой момент можно нажать «Позвать Сову», чтобы обсудить тему вместе.
+              </p>
+            </div>
+          </div>
         ) : (
           partnerMessages.map((msg) => {
             const cleanMsgSender = (msg.senderLogin || '').toLowerCase().trim().replace(/^@/, '');
@@ -390,9 +428,9 @@ export const ChatView: React.FC = () => {
           })
         )}
 
-        {isAITyping && owlMode === 'solo' && (
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-[var(--text-2)] p-2.5 bg-[var(--surface)] rounded-2xl w-fit border border-[var(--divider)] animate-pulse shadow-2xs font-normal">
-            <Bot className="w-4 h-4 text-[var(--accent)]" />
+        {isAITyping && (
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-[var(--text-2)] px-3.5 py-2.5 bg-[var(--surface-solid)] rounded-2xl w-fit border border-[var(--divider)] shadow-xs font-medium">
+            <Bot className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
             <span>Сова формулирует бережный ответ...</span>
           </div>
         )}

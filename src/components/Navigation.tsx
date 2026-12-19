@@ -98,62 +98,32 @@ export const Navigation: React.FC<NavigationProps> = ({
     <>
       {/* DESKTOP SLEEK SIDEBAR */}
       {variant !== 'bottom' && (
-        <aside className="hidden md:flex flex-col w-64 apple-glass text-[var(--text)] min-h-screen border-r border-[var(--divider)] shrink-0 sticky top-0 h-screen justify-between z-30 select-none transition-colors">
+        <aside className="hidden md:flex flex-col w-64 bg-[var(--surface-solid)] text-[var(--text)] min-h-screen border-r border-[var(--divider)] shrink-0 sticky top-0 h-screen justify-between z-30 select-none transition-colors">
           
           {/* Brand Header */}
           <div>
-            <div className="p-5 border-b border-[var(--divider)] flex items-center justify-between gap-2">
+            <div className="px-5 py-4 border-b border-[var(--divider)] flex items-center justify-between gap-2">
               <div className="flex items-center gap-3 min-w-0">
                 <LoopLogo size="md" />
                 <div className="min-w-0">
-                  <div className="font-bold text-base tracking-tight text-[var(--text)] whitespace-nowrap">Loop</div>
-                  <p className="text-xs text-[var(--text-2)] font-normal truncate">Гармония пары</p>
+                  <div className="font-extrabold text-base tracking-tight text-[var(--text)] whitespace-nowrap">Loop</div>
+                  <p className="text-[11px] text-[var(--text-3)] font-medium truncate">Пространство пары</p>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => setTheme(theme === 'night' ? 'aurora' : 'night')}
-                className="w-10 h-10 shrink-0 whitespace-nowrap rounded-full bg-[var(--surface-2)] text-[var(--text)] flex items-center justify-center hover:opacity-80 transition-opacity border border-[var(--divider)] active:scale-95 shadow-2xs cursor-pointer"
+                className="w-9 h-9 shrink-0 rounded-full bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center transition-colors border border-[var(--divider)] active:scale-95 cursor-pointer"
                 title="Переключить тему"
                 aria-label="Переключить тему"
               >
-                {theme === 'night' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-[var(--accent)]" />}
+                {theme === 'night' ? <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" /> : <Moon className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />}
               </button>
             </div>
 
-          {/* Current User Card in Sidebar */}
-          <button
-            type="button"
-            onClick={() => handleTabClick('profile')}
-            className="w-[calc(100%-1.5rem)] text-left p-3 mx-3 my-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] cursor-pointer hover:border-[var(--accent)] hover:shadow-xs transition-all group shadow-2xs"
-          >
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-semibold text-[var(--text-2)]">
-                Мой профиль
-              </span>
-              <span className="text-xs font-semibold text-[var(--accent)] group-hover:underline whitespace-nowrap">
-                Кабинет →
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2.5 bg-[var(--surface)] p-2 rounded-xl border border-[var(--divider)] shadow-2xs">
-              <div className="w-8 h-8 rounded-lg bg-[var(--accent)]/10 text-xs flex items-center justify-center font-bold text-[var(--accent)] shrink-0">
-                {currentUser?.name ? currentUser.name[0].toUpperCase() : 'U'}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="text-sm font-semibold text-[var(--text)] truncate">
-                  {currentUser?.name || partner1.name}
-                </div>
-                <div className="text-xs text-[var(--text-2)] font-mono truncate">
-                  @{currentUser?.login || 'user'}
-                </div>
-              </div>
-            </div>
-          </button>
-
           {/* Nav List */}
-          <nav className="px-3 space-y-1.5 mt-2" aria-label="Разделы приложения">
+          <nav className="px-3 space-y-1 mt-4" aria-label="Разделы приложения">
             {navItems.map((item) => {
               const active = isTabActive(item.id);
               const Icon = item.icon;
@@ -163,36 +133,36 @@ export const Navigation: React.FC<NavigationProps> = ({
                   key={item.id}
                   id={`desktop-nav-${item.id}`}
                   onClick={() => handleTabClick(item.id)}
-                  className={`relative w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all group cursor-pointer ${
+                  className={`relative w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-2xl text-sm font-semibold transition-colors group cursor-pointer ${
                     active
                       ? 'text-[var(--accent)]'
-                      : 'text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]/60'
+                      : 'text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]/70'
                   }`}
                 >
                   {/* Sliding animated active indicator */}
                   {active && (
                     <motion.div
                       layoutId="desktopActiveTabIndicator"
-                      className="absolute inset-0 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] shadow-xs"
-                      transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                      className="absolute inset-0 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)]"
+                      transition={{ type: "spring", stiffness: 460, damping: 36 }}
                     />
                   )}
 
                   <div className="relative z-10 flex items-center gap-3 min-w-0">
                     <div
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all ${
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                         active
-                          ? 'bg-gradient-to-tr from-[var(--accent)] to-[var(--accent-hover)] text-white shadow-xs shadow-[var(--accent-glow)]'
-                          : 'bg-[var(--surface-2)] text-[var(--text-2)] group-hover:text-[var(--text)] border border-[var(--divider)]'
+                          ? 'bg-[var(--accent)] text-white shadow-xs'
+                          : 'bg-[var(--surface-2)] text-[var(--text-2)] group-hover:text-[var(--text)]'
                       }`}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <span className="font-semibold whitespace-nowrap truncate">{item.label}</span>
                   </div>
 
                   {item.badge !== undefined && item.badge > 0 && (
-                    <span className="relative z-10 px-2 py-0.5 text-xs font-semibold tabular-nums rounded-full bg-[var(--accent)] text-white shadow-xs shrink-0">
+                    <span className="relative z-10 px-2 py-0.5 text-[11px] font-bold tabular-nums rounded-full bg-[var(--accent)] text-white shrink-0">
                       {item.badge > 99 ? '99+' : item.badge}
                     </span>
                   )}

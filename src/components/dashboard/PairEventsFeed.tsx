@@ -47,7 +47,7 @@ export const PairEventsFeed: React.FC<PairEventsFeedProps> = ({
     <div className="space-y-4">
       {/* 1. Feed / Recent Event */}
       <section className="space-y-2">
-        <div className="p-4 sm:p-5 rounded-[28px] bg-[var(--surface-solid)] border border-[var(--card-border)] shadow-[var(--card-shadow)] space-y-3">
+        <div className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-lg bg-[var(--surface-2)] text-[var(--accent)] flex items-center justify-center">
@@ -97,7 +97,7 @@ export const PairEventsFeed: React.FC<PairEventsFeedProps> = ({
           triggerHaptic('light');
           onOpenSchedule();
         }}
-        className="p-4 rounded-[28px] bg-[var(--surface-solid)] border border-[var(--card-border)] shadow-[var(--card-shadow)] hover:border-sky-500/40 flex items-center justify-between gap-3 transition-all cursor-pointer group select-none"
+        className="p-4 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:border-blue-500/40 hover:shadow-[var(--card-shadow-hover)] flex items-center justify-between gap-3 transition-all cursor-pointer group select-none"
       >
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-2xl bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">

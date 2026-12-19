@@ -243,11 +243,8 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
     <section
       id="block-1-partner-status"
       onClick={onOpenDetails}
-      className="p-4 sm:p-5 rounded-[28px] bg-gradient-to-br from-[var(--surface-solid)] via-[var(--surface-solid)] to-[var(--surface-blush)]/50 border border-[var(--card-border)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-3 transition-all cursor-pointer group select-none relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] hover:border-[var(--accent)]/35 flex flex-col gap-3 transition-all cursor-pointer group select-none relative overflow-hidden"
     >
-      {/* Background Radiant Romance Glow */}
-      <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-[var(--accent)]/15 via-rose-400/8 to-transparent rounded-full blur-2xl pointer-events-none" />
-
       {/* Row 1: Header with Avatars, Names, Online Status and Chevron */}
       <div className="flex items-center justify-between gap-3 w-full z-10">
         <div className="flex items-center gap-3 min-w-0">
@@ -274,9 +271,9 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
               )}
             </div>
 
-            {/* Connected Love Bridge Icon with Radiant Glow */}
-            <div className="relative -mx-2 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-[var(--surface-solid)] shadow-xs border border-[var(--accent)]/30 text-[var(--accent)] shadow-[0_0_12px_rgba(255,46,99,0.25)]">
-              <Heart className="w-3.5 h-3.5 fill-[var(--accent)] animate-pulse" />
+            {/* Connected Love Bridge Icon */}
+            <div className="relative -mx-2 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--accent)] shadow-xs">
+              <Heart className="w-3.5 h-3.5 fill-[var(--accent)]" aria-hidden="true" />
             </div>
 
             {/* Partner Avatar with Online Indicator */}
@@ -284,7 +281,7 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
               <ColoredAvatar avatar={safeOtherPartner.avatar || 'heart'} name={partnerName} size="md" />
               <span
                 className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full ring-2 ring-[var(--surface-solid)] ${
-                  partnerStatusInfo.isOnline ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse' : 'bg-zinc-400'
+                  partnerStatusInfo.isOnline ? 'bg-emerald-500' : 'bg-zinc-400'
                 }`}
               />
             </div>
@@ -293,25 +290,24 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
           {/* Partner Name & Online Indicator */}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="font-black text-base sm:text-lg text-[var(--text)] tracking-tight truncate">
+              <span className="font-bold text-base sm:text-lg text-[var(--text)] tracking-tight truncate">
                 {partnerName}
               </span>
-              <span className="inline-flex items-center gap-1 text-xs font-bold shrink-0">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold shrink-0">
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${
-                    partnerStatusInfo.isOnline ? 'bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.7)]' : 'bg-zinc-400'
+                    partnerStatusInfo.isOnline ? 'bg-emerald-500' : 'bg-zinc-400'
                   }`}
                 />
-                <span className={partnerStatusInfo.isOnline ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-[var(--text-3)]'}>
+                <span className={partnerStatusInfo.isOnline ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-[var(--text-3)]'}>
                   {partnerStatusInfo.statusText}
                 </span>
               </span>
             </div>
 
             {formattedDays ? (
-              <p className="text-xs text-[var(--text-2)] font-semibold mt-0.5 flex items-center gap-1">
-                <span className="text-[var(--accent)]">✨</span>
-                <span>{formattedDays}</span>
+              <p className="text-xs text-[var(--text-2)] font-medium mt-0.5">
+                {formattedDays}
               </p>
             ) : (
               <button

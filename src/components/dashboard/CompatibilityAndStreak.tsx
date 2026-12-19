@@ -50,11 +50,11 @@ export const CompatibilityAndStreak: React.FC<CompatibilityAndStreakProps> = ({
               onOpenTests();
             }
           }}
-          className="p-3.5 sm:p-4 rounded-[24px] bg-gradient-to-br from-[var(--surface-solid)] to-purple-500/5 dark:to-purple-950/20 border border-purple-500/15 hover:border-purple-500/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex items-center justify-between gap-2 transition-all cursor-pointer text-left group select-none relative overflow-hidden"
+          className="p-3.5 sm:p-4 rounded-[24px] bg-gradient-to-br from-white via-fuchsia-50/85 to-purple-100/75 dark:from-[var(--surface-solid)] dark:via-purple-950/35 dark:to-fuchsia-950/30 border border-purple-300/60 dark:border-purple-500/35 hover:border-purple-500/70 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex items-center justify-between gap-2 transition-all cursor-pointer text-left group select-none relative overflow-hidden"
           title={hasCompatibilityData ? 'Перейти в Паспорт пары' : 'Пройти первый тест для расчёта совместимости'}
         >
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-violet-600 via-fuchsia-500 to-rose-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-fuchsia-500/30 group-hover:scale-105 transition-transform">
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -83,15 +83,15 @@ export const CompatibilityAndStreak: React.FC<CompatibilityAndStreakProps> = ({
             triggerHaptic('selection');
             setShowStreakModal(true);
           }}
-          className="p-3.5 sm:p-4 rounded-[24px] bg-gradient-to-br from-[var(--surface-solid)] to-amber-500/5 dark:to-amber-950/20 border border-amber-500/15 hover:border-amber-500/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex items-center justify-between gap-2 transition-all text-left select-none cursor-pointer group relative overflow-hidden"
+          className="p-3.5 sm:p-4 rounded-[24px] bg-gradient-to-br from-white via-amber-50/90 to-orange-100/75 dark:from-[var(--surface-solid)] dark:via-amber-950/35 dark:to-orange-950/30 border border-amber-300/65 dark:border-amber-500/35 hover:border-orange-500/70 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex items-center justify-between gap-2 transition-all text-left select-none cursor-pointer group relative overflow-hidden"
           title="Узнать о стрике пары"
         >
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <div
-              className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 shadow-xs ${
+              className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 shadow-md ${
                 streakDaysCount > 0
-                  ? 'bg-gradient-to-tr from-amber-500 to-orange-500 text-white'
-                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400'
+                  ? 'bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-500 text-white shadow-orange-500/30'
+                  : 'bg-amber-100/80 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 shadow-none'
               }`}
             >
               <Flame className={`w-4 h-4 ${streakDaysCount > 0 ? 'fill-white animate-pulse' : ''}`} />

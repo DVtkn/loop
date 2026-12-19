@@ -21,7 +21,7 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Книга заботы пары',
     description: 'Сохраните любимые цветы, маленькие хотелки и вишлист — партнёр всегда будет знать, чем вас порадовать.',
     cta: 'Открыть Книгу заботы',
-    iconBg: 'bg-rose-500/14 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400',
+    iconBg: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-md shadow-rose-500/30',
     accentText: 'text-rose-600 dark:text-rose-400',
     icon: Flower2,
     action: 'care',
@@ -32,7 +32,7 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Рулетка честного быта',
     description: 'Не можете решить, кто моет посуду или готовит ужин? Крутите рулетку и решайте быт весело.',
     cta: 'Крутить рулетку',
-    iconBg: 'bg-amber-500/15 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400',
+    iconBg: 'bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-orange-500/30',
     accentText: 'text-amber-600 dark:text-amber-400',
     icon: Dices,
     action: 'roulette',
@@ -43,7 +43,7 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Капсулы времени',
     description: 'Напишите письмо или обещание друг другу, которое откроется только в важную дату.',
     cta: 'Создать капсулу',
-    iconBg: 'bg-violet-500/14 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400',
+    iconBg: 'bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-md shadow-violet-500/30',
     accentText: 'text-violet-600 dark:text-violet-400',
     icon: Clock,
     action: 'capsules',
@@ -54,7 +54,7 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Deep Talk карточки',
     description: 'Глубокие вопросы для сближения без телефонов — с подсказкой, как лучше обсудить и отправить в чат.',
     cta: 'Вытянуть карточку',
-    iconBg: 'bg-purple-500/14 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400',
+    iconBg: 'bg-gradient-to-br from-fuchsia-500 to-purple-600 text-white shadow-md shadow-fuchsia-500/30',
     accentText: 'text-purple-600 dark:text-purple-400',
     icon: MessageCircleHeart,
     action: 'deeptalk',
@@ -65,7 +65,7 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Сова в общем чате',
     description: 'Переключите чат в режим «Вместе» и нажмите «Позвать Сову» — ИИ бережно поможет договориться.',
     cta: 'Открыть чат пары',
-    iconBg: 'bg-emerald-500/14 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400',
+    iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/30',
     accentText: 'text-emerald-600 dark:text-emerald-400',
     icon: Bot,
     action: 'owl_together',
@@ -76,7 +76,7 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Поиск общего времени',
     description: 'Добавьте дела на день — Loop сам найдёт свободные окна, когда вы оба можете провести вечер вместе.',
     cta: 'Открыть расписание',
-    iconBg: 'bg-blue-500/14 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400',
+    iconBg: 'bg-gradient-to-br from-blue-500 to-cyan-600 text-white shadow-md shadow-blue-500/30',
     accentText: 'text-blue-600 dark:text-blue-400',
     icon: Calendar,
     action: 'schedule',
@@ -105,7 +105,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ onAction }) => {
         triggerHaptic('selection');
         onAction(feature.action);
       }}
-      className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-white via-[#FFF7F5] to-[#FFF0F6] dark:from-[var(--surface-solid)] dark:via-rose-950/20 dark:to-purple-950/25 border border-[var(--surface-blush-border)] hover:border-[var(--accent)]/60 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
     >
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">

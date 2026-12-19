@@ -150,10 +150,10 @@ export const Navigation: React.FC<NavigationProps> = ({
 
                   <div className="relative z-10 flex items-center gap-3 min-w-0">
                     <div
-                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all ${
                         active
-                          ? 'bg-[var(--accent)] text-white shadow-xs'
-                          : 'bg-[var(--surface-2)] text-[var(--text-2)] group-hover:text-[var(--text)]'
+                          ? 'bg-gradient-to-br from-[#FF2A66] to-[#FF6238] text-white shadow-sm shadow-[var(--accent-glow)]'
+                          : 'bg-[var(--surface-2)] text-[var(--text-2)] group-hover:text-[var(--accent)]'
                       }`}
                     >
                       <Icon className="w-4 h-4" aria-hidden="true" />
@@ -240,7 +240,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                   {active && (
                     <motion.div
                       layoutId="mobileActiveTab"
-                      className="absolute inset-x-1 inset-y-1 rounded-2xl bg-[var(--surface-blush)] border border-[var(--accent)]/20 shadow-2xs -z-10"
+                      className="absolute inset-x-1 inset-y-1 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] shadow-xs -z-10"
                       transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                     />
                   )}

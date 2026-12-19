@@ -80,7 +80,7 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
       <section
         id="block-daily-question"
         onClick={handleOpen}
-        className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none"
+        className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-white via-[#FFF2F5] to-[#FFEFE6] dark:from-[var(--surface-solid)] dark:via-rose-950/25 dark:to-orange-950/20 border border-[var(--surface-blush-border)] hover:border-[var(--accent)]/60 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none"
       >
         {/* Card Header Badge */}
         <div className="flex items-center justify-between gap-2">

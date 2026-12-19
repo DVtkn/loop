@@ -40,88 +40,88 @@
   --font-main: var(--font-manrope);
 }
 
-/* Vibrant Warm Editorial Palette (UI/UX Pro Max — rich, saturated, high-contrast, zero neon slop) */
+/* Vibrant Saturated Warm Palette — bright, juicy, high-contrast, crisp */
 :root, [data-theme="aurora"] {
-  --bg: #F7F5F0;
-  --bg-subtle: #EFECE5;
-  --surface: rgba(255, 255, 255, 0.97);
+  --bg: #FFF5F2;
+  --bg-subtle: #FFE8E2;
+  --surface: rgba(255, 255, 255, 0.96);
   --surface-solid: #FFFFFF;
-  --surface-2: #F2EFE9;
-  --surface-hover: #ECE8E0;
-  --surface-3: #E6E1D8;
-  --surface-blush: #FFF0F3;
-  --surface-blush-border: rgba(230, 57, 86, 0.22);
-  --text: #16161A;
-  --text-2: #4A4A55;
-  --text-secondary: #4A4A55;
-  --text-3: #7E7E8A;
-  --divider: rgba(22, 22, 26, 0.09);
-  --divider-subtle: rgba(22, 22, 26, 0.05);
-  --accent: #E63956;
-  --accent-rgb: 230, 57, 86;
-  --accent-hover: #CE2A47;
-  --accent-dark: #B31F3A;
-  --accent-light: rgba(230, 57, 86, 0.11);
-  --accent-blush: #FFF0F3;
-  --accent-glow: rgba(230, 57, 86, 0.22);
-  --accent-gradient: linear-gradient(180deg, #EE4461 0%, #D92E4C 100%);
-  --accent-gradient-warm: linear-gradient(135deg, #E63956 0%, #F45B69 100%);
-  --accent-gradient-purple: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
-  --accent-gradient-gold: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
-  --accent-2: #F45B69;
-  --accent-3: #10B981;
+  --surface-2: #FFF0EC;
+  --surface-hover: #FFE3DC;
+  --surface-3: #FFD5CA;
+  --surface-blush: #FFDCE6;
+  --surface-blush-border: rgba(244, 38, 86, 0.34);
+  --text: #16141C;
+  --text-2: #4A4458;
+  --text-secondary: #4A4458;
+  --text-3: #7A728A;
+  --divider: rgba(244, 38, 86, 0.12);
+  --divider-subtle: rgba(244, 38, 86, 0.06);
+  --accent: #F42656;
+  --accent-rgb: 244, 38, 86;
+  --accent-hover: #DC1645;
+  --accent-dark: #B80D36;
+  --accent-light: rgba(244, 38, 86, 0.15);
+  --accent-blush: #FFDCE6;
+  --accent-glow: rgba(244, 38, 86, 0.36);
+  --accent-gradient: linear-gradient(135deg, #FF2A66 0%, #F42656 50%, #FF6238 100%);
+  --accent-gradient-warm: linear-gradient(135deg, #FF2A66 0%, #FF6B3D 100%);
+  --accent-gradient-purple: linear-gradient(135deg, #8B2CF5 0%, #EC4899 100%);
+  --accent-gradient-gold: linear-gradient(135deg, #FFB000 0%, #FF5500 100%);
+  --accent-2: #FF6238;
+  --accent-3: #00C875;
   --accent-blue: #2563EB;
-  --accent-orange: #EA580C;
-  --tabbar-bg: rgba(255, 255, 255, 0.94);
-  --header-bg: rgba(247, 245, 240, 0.94);
-  --card-shadow: 0 1px 2px rgba(22, 22, 26, 0.05), 0 6px 18px -4px rgba(22, 22, 26, 0.06);
-  --card-shadow-hover: 0 3px 8px rgba(22, 22, 26, 0.07), 0 12px 28px -6px rgba(22, 22, 26, 0.09);
-  --card-border: rgba(22, 22, 26, 0.09);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  --mesh-opacity: 0.55;
+  --accent-orange: #FF5E00;
+  --tabbar-bg: rgba(255, 250, 249, 0.94);
+  --header-bg: rgba(255, 245, 242, 0.92);
+  --card-shadow: 0 2px 6px rgba(244, 38, 86, 0.07), 0 12px 28px -6px rgba(244, 38, 86, 0.12);
+  --card-shadow-hover: 0 4px 12px rgba(244, 38, 86, 0.12), 0 16px 34px -6px rgba(244, 38, 86, 0.18);
+  --card-border: rgba(244, 38, 86, 0.14);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  --mesh-opacity: 0.72;
 }
 
-/* Vibrant Deep Graphite Dark Theme (UI/UX Pro Max — crisp contrast, rich jewel accents) */
+/* Vibrant Deep Plum-Obsidian Dark Theme — rich contrast, luminous jewel accents */
 [data-theme="night"], .dark {
-  --bg: #0E0E11;
-  --bg-subtle: #141418;
-  --surface: rgba(23, 23, 28, 0.95);
-  --surface-solid: #17171C;
-  --surface-2: #212128;
-  --surface-hover: #282831;
-  --surface-3: #2E2E38;
-  --surface-blush: rgba(255, 77, 109, 0.16);
-  --surface-blush-border: rgba(255, 77, 109, 0.30);
-  --text: #F7F7FA;
-  --text-2: #A6A6B5;
-  --text-secondary: #A6A6B5;
-  --text-3: #767686;
-  --divider: rgba(255, 255, 255, 0.09);
-  --divider-subtle: rgba(255, 255, 255, 0.05);
-  --accent: #FF4D6D;
-  --accent-rgb: 255, 77, 109;
-  --accent-hover: #FF6682;
-  --accent-dark: #E63956;
-  --accent-light: rgba(255, 77, 109, 0.18);
-  --accent-blush: rgba(255, 77, 109, 0.16);
-  --accent-glow: rgba(255, 77, 109, 0.28);
-  --accent-gradient: linear-gradient(180deg, #FF5C79 0%, #E63956 100%);
-  --accent-gradient-warm: linear-gradient(135deg, #FF4D6D 0%, #FF758F 100%);
-  --accent-gradient-purple: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
-  --accent-gradient-gold: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
-  --accent-2: #FF758F;
-  --accent-3: #34D399;
+  --bg: #0D0A14;
+  --bg-subtle: #151020;
+  --surface: rgba(25, 20, 36, 0.95);
+  --surface-solid: #191424;
+  --surface-2: #241D33;
+  --surface-hover: #2E2542;
+  --surface-3: #382E50;
+  --surface-blush: rgba(255, 51, 102, 0.24);
+  --surface-blush-border: rgba(255, 51, 102, 0.45);
+  --text: #FAF8FF;
+  --text-2: #B8B0C9;
+  --text-secondary: #B8B0C9;
+  --text-3: #847B99;
+  --divider: rgba(255, 110, 148, 0.14);
+  --divider-subtle: rgba(255, 110, 148, 0.07);
+  --accent: #FF3366;
+  --accent-rgb: 255, 51, 102;
+  --accent-hover: #FF527D;
+  --accent-dark: #E61E50;
+  --accent-light: rgba(255, 51, 102, 0.22);
+  --accent-blush: rgba(255, 51, 102, 0.24);
+  --accent-glow: rgba(255, 51, 102, 0.44);
+  --accent-gradient: linear-gradient(135deg, #FF3366 0%, #FF245B 48%, #FF6B3D 100%);
+  --accent-gradient-warm: linear-gradient(135deg, #FF3366 0%, #FF7849 100%);
+  --accent-gradient-purple: linear-gradient(135deg, #9D4EDD 0%, #F72585 100%);
+  --accent-gradient-gold: linear-gradient(135deg, #FFC300 0%, #FF6D00 100%);
+  --accent-2: #FF7043;
+  --accent-3: #00E589;
   --accent-blue: #60A5FA;
-  --accent-orange: #FB923C;
-  --tabbar-bg: rgba(18, 18, 22, 0.94);
-  --header-bg: rgba(14, 14, 17, 0.94);
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 22px -4px rgba(0, 0, 0, 0.35);
-  --card-shadow-hover: 0 3px 10px rgba(0, 0, 0, 0.5), 0 14px 30px -6px rgba(0, 0, 0, 0.45);
-  --card-border: rgba(255, 255, 255, 0.09);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  --mesh-opacity: 0.45;
+  --accent-orange: #FF8533;
+  --tabbar-bg: rgba(20, 15, 30, 0.94);
+  --header-bg: rgba(13, 10, 20, 0.92);
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 12px 28px -6px rgba(255, 51, 102, 0.16);
+  --card-shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.55), 0 18px 36px -6px rgba(255, 51, 102, 0.24);
+  --card-border: rgba(255, 110, 148, 0.18);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --mesh-opacity: 0.65;
 }
 
 html, body {
@@ -406,20 +406,22 @@ body.in-chat-view .bottom-nav {
   background-color: var(--surface-2);
 }
 
-/* Apple Flat Button */
+/* Vibrant Primary Button */
 .apple-btn-primary {
-  background-color: var(--accent);
+  background: var(--accent-gradient);
   color: #FFFFFF;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: var(--radius-md);
   padding: 12px 24px;
-  box-shadow: 0 4px 16px var(--accent-glow);
-  border: none;
-  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, opacity 0.12s ease;
+  box-shadow: 0 6px 20px -2px var(--accent-glow), var(--btn-highlight);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, filter 0.12s ease;
 }
 
 .apple-btn-primary:hover {
-  box-shadow: 0 6px 20px var(--accent-glow);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 26px -2px var(--accent-glow), var(--btn-highlight);
 }
 
 .apple-btn-primary:active {
@@ -534,15 +536,24 @@ body.in-chat-view .bottom-nav {
 }
 
 .gradient-text-love {
-  color: var(--text);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-gold {
-  color: var(--text);
+  background: var(--accent-gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-purple {
-  color: var(--accent);
+  background: var(--accent-gradient-purple);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .glow-accent {

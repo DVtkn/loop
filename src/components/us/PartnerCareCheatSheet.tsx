@@ -68,7 +68,10 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'love',
       icon: Heart,
-      iconStyle: 'bg-rose-500/14 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400',
+      iconStyle: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-sm shadow-rose-500/30',
+      cardBg: 'bg-gradient-to-br from-rose-50/95 to-pink-50/70 dark:from-rose-950/35 dark:to-pink-950/20 border-rose-200/90 dark:border-rose-500/25',
+      labelColor: 'text-rose-600 dark:text-rose-300',
+      tipBg: 'bg-white/90 dark:bg-rose-950/40 border-rose-200/80 dark:border-rose-500/25',
       label: subjectPsych.topLoveLanguage && !subjectPsych.topLoveLanguage.includes('Ожидает')
         ? subjectPsych.topLoveLanguage
         : 'Язык любви',
@@ -84,7 +87,10 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'stress',
       icon: Shield,
-      iconStyle: 'bg-blue-500/14 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400',
+      iconStyle: 'bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sm shadow-blue-500/30',
+      cardBg: 'bg-gradient-to-br from-sky-50/95 to-blue-50/70 dark:from-sky-950/35 dark:to-blue-950/20 border-sky-200/90 dark:border-sky-500/25',
+      labelColor: 'text-sky-700 dark:text-sky-300',
+      tipBg: 'bg-white/90 dark:bg-sky-950/40 border-sky-200/80 dark:border-sky-500/25',
       label: subjectPsych.stressPattern && !subjectPsych.stressPattern.includes('Ожидает')
         ? subjectPsych.stressPattern
         : 'Поддержка в стрессе',
@@ -100,7 +106,10 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'conflict',
       icon: MessageCircle,
-      iconStyle: 'bg-violet-500/14 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400',
+      iconStyle: 'bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-sm shadow-violet-500/30',
+      cardBg: 'bg-gradient-to-br from-violet-50/95 to-purple-50/70 dark:from-violet-950/35 dark:to-purple-950/20 border-violet-200/90 dark:border-violet-500/25',
+      labelColor: 'text-violet-700 dark:text-violet-300',
+      tipBg: 'bg-white/90 dark:bg-violet-950/40 border-violet-200/80 dark:border-violet-500/25',
       label: 'Мягкий старт',
       title: 'В моменты разногласий',
       body: isAboutPartner
@@ -114,7 +123,10 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'joy',
       icon: Smile,
-      iconStyle: 'bg-emerald-500/14 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400',
+      iconStyle: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm shadow-emerald-500/30',
+      cardBg: 'bg-gradient-to-br from-emerald-50/95 to-teal-50/70 dark:from-emerald-950/35 dark:to-teal-950/20 border-emerald-200/90 dark:border-emerald-500/25',
+      labelColor: 'text-emerald-700 dark:text-emerald-300',
+      tipBg: 'bg-white/90 dark:bg-emerald-950/40 border-emerald-200/80 dark:border-emerald-500/25',
       label: 'Маленькие радости',
       title: isAboutPartner ? 'Чем порадовать без повода' : 'Что поднимает мне настроение',
       body: '',
@@ -223,7 +235,7 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
           return (
             <div
               key={card.key}
-              className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] flex flex-col justify-between gap-3"
+              className={`p-4 rounded-2xl border flex flex-col justify-between gap-3 ${card.cardBg}`}
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
@@ -231,7 +243,7 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
                     <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${card.iconStyle}`}>
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
-                    <span className="text-[11px] font-semibold text-[var(--text-2)] leading-tight">
+                    <span className={`text-[11px] font-bold leading-tight ${card.labelColor}`}>
                       {card.label}
                     </span>
                   </div>
@@ -287,9 +299,9 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
               </div>
 
               {card.tipText && (
-                <div className="p-3 rounded-xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-0.5">
-                  <div className="text-[11px] font-semibold text-[var(--accent)]">{card.tipTitle}</div>
-                  <p className="text-xs text-[var(--text)] leading-relaxed">{card.tipText}</p>
+                <div className={`p-3 rounded-xl border space-y-0.5 ${card.tipBg}`}>
+                  <div className={`text-[11px] font-bold ${card.labelColor}`}>{card.tipTitle}</div>
+                  <p className="text-xs text-[var(--text)] leading-relaxed font-medium">{card.tipText}</p>
                 </div>
               )}
             </div>

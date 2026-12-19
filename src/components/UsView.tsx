@@ -179,9 +179,9 @@ export const UsView: React.FC = () => {
           <div className="space-y-5">
             
             {/* 1. Core Editorial Hero: Days together & Couple presence */}
-            <div className="p-6 sm:p-7 rounded-[32px] bg-gradient-to-br from-[var(--surface-solid)] via-[var(--surface-blush)]/40 to-amber-500/10 dark:from-[var(--surface-solid)] dark:via-[var(--surface-blush)]/20 dark:to-purple-950/20 border border-[var(--card-border)] relative overflow-hidden space-y-5 shadow-[var(--card-shadow)]">
+            <div className="p-6 sm:p-7 rounded-[32px] bg-gradient-to-br from-white via-[#FFE8EE] to-[#FFEAD6] dark:from-[var(--surface-solid)] dark:via-rose-950/35 dark:to-orange-950/25 border border-[var(--surface-blush-border)] relative overflow-hidden space-y-5 shadow-[var(--card-shadow)]">
               {/* Luminous Ambient Background Glow */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[var(--accent)]/20 via-amber-400/12 to-transparent rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -top-6 -right-6 w-72 h-72 bg-gradient-to-bl from-[#FF2A66]/28 via-orange-400/22 to-transparent rounded-full blur-3xl pointer-events-none" />
 
               <div className="flex items-start justify-between gap-4 relative z-10">
                 <div className="space-y-1">

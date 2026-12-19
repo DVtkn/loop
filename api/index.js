@@ -3248,11 +3248,11 @@ function computeCoupleRatingAnalytics(params) {
   const partner2Percent = 100 - partner1Percent;
   const balanceDiff = Math.abs(partner1Percent - partner2Percent);
   const balanceScore = Math.max(10, 100 - balanceDiff * 2);
-  let balanceStatus = "\u0418\u0434\u0435\u0430\u043B\u044C\u043D\u0430\u044F \u0441\u0438\u043D\u0435\u0440\u0433\u0438\u044F \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0441\u0442\u0438";
+  let balanceStatus = "\u0420\u0430\u0432\u043D\u044B\u0439 \u0432\u043A\u043B\u0430\u0434 \u043E\u0431\u043E\u0438\u0445";
   if (balanceDiff > 35) {
     balanceStatus = "\u041E\u0434\u0438\u043D \u043F\u0430\u0440\u0442\u043D\u0451\u0440 \u043F\u0440\u043E\u044F\u0432\u043B\u044F\u0435\u0442 \u0431\u043E\u043B\u044C\u0448\u0435 \u0438\u043D\u0438\u0446\u0438\u0430\u0442\u0438\u0432\u044B";
   } else if (balanceDiff > 18) {
-    balanceStatus = "\u0425\u043E\u0440\u043E\u0448\u0438\u0439 \u0432\u0437\u0430\u0438\u043C\u043D\u044B\u0439 \u0431\u0430\u043B\u0430\u043D\u0441";
+    balanceStatus = "\u0425\u043E\u0440\u043E\u0448\u0438\u0439 \u0431\u0430\u043B\u0430\u043D\u0441";
   }
   const testsCoverage = Math.min(1, (p1TestsCount + p2TestsCount) / 8);
   const dateEngagement = Math.min(1, (confirmedDates.length + 1) / 3);
@@ -3261,10 +3261,10 @@ function computeCoupleRatingAnalytics(params) {
     100,
     Math.max(25, Math.round(balanceScore * 0.35 + testsCoverage * 30 + dateEngagement * 20 + activityFactor * 15))
   );
-  let synergyStatus = "\u0413\u0430\u0440\u043C\u043E\u043D\u0438\u0447\u043D\u044B\u0439 \u0443\u0441\u0442\u043E\u0439\u0447\u0438\u0432\u044B\u0439 \u043A\u043E\u043D\u0442\u0430\u043A\u0442";
-  if (synergyScore >= 88) synergyStatus = "\u0412\u044B\u0441\u0448\u0430\u044F \u0441\u0442\u0435\u043F\u0435\u043D\u044C \u043F\u0430\u0440\u043D\u043E\u0433\u043E \u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F";
-  else if (synergyScore >= 70) synergyStatus = "\u0422\u0451\u043F\u043B\u044B\u0439 \u0432\u0437\u0430\u0438\u043C\u043D\u044B\u0439 \u0440\u0435\u0437\u043E\u043D\u0430\u043D\u0441";
-  else if (synergyScore < 50) synergyStatus = "\u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u0435\u0442\u0441\u044F \u0441\u043E\u0432\u043C\u0435\u0441\u0442\u043D\u0430\u044F \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0441\u0442\u044C";
+  let synergyStatus = "\u0425\u043E\u0440\u043E\u0448\u0438\u0439 \u043A\u043E\u043D\u0442\u0430\u043A\u0442";
+  if (synergyScore >= 88) synergyStatus = "\u041E\u0442\u043B\u0438\u0447\u043D\u0430\u044F \u043A\u043E\u043C\u0430\u043D\u0434\u0430";
+  else if (synergyScore >= 70) synergyStatus = "\u0422\u0451\u043F\u043B\u044B\u0439 \u043A\u043E\u043D\u0442\u0430\u043A\u0442";
+  else if (synergyScore < 50) synergyStatus = "\u0421\u0442\u043E\u0438\u0442 \u0447\u0430\u0449\u0435 \u0431\u044B\u0432\u0430\u0442\u044C \u0432\u0434\u0432\u043E\u0451\u043C";
   const categories = [
     {
       key: "tests",

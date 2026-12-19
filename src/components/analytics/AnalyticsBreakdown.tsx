@@ -61,10 +61,10 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
       const status: 'growth' | 'strength' = isStrength ? 'strength' : 'growth';
       const statusLabel =
         avg === 0
-          ? '⏳ Пройдите тест для расчёта'
+          ? 'Нужен тест'
           : isStrength
-          ? '🟢 Зона силы (Синхронный резонанс)'
-          : '⚠️ Точка роста (Зона внимания)';
+          ? 'Сильная сторона'
+          : 'Точка роста';
       return { score: avg, partner1Score: p1, partner2Score: p2, status, statusLabel, insight: m?.insight };
     };
 

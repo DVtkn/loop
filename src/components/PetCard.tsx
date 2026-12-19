@@ -31,9 +31,9 @@ function getToken(): string | null {
 }
 
 function getStatColor(value: number): string {
-  if (value >= 70) return 'bg-gradient-to-r from-emerald-400 to-teal-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]';
-  if (value >= 40) return 'bg-gradient-to-r from-amber-400 to-yellow-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]';
-  return 'bg-gradient-to-r from-rose-500 to-pink-500 shadow-[0_0_8px_rgba(244,63,94,0.5)]';
+  if (value >= 70) return 'bg-emerald-600 dark:bg-emerald-500';
+  if (value >= 40) return 'bg-amber-500';
+  return 'bg-[var(--accent)]';
 }
 
 export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
@@ -302,11 +302,8 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
     <>
       <section
         onClick={handleOpenConsole}
-        className="p-5 sm:p-6 rounded-[32px] bg-linear-to-b from-[var(--surface-solid)] to-[var(--surface-2)]/30 border border-[var(--card-border)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-4 transition-all cursor-pointer group select-none relative overflow-hidden"
+        className="p-5 sm:p-6 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-4 transition-all cursor-pointer group select-none relative overflow-hidden"
       >
-        {/* Soft Ambient Background Glow */}
-        <div className="absolute top-0 right-0 w-44 h-44 bg-[var(--accent)]/8 rounded-full blur-3xl pointer-events-none" />
-
         {/* Top Header */}
         <div className="flex items-center justify-between z-10">
           <div className="flex items-center gap-2">
@@ -333,9 +330,9 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
                   e.stopPropagation();
                   handleOpenConsole();
                 }}
-                className="text-[11px] font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-2.5 py-1 rounded-full shadow-2xs transition-all active:scale-95 cursor-pointer"
+                className="text-[11px] font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-2.5 py-1 rounded-full transition-colors active:scale-95 cursor-pointer"
               >
-                🎮 Играть
+                Играть
               </button>
             )}
           </div>

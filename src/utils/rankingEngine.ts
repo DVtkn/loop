@@ -217,11 +217,11 @@ export function computeCoupleRatingAnalytics(params: {
   const balanceDiff = Math.abs(partner1Percent - partner2Percent);
   const balanceScore = Math.max(10, 100 - balanceDiff * 2);
 
-  let balanceStatus = 'Идеальная синергия активности';
+  let balanceStatus = 'Равный вклад обоих';
   if (balanceDiff > 35) {
     balanceStatus = 'Один партнёр проявляет больше инициативы';
   } else if (balanceDiff > 18) {
-    balanceStatus = 'Хороший взаимный баланс';
+    balanceStatus = 'Хороший баланс';
   }
 
   // Composite synergy score (0 - 100)
@@ -233,10 +233,10 @@ export function computeCoupleRatingAnalytics(params: {
     Math.max(25, Math.round(balanceScore * 0.35 + testsCoverage * 30 + dateEngagement * 20 + activityFactor * 15))
   );
 
-  let synergyStatus = 'Гармоничный устойчивый контакт';
-  if (synergyScore >= 88) synergyStatus = 'Высшая степень парного единения';
-  else if (synergyScore >= 70) synergyStatus = 'Тёплый взаимный резонанс';
-  else if (synergyScore < 50) synergyStatus = 'Рекомендуется совместная активность';
+  let synergyStatus = 'Хороший контакт';
+  if (synergyScore >= 88) synergyStatus = 'Отличная команда';
+  else if (synergyScore >= 70) synergyStatus = 'Тёплый контакт';
+  else if (synergyScore < 50) synergyStatus = 'Стоит чаще бывать вдвоём';
 
   const categories: ActionCategoryStats[] = [
     {

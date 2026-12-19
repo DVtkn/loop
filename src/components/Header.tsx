@@ -53,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAchievements, onOpenSettin
               >
                 <Bell className="w-4 h-4 transition-transform active:rotate-12" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-[10px] font-black tabular-nums flex items-center justify-center shadow-xs">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[var(--accent)] text-white text-[10px] font-bold tabular-nums flex items-center justify-center">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
@@ -65,18 +65,18 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAchievements, onOpenSettin
                   type="button"
                   id="header-xp-pill-btn"
                   onClick={onOpenAchievements}
-                  className="min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-full bg-[var(--surface-solid)] hover:bg-[var(--surface-2)] border border-amber-500/25 dark:border-amber-400/30 flex items-center gap-1.5 whitespace-nowrap active:scale-95 transition-all cursor-pointer group shadow-2xs hover:shadow-xs"
+                  className="min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-full bg-[var(--surface-solid)] hover:bg-[var(--surface-2)] border border-[var(--divider)] flex items-center gap-1.5 whitespace-nowrap active:scale-95 transition-all cursor-pointer group"
                   title={`Уровень ${coupleLevelInfo.level}: ${coupleLevelInfo.levelName} • ${coupleXP} XP`}
                   aria-label={`Достижения: уровень ${coupleLevelInfo.level}, ${coupleXP} XP`}
                 >
-                  <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-400 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                    <Sparkles className="w-3 h-3 group-hover:rotate-12 transition-transform" />
+                  <div className="w-5 h-5 rounded-full bg-[var(--surface-2)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                    <Sparkles className="w-3 h-3" />
                   </div>
-                  <span className="text-xs font-black text-[var(--text)] tracking-tight tabular-nums">
+                  <span className="text-xs font-bold text-[var(--text)] tracking-tight tabular-nums">
                     {coupleXP}{' '}
-                    <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold">XP</span>
+                    <span className="text-[10px] text-[var(--text-2)] font-semibold">XP</span>
                   </span>
-                  <span className="text-[10px] font-extrabold text-[var(--accent)] bg-[var(--surface-blush)] px-2 py-0.5 rounded-full border border-[var(--accent)]/15 hidden sm:inline tabular-nums">
+                  <span className="text-[10px] font-semibold text-[var(--text-2)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full hidden sm:inline tabular-nums">
                     Ур. {coupleLevelInfo.level}
                   </span>
                 </button>

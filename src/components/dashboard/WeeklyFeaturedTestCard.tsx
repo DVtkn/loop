@@ -70,20 +70,17 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
     <section
       id="block-weekly-featured-test"
       onClick={handleClick}
-      className="p-4 sm:p-5 rounded-[28px] bg-gradient-to-br from-[var(--surface-solid)] via-purple-500/6 to-rose-500/10 dark:from-[var(--surface-solid)] dark:via-purple-950/20 dark:to-rose-950/20 border border-purple-500/15 hover:border-purple-500/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
     >
-      {/* Background Soft Purple-Rose Ambient Glow */}
-      <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-purple-500/15 via-rose-500/10 to-transparent rounded-full blur-2xl pointer-events-none" />
-
       {/* Header Badge */}
       <div className="flex items-center justify-between z-10">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-purple-500/15 to-pink-500/12 text-purple-600 dark:text-purple-400 font-black text-xs shadow-2xs border border-purple-500/25">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--accent)] font-semibold text-xs border border-[var(--divider)]">
           <HeartHandshake className="w-3.5 h-3.5" />
-          <span>Тест недели для двоих</span>
+          <span>Тест недели</span>
         </div>
 
-        <div className="flex items-center gap-1 text-xs text-[var(--text-3)] font-bold bg-[var(--surface-2)] px-2.5 py-0.5 rounded-full border border-[var(--divider)]">
-          <Clock className="w-3 h-3 text-purple-500" />
+        <div className="flex items-center gap-1 text-xs text-[var(--text-3)] font-medium bg-[var(--surface-2)] px-2.5 py-0.5 rounded-full">
+          <Clock className="w-3 h-3 text-[var(--text-2)]" />
           <span>~{estimatedMin} мин</span>
         </div>
       </div>

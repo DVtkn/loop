@@ -151,11 +151,11 @@ export const ReportView: React.FC<ReportViewProps> = ({
   };
 
   const SECTIONS = [
-    { id: 'breakdown', label: 'Сферы & Точки роста', icon: '🎯' },
-    { id: 'radar', label: 'Радар 6 сфер', icon: '✦' },
-    { id: 'strengths', label: 'Суперсилы', icon: '♡' },
-    { id: 'dynamics', label: 'Динамика', icon: '✧' },
-    { id: 'rating', label: 'Рейтинг союза', icon: '★' },
+    { id: 'radar', label: 'Радар', icon: '' },
+    { id: 'breakdown', label: 'Сферы', icon: '' },
+    { id: 'strengths', label: 'Сильные стороны', icon: '' },
+    { id: 'dynamics', label: 'Динамика', icon: '' },
+    { id: 'rating', label: 'Рейтинг', icon: '' },
   ];
 
   const content = (

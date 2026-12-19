@@ -279,7 +279,7 @@ export const TestsView: React.FC<{ initialMode?: 'catalog' | 'report' }> = ({
                 : 'text-[var(--text-2)] hover:text-[var(--text)]'
             }`}
           >
-            <span>Опросники ({tests.length})</span>
+            <span>Тесты ({tests.length})</span>
           </button>
           <button
             type="button"
@@ -293,7 +293,7 @@ export const TestsView: React.FC<{ initialMode?: 'catalog' | 'report' }> = ({
                 : 'text-[var(--text-2)] hover:text-[var(--text)]'
             }`}
           >
-            <span>📊 Аналитика союза</span>
+            <span>Аналитика</span>
           </button>
         </div>
 

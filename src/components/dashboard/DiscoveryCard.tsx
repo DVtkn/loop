@@ -105,13 +105,13 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ onAction }) => {
         triggerHaptic('selection');
         onAction(feature.action);
       }}
-      className={`p-4 sm:p-5 rounded-[28px] bg-gradient-to-br from-[var(--surface-solid)] ${feature.gradient} border border-[var(--card-border)] hover:border-[var(--accent)]/35 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden`}
+      className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
     >
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--divider)] text-[11px] font-bold ${feature.accentText}`}>
-            <Sparkles className="w-3 h-3" />
-            <span>Открытие дня · {feature.badge}</span>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--divider)] text-[11px] font-semibold text-[var(--text-2)]">
+            <Sparkles className="w-3 h-3 text-[var(--accent)]" />
+            <span>Попробуйте · {feature.badge}</span>
           </div>
 
           <button
@@ -126,11 +126,11 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ onAction }) => {
         </div>
 
         <div className="flex items-start gap-3">
-          <div className={`w-10 h-10 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] flex items-center justify-center shrink-0 ${feature.accentText}`}>
+          <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] flex items-center justify-center shrink-0 text-[var(--text)]">
             <Icon className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-sm sm:text-base font-extrabold text-[var(--text)] leading-snug">
+            <h3 className="text-sm sm:text-base font-bold text-[var(--text)] leading-snug">
               {feature.title}
             </h3>
             <p className="text-xs text-[var(--text-2)] leading-relaxed mt-1">
@@ -141,7 +141,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ onAction }) => {
       </div>
 
       <div className="pt-2 border-t border-[var(--divider)] flex items-center justify-between text-xs">
-        <span className={`font-bold flex items-center gap-1 ${feature.accentText}`}>
+        <span className="font-semibold flex items-center gap-1 text-[var(--accent)]">
           {feature.cta}
         </span>
         <span className="w-7 h-7 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-[var(--text-2)] group-hover:translate-x-0.5 transition-transform">

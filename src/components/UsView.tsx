@@ -185,20 +185,19 @@ export const UsView: React.FC = () => {
 
               <div className="flex items-start justify-between gap-4 relative z-10">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-black text-[11px] shadow-2xs mb-1">
-                    <Sparkles className="w-3 h-3 text-amber-200" />
-                    <span>История союза</span>
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--surface-2)] border border-[var(--divider)] text-[var(--text-2)] font-semibold text-[11px] mb-1">
+                    <span>О вас</span>
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-black text-[var(--text)] tracking-tight">
-                    {isPaired ? `${currentPartner.name} & ${otherPartner.name}` : 'Вы и Партнёр'}
+                  <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] tracking-tight">
+                    {isPaired ? `${currentPartner.name} и ${otherPartner.name}` : 'Вы и партнёр'}
                   </h1>
-                  <p className="text-xs text-[var(--text-2)] font-semibold flex items-center gap-1.5">
+                  <p className="text-xs text-[var(--text-2)] font-medium flex items-center gap-1.5">
                     <span
                       className={`w-2 h-2 rounded-full ${
-                        isPaired ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+                        isPaired ? 'bg-emerald-600' : 'bg-amber-500'
                       }`}
                     />
-                    <span>{isPaired ? 'Союз активен и синхронизирован' : 'Ожидаем подключения партнёра'}</span>
+                    <span>{isPaired ? 'Вы в паре' : 'Ожидаем подключения партнёра'}</span>
                   </p>
                 </div>
 
@@ -233,8 +232,8 @@ export const UsView: React.FC = () => {
                     {displayTimeTogether}
                   </p>
                   {isPaired && nextMilestone && nextMilestone.left > 0 && (
-                    <span className="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-500/12 px-2.5 py-0.5 rounded-full border border-amber-500/20">
-                      🎯 До {nextMilestone.text}: {nextMilestone.left} дн.
+                    <span className="text-xs font-medium text-[var(--text-2)] bg-[var(--surface-2)] px-2.5 py-0.5 rounded-full border border-[var(--divider)]">
+                      До {nextMilestone.text}: {nextMilestone.left} дн.
                     </span>
                   )}
                 </div>
@@ -259,46 +258,45 @@ export const UsView: React.FC = () => {
               </div>
             </div>
 
-            {/* 2. Couple Discovery Tests — Refined Discovery Block with Brief Preview Score */}
-            <div className="p-5 sm:p-6 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] space-y-4 shadow-[var(--card-shadow)] relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-rose-500/8 rounded-full blur-2xl pointer-events-none" />
+            {/* 2. Couple Discovery Tests */}
+            <div className="p-5 sm:p-6 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-4 shadow-[var(--card-shadow)] relative overflow-hidden">
 
               <div className="flex items-start justify-between gap-3 relative z-10">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0 shadow-2xs">
-                      <Heart className="w-5 h-5 fill-rose-500" />
+                    <div className="w-10 h-10 rounded-2xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                      <Heart className="w-5 h-5" />
                     </div>
                     <div>
                       <h3 className="text-base font-bold text-[var(--text)]">
-                        Исследования и совместимость
+                        Тесты и совместимость
                       </h3>
                       <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                         {analysis.isCoupleReportReady && analysis.compatibilityScore ? (
                           <>
-                            <span className="text-xs font-black text-rose-600 dark:text-rose-400 bg-rose-500/12 px-2.5 py-0.5 rounded-full border border-rose-500/20 shadow-2xs">
-                              {analysis.compatibilityScore}% Совместимость
+                            <span className="text-xs font-bold text-[var(--accent)] bg-[var(--surface-blush)] px-2.5 py-0.5 rounded-full">
+                              {analysis.compatibilityScore}% совместимость
                             </span>
-                            <span className="text-xs text-[var(--text-2)] font-bold">
+                            <span className="text-xs text-[var(--text-2)] font-medium">
                               {analysis.archetypeTitle}
                             </span>
                           </>
                         ) : analysis.hasData ? (
                           <>
-                            <span className="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-500/12 px-2.5 py-0.5 rounded-full border border-amber-500/20">
-                              Калибровка союза
+                            <span className="text-xs font-semibold text-[var(--text-2)] bg-[var(--surface-2)] px-2.5 py-0.5 rounded-full">
+                              Ждём партнёра
                             </span>
                             <span className="text-xs text-[var(--text-3)] font-medium">
-                              {analysis.waitingFor ? `Ожидание: ${analysis.waitingFor}` : 'Ожидание партнёра'}
+                              {analysis.waitingFor ? `Ожидаем: ${analysis.waitingFor}` : 'Для парного отчёта'}
                             </span>
                           </>
                         ) : (
                           <>
-                            <span className="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-500/12 px-2.5 py-0.5 rounded-full border border-amber-500/20">
-                              Ожидает первого теста
+                            <span className="text-xs font-semibold text-[var(--text-2)] bg-[var(--surface-2)] px-2.5 py-0.5 rounded-full">
+                              Пока нет результатов
                             </span>
                             <span className="text-xs text-[var(--text-3)] font-medium">
-                              Пройдите для расчёта
+                              Пройдите первый тест
                             </span>
                           </>
                         )}
@@ -306,20 +304,20 @@ export const UsView: React.FC = () => {
                     </div>
                   </div>
                   <p className="text-xs sm:text-sm text-[var(--text-2)] font-normal leading-relaxed pt-2">
-                    Исследуйте языки любви, эмоциональную близость и точки гармонии через короткие совместные вопросы.
+                    Короткие тесты про языки любви, общение и общие ценности.
                   </p>
                 </div>
               </div>
 
               {/* Progress bar of discovery */}
               <div className="space-y-1.5 relative z-10 pt-1">
-                <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-2)]">
-                  <span>Раскрыто граней союза</span>
-                  <span className="font-bold text-[var(--text)]">{testsCompleted} из {tests.length}</span>
+                <div className="flex items-center justify-between text-xs font-medium text-[var(--text-2)]">
+                  <span>Пройдено тестов</span>
+                  <span className="font-semibold text-[var(--text)]">{testsCompleted} из {tests.length}</span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-[var(--surface-2)] overflow-hidden">
+                <div className="w-full h-1.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[var(--accent)] via-pink-500 to-amber-400 transition-all duration-500"
+                    className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
                     style={{ width: `${Math.min(100, Math.round((testsCompleted / (tests.length || 1)) * 100))}%` }}
                   />
                 </div>
@@ -365,19 +363,18 @@ export const UsView: React.FC = () => {
                   triggerHaptic('selection');
                   setActiveTab('care');
                 }}
-                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-md relative overflow-hidden"
+                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] relative overflow-hidden"
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/8 rounded-full blur-2xl pointer-events-none" />
                 <div className="flex items-start justify-between gap-3 w-full relative z-10">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+                    <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--text)] flex items-center justify-center shrink-0">
                       <Gift className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-black text-[var(--text)] leading-tight">
+                      <div className="text-sm font-bold text-[var(--text)] leading-tight">
                         Книга заботы
                       </div>
-                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-medium">
+                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-normal">
                         Цветы, хотелки и вишлист
                       </div>
                     </div>
@@ -385,11 +382,11 @@ export const UsView: React.FC = () => {
                   <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 shrink-0" />
                 </div>
                 <div className="w-full pt-2 border-t border-[var(--divider)] flex items-center justify-between text-xs text-[var(--text-2)] relative z-10">
-                  <span className="font-semibold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-lg text-[11px] truncate max-w-[140px]">
-                    {partnerFlowers.length > 0 ? `🌸 ${partnerFlowers[0]}` : '💐 Цветы партнёра'}
+                  <span className="font-medium text-[var(--text-2)] bg-[var(--surface-2)] px-2 py-0.5 rounded-lg text-[11px] truncate max-w-[140px]">
+                    {partnerFlowers.length > 0 ? partnerFlowers[0] : 'Цветы партнёра'}
                   </span>
-                  <span className="text-[11px] font-bold text-[var(--text-3)] shrink-0">
-                    {smallCravings.length} • {wishlist.length}
+                  <span className="text-[11px] font-medium text-[var(--text-3)] shrink-0">
+                    {smallCravings.length} · {wishlist.length}
                   </span>
                 </div>
               </button>
@@ -401,20 +398,19 @@ export const UsView: React.FC = () => {
                   triggerHaptic('selection');
                   setActiveTab('deeptalk');
                 }}
-                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-md relative overflow-hidden"
+                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] relative overflow-hidden"
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/8 rounded-full blur-2xl pointer-events-none" />
                 <div className="flex items-start justify-between gap-3 w-full relative z-10">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+                    <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--text)] flex items-center justify-center shrink-0">
                       <MessageCircle className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-black text-[var(--text)] leading-tight">
-                        Deep Talk карточки
+                      <div className="text-sm font-bold text-[var(--text)] leading-tight">
+                        Вопросы для двоих
                       </div>
-                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-medium">
-                        Глубокие вопросы для вечера
+                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-normal">
+                        Глубокие темы для вечера
                       </div>
                     </div>
                   </div>
@@ -422,7 +418,7 @@ export const UsView: React.FC = () => {
                 </div>
                 <div className="w-full pt-2 border-t border-[var(--divider)] relative z-10">
                   <p className="text-[11px] text-[var(--text-2)] italic line-clamp-1">
-                    {deepTalkTeaser ? `«${deepTalkTeaser.question}»` : '15+ тем для сближения вечерами'}
+                    {deepTalkTeaser ? `«${deepTalkTeaser.question}»` : 'Подборка вопросов для разговора'}
                   </p>
                 </div>
               </button>
@@ -434,28 +430,27 @@ export const UsView: React.FC = () => {
                   triggerHaptic('selection');
                   handleSegmentChange('moments');
                 }}
-                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-md relative overflow-hidden"
+                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] relative overflow-hidden"
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-rose-500/8 rounded-full blur-2xl pointer-events-none" />
                 <div className="flex items-start justify-between gap-3 w-full relative z-10">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+                    <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--text)] flex items-center justify-center shrink-0">
                       <Camera className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-black text-[var(--text)] leading-tight">
-                        Капсулы и Фото
+                      <div className="text-sm font-bold text-[var(--text)] leading-tight">
+                        Капсулы и фото
                       </div>
-                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-medium">
-                        Письма в будущее и архив пары
+                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-normal">
+                        Письма в будущее и архив
                       </div>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 shrink-0" />
                 </div>
                 <div className="w-full pt-2 border-t border-[var(--divider)] flex items-center justify-between text-[11px] text-[var(--text-2)] relative z-10">
-                  <span className="font-semibold">Письма до важной даты</span>
-                  <span className="font-bold text-[var(--accent)]">Открыть →</span>
+                  <span className="font-medium">Письма до важной даты</span>
+                  <span className="font-semibold text-[var(--accent)]">Открыть</span>
                 </div>
               </button>
 
@@ -466,29 +461,28 @@ export const UsView: React.FC = () => {
                   triggerHaptic('selection');
                   handleSegmentChange('challenges');
                 }}
-                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-md relative overflow-hidden"
+                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] relative overflow-hidden"
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/8 rounded-full blur-2xl pointer-events-none" />
                 <div className="flex items-start justify-between gap-3 w-full relative z-10">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+                    <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--text)] flex items-center justify-center shrink-0">
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-black text-[var(--text)] leading-tight">
-                        Испытания пары
+                      <div className="text-sm font-bold text-[var(--text)] leading-tight">
+                        Испытания недели
                       </div>
-                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-medium">
-                        Совместные ритуалы и челленджи
+                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-normal">
+                        Небольшие совместные задания
                       </div>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 shrink-0" />
                 </div>
                 <div className="w-full pt-2 border-t border-[var(--divider)] flex items-center justify-between text-[11px] text-[var(--text-2)] relative z-10">
-                  <span className="font-semibold">Прогресс недели</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                    {myCompletedChallenges}/{challenges.length} выполнено
+                  <span className="font-medium">Прогресс недели</span>
+                  <span className="font-semibold text-[var(--text)]">
+                    {myCompletedChallenges} из {challenges.length}
                   </span>
                 </div>
               </button>

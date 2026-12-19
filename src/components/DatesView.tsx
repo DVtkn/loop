@@ -424,15 +424,12 @@ export const DatesView: React.FC = () => {
         <header className="flex items-end justify-between pt-1">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text)]">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
                 Свидания
               </h1>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] font-bold">
-                Романтика
-              </span>
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-2)] mt-0.5">
-              Идеи, билеты и тёплые воспоминания пары
+              Идеи, приглашения и любимые места
             </p>
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 shrink-0">
@@ -537,11 +534,11 @@ export const DatesView: React.FC = () => {
                     <Sparkles className="w-3 h-3" />
                     <span>Время для двоих</span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-extrabold text-[var(--text)] tracking-tight">
-                    Подарите особенный вечер друг другу
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--text)] tracking-tight">
+                    Запланируйте вечер вдвоём
                   </h3>
                   <p className="text-xs text-[var(--text-2)] leading-relaxed max-w-md">
-                    Даже 2 часа наедине без телефонов возвращают ощущение первых бабочек и тёплой влюблённости.
+                    Отправьте приглашение с местом и временем — оно появится в общих планах.
                   </p>
                   <div className="pt-1.5">
                     <button
@@ -564,11 +561,11 @@ export const DatesView: React.FC = () => {
             <section className="space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-extrabold text-[var(--text)] tracking-tight flex items-center gap-1.5">
-                    <span>✨ Генератор искры</span>
+                  <h3 className="text-sm font-bold text-[var(--text)] tracking-tight">
+                    Идея на вечер
                   </h3>
                   <p className="text-[11px] text-[var(--text-2)]">
-                    Выберите настроение для романтического вечера
+                    Выберите формат под настроение
                   </p>
                 </div>
               </div>
@@ -795,11 +792,11 @@ export const DatesView: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-extrabold text-[var(--text)] tracking-tight">
-                  Билеты и летопись свиданий
+                <h2 className="text-base font-bold text-[var(--text)] tracking-tight">
+                  Приглашения и история
                 </h2>
                 <p className="text-xs text-[var(--text-2)]">
-                  Все приглашения, согласованное время и фото-воспоминания
+                  Запланированные встречи и воспоминания о прошедших свиданиях
                 </p>
               </div>
               <button

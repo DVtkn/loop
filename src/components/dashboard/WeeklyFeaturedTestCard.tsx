@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { HeartHandshake, Sparkles, ChevronRight, CheckCircle2, Clock, Users, ArrowRight } from 'lucide-react';
 import { TestCategory, PartnerId } from '../../types.ts';
 import { triggerHaptic } from '../../utils/haptics.ts';
+import { useCouple } from '../../context/CoupleContext.tsx';
 
 interface WeeklyFeaturedTestCardProps {
   tests: TestCategory[];
@@ -21,6 +22,9 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
   onOpenAllTests,
   onOpenPassport,
 }) => {
+  const { sendTouchAction } = useCouple();
+  const [reminded, setReminded] = useState(false);
+
   // Helper to check completion for current user and partner
   const getIsMyDone = (t: TestCategory) => {
     if (t.isCompletedByMe !== undefined) return !!t.isCompletedByMe;
@@ -48,6 +52,15 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
     triggerHaptic('selection');
     if (bothDone) {
       onOpenPassport();
+    } else if (myDone && !partnerDone) {
+      if (!reminded) {
+        sendTouchAction('thinking', {
+          title: `Напоминание о тесте «${activeTest.title}»`,
+          subtitle: 'Жду твоих ответов, чтобы открыть наш разбор 💜',
+        });
+        setReminded(true);
+        setTimeout(() => setReminded(false), 4000);
+      }
     } else {
       onOpenTest(activeTest);
     }

@@ -36,6 +36,7 @@ export const SettingsView: React.FC = () => {
   const [showDisconnectModal, setShowDisconnectModal] = useState(false);
   const [showResetTestsModal, setShowResetTestsModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
+  const [showDemoModal, setShowDemoModal] = useState(false);
   const [showIOSHelper, setShowIOSHelper] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
   
@@ -133,13 +134,13 @@ export const SettingsView: React.FC = () => {
     { id: 'export', icon: <Download className="w-5 h-5" />, title: 'Экспорт', onClick: handleExportData, color: 'care' },
     { id: 'reset', icon: <RotateCcw className="w-5 h-5" />, title: 'Сброс тестов', onClick: () => setShowResetTestsModal(true), color: 'mood' },
     { id: 'privacy', icon: <ShieldCheck className="w-5 h-5" />, title: 'Приватность', onClick: () => setShowPrivacyModal(true), color: 'dialogue' },
-    { id: 'demo', icon: <Sparkles className="w-5 h-5" />, title: 'Демо-режим', onClick: loadDemoCouple, color: 'gamification' },
+    { id: 'demo', icon: <Sparkles className="w-5 h-5" />, title: 'Демо-режим', onClick: () => setShowDemoModal(true), color: 'gamification' },
     { id: 'logout', icon: <LogOut className="w-5 h-5" />, title: 'Выйти', onClick: authLogout, color: 'warmth' }
   ];
 
   return (
     <PageLayout title="Профиль" hideHeader>
-      <div className="pt-2 px-4 sm:px-6 space-y-4 pb-8">
+      <div className="pt-2 space-y-4 pb-8">
         
         {/* Block 1: Stat Grid */}
         <div className="grid grid-cols-2 gap-3 shrink-0">
@@ -162,8 +163,11 @@ export const SettingsView: React.FC = () => {
           <ActionRow 
             icon={<Edit2 className="w-4 h-4" />}
             title={currentUser?.name || 'Мой профиль'}
-            value={`@${currentUser?.login}`}
-            onClick={() => setShowEditName(true)}
+            value={currentUser?.login ? `@${currentUser.login}` : ''}
+            onClick={() => {
+              setNameInput(currentUser?.name || '');
+              setShowEditName(true);
+            }}
             color="dialogue"
           />
           {isPaired ? (
@@ -364,6 +368,41 @@ export const SettingsView: React.FC = () => {
             >
               Понятно и безопасно
             </button>
+          </div>
+        </div>
+      )}
+
+      {showDemoModal && (
+        <div
+          className="fixed inset-0 z-[120] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowDemoModal(false);
+          }}
+        >
+          <div className="bg-[var(--surface-solid)] rounded-3xl p-6 max-w-sm w-full shadow-2xl space-y-4 border border-[var(--divider)]">
+            <h3 className="font-bold text-lg text-[var(--text)]">Включить Демо-режим?</h3>
+            <p className="text-xs text-[var(--text-2)] leading-relaxed">
+              В демо-режиме загрузятся демонстрационные данные пары, чтобы посмотреть все функции Loop. Ваши реальные данные в базе не будут затронуты, а выйти можно в любой момент.
+            </p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => setShowDemoModal(false)}
+                className="flex-1 py-2.5 rounded-xl bg-[var(--surface-2)] font-semibold text-xs text-[var(--text)] cursor-pointer"
+              >
+                Отмена
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowDemoModal(false);
+                  loadDemoCouple();
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-[var(--accent)] font-semibold text-xs text-white cursor-pointer"
+              >
+                Включить демо
+              </button>
+            </div>
           </div>
         </div>
       )}

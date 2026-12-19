@@ -38,6 +38,7 @@ export const CareBaseView: React.FC = () => {
     addCraving,
     toggleCraving,
     flowerPreferences,
+    updateFlowerPreferences,
     wishlist,
     addWishlistItem,
     deleteWishlistItem,
@@ -48,6 +49,11 @@ export const CareBaseView: React.FC = () => {
   // Modals state
   const [showAddCravingModal, setShowAddCravingModal] = useState<boolean>(false);
   const [showFlowersModal, setShowFlowersModal] = useState<boolean>(false);
+  const [isEditingFlowers, setIsEditingFlowers] = useState<boolean>(false);
+  const [flowersFavInput, setFlowersFavInput] = useState<string>('');
+  const [flowersDislikedInput, setFlowersDislikedInput] = useState<string>('');
+  const [flowersColorInput, setFlowersColorInput] = useState<string>('');
+  const [flowersNoteInput, setFlowersNoteInput] = useState<string>('');
   const [showWishlistModal, setShowWishlistModal] = useState<boolean>(false);
 
   // New Craving State
@@ -423,9 +429,17 @@ export const CareBaseView: React.FC = () => {
         </div>
       )}
 
-      {/* MODAL 2: Flowers Details */}
+      {/* MODAL 2: Flowers Details & Editor */}
       {showFlowersModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-[120] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setIsEditingFlowers(false);
+              setShowFlowersModal(false);
+            }
+          }}
+        >
           <div className="bg-[var(--surface-solid)] rounded-[32px] p-6 max-w-md w-full shadow-2xl border border-[var(--card-border)] space-y-4 animate-fadeIn max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -436,50 +450,149 @@ export const CareBaseView: React.FC = () => {
               </div>
               <button
                 type="button"
-                onClick={() => setShowFlowersModal(false)}
-                className="p-1 text-[var(--text-2)] hover:text-[var(--text)] rounded-lg cursor-pointer"
+                onClick={() => {
+                  setIsEditingFlowers(false);
+                  setShowFlowersModal(false);
+                }}
+                aria-label="Закрыть"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--text-2)] hover:text-[var(--text)] rounded-xl hover:bg-[var(--surface-2)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="p-3.5 bg-[var(--surface-2)] rounded-2xl border border-[var(--divider)]">
-                <p className="font-bold text-[var(--text-2)]">Любимые цветы:</p>
-                <p className="text-sm font-black text-rose-600 dark:text-rose-400 mt-1">
-                  {partnerFlowerPrefs.favoriteFlowers?.join(', ') || 'Не указаны'}
-                </p>
-              </div>
+            {isEditingFlowers ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const splitList = (raw: string) =>
+                    raw
+                      .split(',')
+                      .map((s) => s.trim())
+                      .filter(Boolean);
+                  updateFlowerPreferences(otherPartnerId, {
+                    favoriteFlowers: splitList(flowersFavInput),
+                    dislikedFlowers: splitList(flowersDislikedInput),
+                    colorPreferences: splitList(flowersColorInput),
+                    careNotes: flowersNoteInput.trim(),
+                  });
+                  triggerHaptic('success');
+                  setIsEditingFlowers(false);
+                }}
+                className="space-y-3 text-xs"
+              >
+                <div>
+                  <label className="font-bold text-[var(--text-2)] block mb-1">Любимые цветы (через запятую)</label>
+                  <input
+                    type="text"
+                    value={flowersFavInput}
+                    onChange={(e) => setFlowersFavInput(e.target.value)}
+                    placeholder="Пионы, Ромашки, Тюльпаны"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-sm text-[var(--text)]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-[var(--text-2)] block mb-1">Не любит (через запятую)</label>
+                  <input
+                    type="text"
+                    value={flowersDislikedInput}
+                    onChange={(e) => setFlowersDislikedInput(e.target.value)}
+                    placeholder="Гвоздики, Лилии"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-sm text-[var(--text)]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-[var(--text-2)] block mb-1">Цветовая гамма</label>
+                  <input
+                    type="text"
+                    value={flowersColorInput}
+                    onChange={(e) => setFlowersColorInput(e.target.value)}
+                    placeholder="Пастельные тона, Белый, Нежно-розовый"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-sm text-[var(--text)]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-[var(--text-2)] block mb-1">Заметка флористу</label>
+                  <textarea
+                    rows={2}
+                    value={flowersNoteInput}
+                    onChange={(e) => setFlowersNoteInput(e.target.value)}
+                    placeholder="Крафтовая упаковка, без блёсток..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-sm text-[var(--text)] resize-none"
+                  />
+                </div>
+                <div className="flex gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setIsEditingFlowers(false)}
+                    className="flex-1 py-2.5 text-xs font-bold text-[var(--text-2)] bg-[var(--surface-2)] rounded-xl cursor-pointer"
+                  >
+                    Отмена
+                  </button>
+                  <button
+                    type="submit"
+                    className="flex-1 py-2.5 text-xs font-bold text-white bg-[var(--accent)] rounded-xl shadow-xs cursor-pointer"
+                  >
+                    Сохранить
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <>
+                <div className="space-y-3 text-xs">
+                  <div className="p-3.5 bg-[var(--surface-2)] rounded-2xl border border-[var(--divider)]">
+                    <p className="font-bold text-[var(--text-2)]">Любимые цветы:</p>
+                    <p className="text-sm font-black text-rose-600 dark:text-rose-400 mt-1">
+                      {partnerFlowerPrefs.favoriteFlowers?.join(', ') || 'Не указаны'}
+                    </p>
+                  </div>
 
-              <div className="p-3.5 bg-[var(--surface-2)] rounded-2xl border border-[var(--divider)]">
-                <p className="font-bold text-[var(--text-2)]">Не любит:</p>
-                <p className="text-sm font-semibold text-[var(--text-2)] mt-1">
-                  {partnerFlowerPrefs.dislikedFlowers?.join(', ') || 'Нет нелюбимых'}
-                </p>
-              </div>
+                  <div className="p-3.5 bg-[var(--surface-2)] rounded-2xl border border-[var(--divider)]">
+                    <p className="font-bold text-[var(--text-2)]">Не любит:</p>
+                    <p className="text-sm font-semibold text-[var(--text-2)] mt-1">
+                      {partnerFlowerPrefs.dislikedFlowers?.join(', ') || 'Нет нелюбимых'}
+                    </p>
+                  </div>
 
-              <div className="p-3.5 bg-[var(--surface-2)] rounded-2xl border border-[var(--divider)]">
-                <p className="font-bold text-[var(--text-2)]">Цветовая гамма букета:</p>
-                <p className="text-sm font-medium text-[var(--text)] mt-1">
-                  {partnerFlowerPrefs.colorPreferences?.join(', ') || 'Нежные пастельные тона'}
-                </p>
-              </div>
+                  <div className="p-3.5 bg-[var(--surface-2)] rounded-2xl border border-[var(--divider)]">
+                    <p className="font-bold text-[var(--text-2)]">Цветовая гамма букета:</p>
+                    <p className="text-sm font-medium text-[var(--text)] mt-1">
+                      {partnerFlowerPrefs.colorPreferences?.join(', ') || 'Нежные пастельные тона'}
+                    </p>
+                  </div>
 
-              <div className="p-3.5 bg-[var(--surface-2)] rounded-2xl border border-[var(--divider)]">
-                <p className="font-bold text-[var(--text-2)]">Заметка флористу:</p>
-                <p className="text-sm font-medium text-[var(--text)] mt-1">
-                  {partnerFlowerPrefs.careNotes || 'Воздушный крафтовый букет, менять воду раз в 2 дня'}
-                </p>
-              </div>
-            </div>
+                  <div className="p-3.5 bg-[var(--surface-2)] rounded-2xl border border-[var(--divider)]">
+                    <p className="font-bold text-[var(--text-2)]">Заметка флористу:</p>
+                    <p className="text-sm font-medium text-[var(--text)] mt-1">
+                      {partnerFlowerPrefs.careNotes || 'Воздушный крафтовый букет, менять воду раз в 2 дня'}
+                    </p>
+                  </div>
+                </div>
 
-            <button
-              type="button"
-              onClick={() => setShowFlowersModal(false)}
-              className="w-full py-2.5 text-xs font-bold text-white bg-[var(--accent)] rounded-xl shadow-xs cursor-pointer"
-            >
-              Отлично, запомнил(а)
-            </button>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFlowersFavInput((partnerFlowerPrefs.favoriteFlowers || []).join(', '));
+                      setFlowersDislikedInput((partnerFlowerPrefs.dislikedFlowers || []).join(', '));
+                      setFlowersColorInput((partnerFlowerPrefs.colorPreferences || []).join(', '));
+                      setFlowersNoteInput(partnerFlowerPrefs.careNotes || '');
+                      setIsEditingFlowers(true);
+                    }}
+                    className="flex-1 py-2.5 text-xs font-bold text-[var(--text)] bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl cursor-pointer"
+                  >
+                    Настроить
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowFlowersModal(false)}
+                    className="flex-1 py-2.5 text-xs font-bold text-white bg-[var(--accent)] rounded-xl shadow-xs cursor-pointer"
+                  >
+                    Запомнил(а)
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

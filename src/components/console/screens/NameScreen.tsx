@@ -85,7 +85,7 @@ export const NameScreen: React.FC<NameScreenProps> = ({
               value={petName}
               onChange={(e) => setPetName(e.target.value.slice(0, 20))}
               maxLength={20}
-              className="bg-transparent font-pixel text-[10px] text-[#BA0029] tracking-wider uppercase focus:outline-none w-full font-black text-center"
+              className="bg-transparent font-pixel text-[16px] sm:text-xs text-[#BA0029] tracking-wider uppercase focus:outline-none w-full font-black text-center"
               placeholder="Бусинка"
             />
             <span className="font-pixel text-[8.5px] text-[#111C2D]/70">]</span>

@@ -973,7 +973,7 @@ __export(pairService_exports, {
   disconnectPair: () => disconnectPair
 });
 import { eq as eq5, or as or3, and as and2 } from "drizzle-orm";
-import crypto6 from "crypto";
+import crypto7 from "crypto";
 async function acceptPair(cleanMe, cleanPartner) {
   const now = (/* @__PURE__ */ new Date()).toISOString();
   let hasVerifiedRequest = false;
@@ -1049,7 +1049,7 @@ async function acceptPair(cleanMe, cleanPartner) {
           coupleProfile: {
             id: "c-" + Date.now(),
             status: "ACTIVE",
-            linkCode: `LOOP-${crypto6.randomInt(1e3, 1e4)}`,
+            linkCode: `LOOP-${crypto7.randomInt(1e3, 1e4)}`,
             startDate: now.split("T")[0],
             city: updatedMe2.city || updatedPartner2.city || "\u041C\u043E\u0441\u043A\u0432\u0430",
             partner1: {
@@ -1155,7 +1155,7 @@ async function acceptPair(cleanMe, cleanPartner) {
         coupleProfile: {
           id: "c-" + Date.now(),
           status: "ACTIVE",
-          linkCode: `LOOP-${crypto6.randomInt(1e3, 1e4)}`,
+          linkCode: `LOOP-${crypto7.randomInt(1e3, 1e4)}`,
           startDate: now.split("T")[0],
           city: updatedMe.city || updatedPartner.city || "\u041C\u043E\u0441\u043A\u0432\u0430",
           partner1: {
@@ -1276,7 +1276,7 @@ async function createPairRequest(fromUser, toUser) {
   const cleanFrom = fromUser.login.toLowerCase();
   const cleanTo = toUser.login.toLowerCase();
   const now = (/* @__PURE__ */ new Date()).toISOString();
-  const reqId = crypto6.randomUUID();
+  const reqId = crypto7.randomUUID();
   const reqObj = {
     id: reqId,
     fromLogin: cleanFrom,
@@ -1364,8 +1364,10 @@ import { sql as sql6 } from "drizzle-orm";
 
 // src/server/core/config.ts
 init_logger();
+import crypto2 from "crypto";
 import dotenv from "dotenv";
 dotenv.config();
+var EPHEMERAL_DEV_JWT_SECRET = crypto2.randomBytes(32).toString("hex");
 function parseAllowedOrigins() {
   const custom = process.env.ALLOWED_ORIGINS;
   if (custom) {
@@ -1393,9 +1395,9 @@ function loadConfig() {
       logger.warn("\u0412\u041D\u0418\u041C\u0410\u041D\u0418\u0415: \u041F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u0430\u044F DATABASE_URL / NEON_DATABASE_URL \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u0432 \u043F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0445 \u043E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u044F Vercel. \u0414\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u0441\u0442\u0440\u043E\u043A\u0443 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F \u043A Neon PostgreSQL \u0432 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445 \u043F\u0440\u043E\u0435\u043A\u0442\u0430 Vercel.");
     }
   } else {
-    if (!jwtSecret) {
-      logger.warn("JWT_SECRET is missing from environment. Using fallback (NOT safe for production).");
-      jwtSecret = "loop_secret_fallback_12345";
+    if (!jwtSecret || jwtSecret.trim() === "") {
+      logger.warn("JWT_SECRET is missing from environment. Generated an ephemeral in-memory secret for this process (set JWT_SECRET in .env for persistent sessions).");
+      jwtSecret = EPHEMERAL_DEV_JWT_SECRET;
     }
   }
   const GROQ_API_KEY = process.env.GROQ_API_KEY;
@@ -1420,7 +1422,7 @@ init_logger();
 init_client();
 init_schema();
 import { eq as eq2 } from "drizzle-orm";
-import crypto3 from "crypto";
+import crypto4 from "crypto";
 init_storageService();
 
 // src/server/services/aiService.ts
@@ -1429,7 +1431,7 @@ init_schema();
 init_logger();
 init_storageService();
 import { GoogleGenAI } from "@google/genai";
-import crypto2 from "crypto";
+import crypto3 from "crypto";
 var GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
 var GROQ_MODEL_NAME = "qwen/qwen3.8-27b";
 var DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
@@ -1586,7 +1588,7 @@ async function saveAIMessageToDb(userLogin, prompt, reply) {
   const cleanLogin = String(userLogin).trim().toLowerCase().replace(/^@/, "");
   const now = (/* @__PURE__ */ new Date()).toISOString();
   const userMsg = {
-    id: crypto2.randomUUID(),
+    id: crypto3.randomUUID(),
     coupleId: `ai_${cleanLogin}`,
     senderLogin: cleanLogin,
     role: "partner1",
@@ -1595,7 +1597,7 @@ async function saveAIMessageToDb(userLogin, prompt, reply) {
     createdAt: now
   };
   const aiMsg = {
-    id: crypto2.randomUUID(),
+    id: crypto3.randomUUID(),
     coupleId: `ai_${cleanLogin}`,
     senderLogin: "ai_owl",
     role: "ai",
@@ -1648,7 +1650,7 @@ async function getCoupleChatMessages(coupleId) {
 async function saveChatMessage(params) {
   const now = (/* @__PURE__ */ new Date()).toISOString();
   const msg = {
-    id: crypto3.randomUUID(),
+    id: crypto4.randomUUID(),
     coupleId: params.coupleId,
     senderLogin: params.senderLogin,
     role: params.role || "partner1",
@@ -1727,12 +1729,6 @@ function errorHandler(err, req, res, next) {
     code: err.code || fallbackCode
   });
 }
-
-// src/server/app.ts
-init_storageService();
-
-// src/server/modules/auth/auth.routes.ts
-import { Router } from "express";
 
 // src/server/shared/middleware/rateLimiter.ts
 import rateLimit from "express-rate-limit";
@@ -1823,6 +1819,23 @@ var photoUploadLimiter = rateLimit({
     });
   }
 });
+var errorLogLimiter = rateLimit({
+  windowMs: 60 * 1e3,
+  // 1 minute
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: isTestEnvironment,
+  handler: (_req, res) => {
+    res.status(429).json({ error: "Too many error reports" });
+  }
+});
+
+// src/server/app.ts
+init_storageService();
+
+// src/server/modules/auth/auth.routes.ts
+import { Router } from "express";
 
 // src/server/shared/middleware/validation.ts
 function validateBody(schema) {
@@ -1894,7 +1907,7 @@ init_client();
 init_schema();
 init_logger();
 import webpush from "web-push";
-import crypto4 from "crypto";
+import crypto5 from "crypto";
 import { sql as sql2, eq as eq3 } from "drizzle-orm";
 var VAPID_PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY;
 var VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY;
@@ -1919,7 +1932,7 @@ async function savePushSubscription(params) {
   const cleanLogin = String(params.userLogin || "").toLowerCase().replace(/^@/, "").trim();
   if (!cleanLogin || !params.subscription) return;
   const endpoint = params.subscription.endpoint;
-  const subId = crypto4.randomUUID();
+  const subId = crypto5.randomUUID();
   if (isSqlConfigured() && db) {
     try {
       if (endpoint) {
@@ -2417,7 +2430,7 @@ init_schema();
 init_client();
 init_storageService();
 import bcrypt from "bcryptjs";
-import crypto5 from "crypto";
+import crypto6 from "crypto";
 
 // src/server/core/types.ts
 function toSafeUser(user) {
@@ -2444,7 +2457,7 @@ async function registerUser(params) {
   const salt = await bcrypt.genSalt(10);
   const passwordHash = await bcrypt.hash(params.password, salt);
   const now = (/* @__PURE__ */ new Date()).toISOString();
-  const userId = crypto5.randomUUID();
+  const userId = crypto6.randomUUID();
   const newUser = {
     id: userId,
     login: cleanLogin,
@@ -2550,7 +2563,7 @@ async function syncAccounts(accounts) {
         const cleanLogin = String(acc.login).toLowerCase().replace(/^@/, "");
         const passwordHash = acc.passwordHash || await bcrypt.hash(acc.password || "password123", 10);
         await upsertUser({
-          id: acc.id || crypto5.randomUUID(),
+          id: acc.id || crypto6.randomUUID(),
           login: cleanLogin,
           passwordHash,
           name: acc.name || cleanLogin,
@@ -2886,18 +2899,27 @@ function isUserInCouple(coupleId, userLogin) {
   return false;
 }
 async function getAllowedCoupleKeys(userLogin) {
-  const keys = /* @__PURE__ */ new Set([userLogin, `ai_${userLogin}`]);
+  const cleanUser = userLogin.toLowerCase().trim().replace(/^@/, "");
+  const keys = /* @__PURE__ */ new Set([cleanUser, `ai_${cleanUser}`]);
   try {
-    const user = await findUserByLogin(userLogin);
+    const user = await findUserByLogin(cleanUser);
     const rawPartner = user?.partnerLogin ? String(user.partnerLogin).toLowerCase().trim().replace(/^@/, "") : null;
     if (rawPartner) {
-      keys.add(`${userLogin}_${rawPartner}`);
-      keys.add(`${rawPartner}_${userLogin}`);
-      keys.add(getPairKey(userLogin, rawPartner));
+      keys.add(`${cleanUser}_${rawPartner}`);
+      keys.add(`${rawPartner}_${cleanUser}`);
+      keys.add(getPairKey(cleanUser, rawPartner));
     }
   } catch {
   }
   return keys;
+}
+async function isUserAuthorizedForCouple(coupleId, userLogin) {
+  if (!coupleId || !userLogin) return false;
+  const cleanUser = userLogin.toLowerCase().trim().replace(/^@/, "");
+  const cleanCouple = coupleId.toLowerCase().trim();
+  if (!cleanUser || !cleanCouple) return false;
+  const allowed = await getAllowedCoupleKeys(cleanUser);
+  return allowed.has(cleanCouple);
 }
 async function requirePairOwnership(req, res, next) {
   const userLogin = req.user?.login;
@@ -2966,8 +2988,9 @@ async function requirePairOwnership(req, res, next) {
     }
   }
   if (coupleId) {
+    const normalizedCoupleId = coupleId.toLowerCase().trim();
     const allowed = await getAllowedCoupleKeys(userLogin);
-    if (!allowed.has(coupleId)) {
+    if (!allowed.has(normalizedCoupleId)) {
       logger.security("\u041E\u0442\u043A\u0430\u0437 \u0432 \u0434\u043E\u0441\u0442\u0443\u043F\u0435 (IDOR: \u043A\u043B\u044E\u0447 \u043D\u0435 \u0441\u043E\u0432\u043F\u0430\u0434\u0430\u0435\u0442 \u0441 \u0441\u043E\u044E\u0437\u043E\u043C \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F)", {
         userLogin,
         targetCoupleId: coupleId,
@@ -2975,7 +2998,7 @@ async function requirePairOwnership(req, res, next) {
       });
       return res.status(403).json({ error: "\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430", code: "FORBIDDEN" });
     }
-    req.couple = { id: coupleId };
+    req.couple = { id: normalizedCoupleId };
   }
   next();
 }
@@ -2995,14 +3018,14 @@ var joinInviteSchema = z3.object({
 
 // src/server/modules/couple-data/couple.service.ts
 init_storageService();
-import crypto8 from "crypto";
+import crypto9 from "crypto";
 
 // src/server/services/analytics.ts
 init_client();
 init_schema();
 init_logger();
 import { eq as eq7, and as and4, gte } from "drizzle-orm";
-import crypto7 from "crypto";
+import crypto8 from "crypto";
 async function recordDailyMetrics(coupleId, metricDate, data) {
   try {
     let moodAverage = null;
@@ -3049,7 +3072,7 @@ async function recordDailyMetrics(coupleId, metricDate, data) {
       return;
     }
     await db.insert(relationshipMetrics).values({
-      id: crypto7.randomUUID(),
+      id: crypto8.randomUUID(),
       coupleId,
       metricDate,
       radarScores,
@@ -3202,13 +3225,13 @@ function computeCoupleRatingAnalytics(params) {
   const p1TapsCount = loveTaps.length;
   const pulseCount = pulseHistory.length;
   const completedChallenges = challenges.filter((c) => c.partner1Completed || c.partner2Completed);
-  testXP = (p1TestsCount + p2TestsCount) * 150 + bothTestsCount * 100;
-  dateXP = dateInvites.length * 40 + confirmedDates.length * 100 + completedReviews.length * 150;
-  reactionXP = p1TapsCount * 10 + pulseCount * 25 + 50;
+  testXP = (p1TestsCount + p2TestsCount) * 100 + bothTestsCount * 50;
+  dateXP = dateInvites.length * 20 + confirmedDates.length * 50 + completedReviews.length * 80;
+  reactionXP = p1TapsCount * 5 + pulseCount * 25;
   careXP = fulfilledCravings.length * 50 + smallCravings.length * 20;
   challengeXP = completedChallenges.length * 60;
-  p1XP = p1TestsCount * 150 + bothTestsCount * 50 + Math.round(dateXP * 0.48) + Math.round(reactionXP * 0.52) + Math.round(careXP * 0.5);
-  p2XP = p2TestsCount * 150 + bothTestsCount * 50 + Math.round(dateXP * 0.52) + Math.round(reactionXP * 0.48) + Math.round(careXP * 0.5);
+  p1XP = p1TestsCount * 100 + bothTestsCount * 25 + Math.round(dateXP * 0.5) + Math.round(reactionXP * 0.5) + Math.round(careXP * 0.5);
+  p2XP = p2TestsCount * 100 + bothTestsCount * 25 + Math.round(dateXP * 0.5) + Math.round(reactionXP * 0.5) + Math.round(careXP * 0.5);
   if (xpHistory && xpHistory.length > 0) {
     xpHistory.forEach((entry) => {
       if (entry.partnerId === "partner1") p1XP += entry.points;
@@ -3219,12 +3242,9 @@ function computeCoupleRatingAnalytics(params) {
       }
     });
   }
-  const effectiveTotal = Math.max(totalXP, p1XP + p2XP, 50);
-  if (p1XP + p2XP === 0) {
-    p1XP = Math.round(effectiveTotal * 0.52);
-    p2XP = Math.round(effectiveTotal * 0.48);
-  }
-  const partner1Percent = Math.min(95, Math.max(5, Math.round(p1XP / (p1XP + p2XP) * 100)));
+  const effectiveTotal = Math.max(totalXP, p1XP + p2XP, 0);
+  const partnerSum = p1XP + p2XP;
+  const partner1Percent = partnerSum > 0 ? Math.min(95, Math.max(5, Math.round(p1XP / partnerSum * 100))) : 50;
   const partner2Percent = 100 - partner1Percent;
   const balanceDiff = Math.abs(partner1Percent - partner2Percent);
   const balanceScore = Math.max(10, 100 - balanceDiff * 2);
@@ -3297,48 +3317,43 @@ function computeCoupleRatingAnalytics(params) {
       xpPerAction: "+60 XP \u0437\u0430 \u0447\u0435\u043B\u043B\u0435\u043D\u0434\u0436"
     }
   ];
-  const timelineData = [
-    {
-      name: "\u0421\u0442\u0430\u0440\u0442",
-      total: Math.round(effectiveTotal * 0.15),
-      p1: Math.round(p1XP * 0.15),
-      p2: Math.round(p2XP * 0.15),
-      tests: Math.round(testXP * 0.2),
-      dates: Math.round(dateXP * 0.1),
-      reactions: Math.round(reactionXP * 0.1),
-      care: Math.round(careXP * 0.1)
-    },
-    {
-      name: "\u041D\u0435\u0434\u0435\u043B\u044F 1",
-      total: Math.round(effectiveTotal * 0.35),
-      p1: Math.round(p1XP * 0.35),
-      p2: Math.round(p2XP * 0.35),
-      tests: Math.round(testXP * 0.4),
-      dates: Math.round(dateXP * 0.3),
-      reactions: Math.round(reactionXP * 0.35),
-      care: Math.round(careXP * 0.3)
-    },
-    {
-      name: "\u041D\u0435\u0434\u0435\u043B\u044F 2",
-      total: Math.round(effectiveTotal * 0.65),
-      p1: Math.round(p1XP * 0.65),
-      p2: Math.round(p2XP * 0.65),
-      tests: Math.round(testXP * 0.7),
-      dates: Math.round(dateXP * 0.6),
-      reactions: Math.round(reactionXP * 0.7),
-      care: Math.round(careXP * 0.65)
-    },
-    {
-      name: "\u0421\u0435\u0439\u0447\u0430\u0441",
-      total: effectiveTotal,
-      p1: p1XP,
-      p2: p2XP,
-      tests: testXP,
-      dates: dateXP,
-      reactions: reactionXP,
-      care: careXP
+  const timelineData = (() => {
+    const sorted = [...xpHistory || []].filter((e) => e && typeof e.points === "number" && e.timestamp).sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+    if (sorted.length === 0) {
+      return [
+        { name: "\u0421\u0442\u0430\u0440\u0442", total: 0, p1: 0, p2: 0, tests: 0, dates: 0, reactions: 0, care: 0 },
+        { name: "\u0421\u0435\u0439\u0447\u0430\u0441", total: effectiveTotal, p1: p1XP, p2: p2XP, tests: testXP, dates: dateXP, reactions: reactionXP, care: careXP }
+      ];
     }
-  ];
+    const byDate = /* @__PURE__ */ new Map();
+    let accTotal = 0, accP1 = 0, accP2 = 0, accTests = 0, accDates = 0, accReactions = 0, accCare = 0;
+    for (const entry of sorted) {
+      const d = new Date(entry.timestamp);
+      const label = Number.isNaN(d.getTime()) ? "\u0420\u0430\u043D\u0435\u0435" : d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" });
+      accTotal += entry.points;
+      if (entry.partnerId === "partner1") accP1 += entry.points;
+      else if (entry.partnerId === "partner2") accP2 += entry.points;
+      else {
+        accP1 += Math.round(entry.points / 2);
+        accP2 += Math.round(entry.points / 2);
+      }
+      if (entry.category === "test") accTests += entry.points;
+      else if (entry.category === "date") accDates += entry.points;
+      else if (entry.category === "craving") accCare += entry.points;
+      else accReactions += entry.points;
+      byDate.set(label, {
+        total: accTotal,
+        p1: accP1,
+        p2: accP2,
+        tests: accTests,
+        dates: accDates,
+        reactions: accReactions,
+        care: accCare
+      });
+    }
+    const points = Array.from(byDate.entries()).slice(-7).map(([name, vals]) => ({ name, ...vals }));
+    return points.length === 1 ? [{ name: "\u0421\u0442\u0430\u0440\u0442", total: 0, p1: 0, p2: 0, tests: 0, dates: 0, reactions: 0, care: 0 }, ...points] : points;
+  })();
   return {
     totalXP: effectiveTotal,
     levelInfo,
@@ -3427,7 +3442,7 @@ async function fetchCoupleDataByLogins(login1, login2) {
 async function generateInviteCode(requesterLogin) {
   const cleanLogin = String(requesterLogin || "").toLowerCase().trim().replace(/^@/, "");
   if (!cleanLogin) throw { status: 401, message: "\u0422\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044F \u0430\u0432\u0442\u043E\u0440\u0438\u0437\u0430\u0446\u0438\u044F" };
-  const code = `LOOP-${crypto8.randomInt(1e5, 1e6)}`;
+  const code = `LOOP-${crypto9.randomInt(1e5, 1e6)}`;
   const expiresAt = new Date(Date.now() + 10 * 60 * 1e3).toISOString();
   if (isSqlConfigured() && db) {
     try {
@@ -3600,7 +3615,7 @@ var petSwitchSchema = z4.object({
 init_client();
 init_schema();
 import { eq as eq9, and as and5, or as or5, gte as gte2, sql as sql4 } from "drizzle-orm";
-import crypto9 from "crypto";
+import crypto10 from "crypto";
 init_storageService();
 var isProd6 = () => process.env.NODE_ENV === "production";
 var DEFAULT_PET_STATE = {
@@ -3790,7 +3805,7 @@ async function getPetState(userLogin) {
     if (!saved) {
       return {
         ...DEFAULT_PET_STATE,
-        id: crypto9.randomUUID(),
+        id: crypto10.randomUUID(),
         coupleId: coupleInfo.coupleId,
         pairKey: coupleInfo.pairKey,
         isOnboardingCompleted: false,
@@ -3811,7 +3826,7 @@ async function getPetState(userLogin) {
     if (row.length === 0) {
       return {
         ...DEFAULT_PET_STATE,
-        id: crypto9.randomUUID(),
+        id: crypto10.randomUUID(),
         coupleId: coupleInfo.coupleId,
         pairKey: coupleInfo.pairKey,
         isOnboardingCompleted: false,
@@ -3869,7 +3884,7 @@ async function createPet(userLogin, species, name) {
       };
     }
     const newPet2 = {
-      id: crypto9.randomUUID(),
+      id: crypto10.randomUUID(),
       coupleId: coupleInfo.coupleId,
       pairKey: coupleInfo.pairKey,
       species,
@@ -3926,7 +3941,7 @@ async function createPet(userLogin, species, name) {
       expGained: 25
     };
   }
-  const petId = crypto9.randomUUID();
+  const petId = crypto10.randomUUID();
   const newPet = {
     id: petId,
     coupleId: coupleInfo.coupleId,
@@ -4042,7 +4057,7 @@ async function performPetAction(userLogin, action) {
     store.couplePets[coupleInfo.pairKey] = state;
     if (!store.coupleEvents) store.coupleEvents = [];
     store.coupleEvents.push({
-      id: `${Date.now()}_${crypto9.randomUUID().replace(/-/g, "").slice(0, 6)}`,
+      id: `${Date.now()}_${crypto10.randomUUID().replace(/-/g, "").slice(0, 6)}`,
       coupleId: coupleInfo.coupleId,
       targetLogin: "",
       senderLogin: userLogin,
@@ -4124,7 +4139,7 @@ async function performPetAction(userLogin, action) {
       const { state: leveledState, levelUp } = checkLevelUp(state);
       state = leveledState;
       await tx.update(couplePets).set(state).where(eq9(couplePets.pairKey, coupleInfo.pairKey));
-      const eventId = `${Date.now()}_${crypto9.randomUUID().replace(/-/g, "").slice(0, 6)}`;
+      const eventId = `${Date.now()}_${crypto10.randomUUID().replace(/-/g, "").slice(0, 6)}`;
       await tx.insert(coupleEvents).values({
         id: eventId,
         coupleId: coupleInfo.coupleId,
@@ -4276,7 +4291,7 @@ async function awardCoupleXP(coupleId, xp, _reason) {
   }
 }
 async function logPetEvent(coupleId, userLogin, eventType, payload) {
-  const eventId = `${Date.now()}_${crypto9.randomUUID().replace(/-/g, "").slice(0, 6)}`;
+  const eventId = `${Date.now()}_${crypto10.randomUUID().replace(/-/g, "").slice(0, 6)}`;
   const nowIso = (/* @__PURE__ */ new Date()).toISOString();
   if (!isSqlConfigured() || !db) {
     if (isProd6()) return;
@@ -4343,7 +4358,7 @@ function getActionMessage(action, levelUp, actionName, emoji) {
 
 // src/server/modules/pet/pet.routes.ts
 var petRouter = Router4();
-petRouter.get("/", requireAuth, async (req, res, next) => {
+var handleGetPetState = async (req, res, next) => {
   try {
     const login = req.user?.login;
     if (!login) {
@@ -4355,7 +4370,9 @@ petRouter.get("/", requireAuth, async (req, res, next) => {
     logger.error("\u041E\u0448\u0438\u0431\u043A\u0430 \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u044F \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F \u043F\u0438\u0442\u043E\u043C\u0446\u0430", err);
     next(err);
   }
-});
+};
+petRouter.get("/", requireAuth, handleGetPetState);
+petRouter.get("/state", requireAuth, handleGetPetState);
 petRouter.post("/birth", requireAuth, validateBody(petBirthSchema), async (req, res, next) => {
   try {
     const login = req.user?.login;
@@ -4800,7 +4817,12 @@ chatRouter.get(["/messages", "/messages/:coupleId", "/message"], requireAuth, as
       const partner = userInDb?.partnerLogin ? userInDb.partnerLogin.toLowerCase().trim().replace(/^@/, "") : null;
       coupleId = partner ? [cleanUser, partner].sort().join("_") : cleanUser;
     }
-    if (!isUserInCouple(coupleId, userLogin)) {
+    if (!await isUserAuthorizedForCouple(coupleId, userLogin)) {
+      logger.security("\u041E\u0442\u043A\u0430\u0437 \u0432 \u0434\u043E\u0441\u0442\u0443\u043F\u0435 \u043A \u0438\u0441\u0442\u043E\u0440\u0438\u0438 \u0447\u0430\u0442\u0430 (IDOR)", {
+        userLogin,
+        coupleId,
+        ip: req.ip
+      });
       return res.status(403).json({ error: "\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043A \u0434\u0430\u043D\u043D\u043E\u0439 \u043F\u0435\u0440\u0435\u043F\u0438\u0441\u043A\u0435" });
     }
     const messages = await getCoupleChatMessages(coupleId);
@@ -4823,7 +4845,12 @@ chatRouter.post(["/messages", "/message"], requireAuth, validateBody(chatMessage
       const partner = userInDb?.partnerLogin ? userInDb.partnerLogin.toLowerCase().trim().replace(/^@/, "") : null;
       coupleId = partner ? [cleanUser, partner].sort().join("_") : cleanUser;
     }
-    if (!isUserInCouple(coupleId, userLogin)) {
+    if (!await isUserAuthorizedForCouple(coupleId, userLogin)) {
+      logger.security("\u041E\u0442\u043A\u0430\u0437 \u0432 \u043E\u0442\u043F\u0440\u0430\u0432\u043A\u0435 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0432 \u0447\u0443\u0436\u0443\u044E \u043F\u0435\u0440\u0435\u043F\u0438\u0441\u043A\u0443 (IDOR)", {
+        userLogin,
+        coupleId,
+        ip: req.ip
+      });
       return res.status(403).json({ error: "\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043A \u0434\u0430\u043D\u043D\u043E\u0439 \u043F\u0435\u0440\u0435\u043F\u0438\u0441\u043A\u0435" });
     }
     if (senderLogin) {
@@ -4932,10 +4959,13 @@ aiRouter.get("/messages/:login", requireAuth, requirePairOwnership, async (req, 
 });
 aiRouter.post("/chat", aiLimiter, requireAuth, validateBody(aiChatMessageSchema), async (req, res, next) => {
   try {
-    const { messages, userLogin: bodyLogin } = req.body;
+    const { messages } = req.body;
     const coupleContext = req.body.context || req.body.coupleContext;
     const currentPartner = req.body.currentPartner;
-    const callerLogin = req.user?.login || bodyLogin;
+    const callerLogin = req.user?.login;
+    if (!callerLogin) {
+      return res.status(401).json({ error: "\u041D\u0435\u043E\u0431\u0445\u043E\u0434\u0438\u043C\u0430 \u0430\u0432\u0442\u043E\u0440\u0438\u0437\u0430\u0446\u0438\u044F" });
+    }
     const partnerName = currentPartner?.name || "\u041F\u0430\u0440\u0442\u043D\u0451\u0440";
     const partner2Name = coupleContext?.user2?.name || "\u0412\u0442\u043E\u0440\u043E\u0439 \u043F\u0430\u0440\u0442\u043D\u0451\u0440";
     const lastUserMessage = messages[messages.length - 1];
@@ -5015,12 +5045,16 @@ aiRouter.post("/chat", aiLimiter, requireAuth, validateBody(aiChatMessageSchema)
 });
 aiRouter.post("/generate-report", aiLimiter, requireAuth, async (req, res, next) => {
   try {
-    const coupleProfile = req.body?.coupleProfile || req.body?.coupleData?.coupleProfile || {
+    const rawCoupleData = req.body?.coupleData;
+    const coupleProfile = req.body?.coupleProfile || rawCoupleData?.coupleProfile || (rawCoupleData?.partner1 || rawCoupleData?.partner2 ? {
+      partner1: typeof rawCoupleData.partner1 === "string" ? { name: rawCoupleData.partner1 } : rawCoupleData.partner1 || { name: "\u041F\u0430\u0440\u0442\u043D\u0451\u0440 1" },
+      partner2: typeof rawCoupleData.partner2 === "string" ? { name: rawCoupleData.partner2 } : rawCoupleData.partner2 || { name: "\u041F\u0430\u0440\u0442\u043D\u0451\u0440 2" }
+    } : {
       partner1: { name: "\u041F\u0430\u0440\u0442\u043D\u0451\u0440 1" },
       partner2: { name: "\u041F\u0430\u0440\u0442\u043D\u0451\u0440 2" }
-    };
-    const pulseHistory = req.body?.pulseHistory || req.body?.coupleData?.pulseHistory || [];
-    const tests = req.body?.tests || req.body?.coupleData?.tests || [];
+    });
+    const pulseHistory = req.body?.pulseHistory || rawCoupleData?.pulseHistory || rawCoupleData?.pulse || [];
+    const tests = req.body?.tests || rawCoupleData?.tests || [];
     const report = calculateCoupleAnalysis(coupleProfile, pulseHistory, tests);
     return res.status(200).json({
       success: true,
@@ -5029,7 +5063,10 @@ aiRouter.post("/generate-report", aiLimiter, requireAuth, async (req, res, next)
       strengths: report.strengths.map((s) => s.title),
       growthZones: report.growthZones.map((g) => g.title),
       gottmanTips: report.growthZones[0]?.gottmanExercise || "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0443\u0439\u0442\u0435 \u0435\u0436\u0435\u0434\u043D\u0435\u0432\u043D\u044B\u0439 15-\u043C\u0438\u043D\u0443\u0442\u043D\u044B\u0439 \u0440\u0438\u0442\u0443\u0430\u043B \xAB\u0420\u0430\u0437\u0433\u0440\u0443\u0437\u043A\u0430 \u043F\u043E\u0441\u043B\u0435 \u0440\u0430\u0431\u043E\u0447\u0435\u0433\u043E \u0434\u043D\u044F\xBB.",
-      report,
+      report: {
+        ...report,
+        title: report.archetypeTitle
+      },
       source: "deterministic_engine"
     });
   } catch (err) {
@@ -5091,7 +5128,7 @@ import { and as and7, desc as desc2, eq as eq11, inArray as inArray2, or as or7 
 init_client();
 init_schema();
 init_logger();
-import crypto10 from "crypto";
+import crypto11 from "crypto";
 async function detectRiskZones(metrics) {
   const risks = [];
   if (metrics.length < 14) return risks;
@@ -5169,7 +5206,7 @@ async function generateWeeklyInsight(coupleId, contextData) {
   if (isSqlConfigured() && db) {
     try {
       await db.insert(aiInsights).values({
-        id: crypto10.randomUUID(),
+        id: crypto11.randomUUID(),
         coupleId,
         type,
         content: insightContent,
@@ -5188,7 +5225,7 @@ async function generateWeeklyInsight(coupleId, contextData) {
 // src/server/modules/tests/tests.service.ts
 init_client();
 init_schema();
-import crypto11 from "crypto";
+import crypto12 from "crypto";
 import { eq as eq10, and as and6 } from "drizzle-orm";
 
 // src/shared/tests.registry.ts
@@ -5744,7 +5781,7 @@ async function atomicSubmitTestAnswers(testId, coupleId, userLogin, answers) {
         )
       ).limit(1);
       if (!session.length) {
-        const newSessionId = crypto11.randomUUID();
+        const newSessionId = crypto12.randomUUID();
         const [created] = await tx.insert(testSessions).values({
           id: newSessionId,
           testId,
@@ -5759,7 +5796,7 @@ async function atomicSubmitTestAnswers(testId, coupleId, userLogin, answers) {
         and6(eq10(testAnswers.sessionId, sessionId2), eq10(testAnswers.userId, userId))
       );
       const answerRecords = answers.map((a) => ({
-        id: crypto11.randomUUID(),
+        id: crypto12.randomUUID(),
         sessionId: sessionId2,
         userId,
         questionId: a.questionId,
@@ -5795,7 +5832,7 @@ async function atomicSubmitTestAnswers(testId, coupleId, userLogin, answers) {
   if (!store.userPsychProfiles) store.userPsychProfiles = {};
   if (!store.coupleReports) store.coupleReports = {};
   if (!store.testDrafts) store.testDrafts = {};
-  const sessionId = crypto11.randomUUID();
+  const sessionId = crypto12.randomUUID();
   const nowIso = (/* @__PURE__ */ new Date()).toISOString();
   store.testSessions.push({
     id: sessionId,
@@ -5813,7 +5850,7 @@ async function atomicSubmitTestAnswers(testId, coupleId, userLogin, answers) {
   );
   for (const a of answers) {
     store.testAnswers.push({
-      id: crypto11.randomUUID(),
+      id: crypto12.randomUUID(),
       sessionId,
       userId: cleanLogin,
       questionId: a.questionId,
@@ -5866,7 +5903,7 @@ async function atomicSubmitTestAnswers(testId, coupleId, userLogin, answers) {
       if (p1Scales?.s1 != null && p2Scales?.s1 != null) {
         const matrixResult = calculateCoupleMatrix(p1Scales, p2Scales);
         store.coupleReports[coupleId] = {
-          id: crypto11.randomUUID(),
+          id: crypto12.randomUUID(),
           coupleId,
           radarMetrics: matrixResult.radar,
           archetypeTitle: matrixResult.archetype.title,
@@ -5916,7 +5953,7 @@ async function submitTestAnswer(params) {
           )
         ).limit(1);
         if (!session.length) {
-          const newSessionId = crypto11.randomUUID();
+          const newSessionId = crypto12.randomUUID();
           const [created] = await tx.insert(testSessions).values({
             id: newSessionId,
             testId: params.testId,
@@ -5929,7 +5966,7 @@ async function submitTestAnswer(params) {
         sessionId = session[0].id;
       }
       await tx.insert(testAnswers).values({
-        id: crypto11.randomUUID(),
+        id: crypto12.randomUUID(),
         sessionId,
         userId,
         questionId: params.questionId,
@@ -6208,7 +6245,7 @@ async function _triggerCoupleReportIfReady(tx, coupleId, userId) {
   };
   await tx.insert(coupleReports).values({
     ...reportValues,
-    id: crypto11.randomUUID(),
+    id: crypto12.randomUUID(),
     createdAt: /* @__PURE__ */ new Date()
   }).onConflictDoUpdate({
     target: [coupleReports.coupleId],
@@ -6417,7 +6454,7 @@ init_client();
 init_logger();
 init_storageService();
 init_errors();
-import crypto12 from "crypto";
+import crypto13 from "crypto";
 var isProd8 = () => process.env.NODE_ENV === "production";
 function detectMimeType(buffer) {
   if (!buffer || buffer.length < 12) return null;
@@ -6439,7 +6476,7 @@ var PhotoStorageService = class {
    * Сохранить фото в базу данных (BYTEA) и вернуть только метаданные
    */
   async savePhoto(input) {
-    const id = input.id || crypto12.randomUUID();
+    const id = input.id || crypto13.randomUUID();
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const caption = input.caption?.trim() || null;
     const width = typeof input.width === "number" ? input.width : null;
@@ -6868,7 +6905,7 @@ photoRouter.post(
       const caption = req.body.caption ? String(req.body.caption).trim() : void 0;
       const width = req.body.width ? parseInt(String(req.body.width), 10) : void 0;
       const height = req.body.height ? parseInt(String(req.body.height), 10) : void 0;
-      if (!coupleId || !isUserInCouple(coupleId, userLogin)) {
+      if (!coupleId || !await isUserAuthorizedForCouple(coupleId, userLogin)) {
         logger.security("\u041E\u0442\u043A\u0430\u0437 \u0432 \u0434\u043E\u0441\u0442\u0443\u043F\u0435: \u043F\u043E\u043F\u044B\u0442\u043A\u0430 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u0444\u043E\u0442\u043E \u0432 \u0447\u0443\u0436\u0443\u044E \u043F\u0430\u0440\u0443 (IDOR)", {
           userLogin,
           coupleId,
@@ -6934,7 +6971,7 @@ photoRouter.get("/image/:id", requireAuth, async (req, res) => {
     if (!photo) {
       return res.status(404).json({ error: "\u0424\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044F \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430" });
     }
-    if (!isUserInCouple(photo.coupleId, userLogin)) {
+    if (!await isUserAuthorizedForCouple(photo.coupleId, userLogin)) {
       logger.security("\u041D\u0435\u0441\u0430\u043D\u043A\u0446\u0438\u043E\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F \u043F\u043E\u043F\u044B\u0442\u043A\u0430 \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \u0444\u043E\u0442\u043E (IDOR)", {
         userLogin,
         photoId,
@@ -6962,7 +6999,7 @@ photoRouter.delete("/:id", requireAuth, async (req, res) => {
     if (!photo) {
       return res.status(404).json({ error: "\u0424\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044F \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430" });
     }
-    const canDelete = isUserInCouple(photo.coupleId, userLogin) || photo.uploaderLogin === userLogin;
+    const canDelete = await isUserAuthorizedForCouple(photo.coupleId, userLogin) || photo.uploaderLogin === userLogin;
     if (!canDelete) {
       logger.security("\u041D\u0435\u0441\u0430\u043D\u043A\u0446\u0438\u043E\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F \u043F\u043E\u043F\u044B\u0442\u043A\u0430 \u0443\u0434\u0430\u043B\u0435\u043D\u0438\u044F \u0444\u043E\u0442\u043E (IDOR)", {
         userLogin,
@@ -7004,6 +7041,7 @@ var touchEventSchema = z6.object({
 });
 
 // src/server/modules/realtime/realtime.routes.ts
+init_storageService();
 var realtimeRouter = Router8();
 realtimeRouter.post("/heartbeat", requireAuth, async (req, res) => {
   try {
@@ -7024,9 +7062,18 @@ realtimeRouter.get("/events-poll", requireAuth, async (req, res) => {
     if (!login) {
       return res.status(400).json({ error: "\u041D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D \u043B\u043E\u0433\u0438\u043D" });
     }
+    const requestedCoupleId = typeof req.query?.coupleId === "string" ? req.query.coupleId.trim() : void 0;
+    if (requestedCoupleId && !await isUserAuthorizedForCouple(requestedCoupleId, login)) {
+      logger.security("\u041E\u0442\u043A\u0430\u0437 \u0432 \u0434\u043E\u0441\u0442\u0443\u043F\u0435 (IDOR: events-poll coupleId)", {
+        userLogin: login,
+        coupleId: requestedCoupleId,
+        ip: req.ip
+      });
+      return res.status(403).json({ error: "\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430" });
+    }
     const result = await getEventsPoll({
       login,
-      coupleId: req.query?.coupleId,
+      coupleId: requestedCoupleId,
       lastEventId: req.query?.lastEventId,
       since: req.query?.since
     });
@@ -7036,16 +7083,45 @@ realtimeRouter.get("/events-poll", requireAuth, async (req, res) => {
     return res.status(500).json({ error: "\u041E\u0448\u0438\u0431\u043A\u0430 \u043E\u043F\u0440\u043E\u0441\u0430 \u0441\u043E\u0431\u044B\u0442\u0438\u0439" });
   }
 });
-realtimeRouter.post(["/touch", "/touches"], requireAuth, validateBody(touchEventSchema), async (req, res, next) => {
+realtimeRouter.post(["/touch", "/touches"], requireAuth, validateBody(touchEventSchema), async (req, res) => {
   try {
-    const result = await sendQuickTouch(req.body);
+    const authLogin = String(req.user?.login || "").toLowerCase().trim().replace(/^@/, "");
+    if (!authLogin) {
+      return res.status(401).json({ error: "\u041D\u0435\u043E\u0431\u0445\u043E\u0434\u0438\u043C\u0430 \u0430\u0432\u0442\u043E\u0440\u0438\u0437\u0430\u0446\u0438\u044F" });
+    }
+    const providedSender = String(req.body.senderLogin || "").toLowerCase().trim().replace(/^@/, "");
+    if (providedSender && providedSender !== authLogin) {
+      logger.security("\u041E\u0442\u043A\u0430\u0437 \u0432 \u0434\u043E\u0441\u0442\u0443\u043F\u0435 (\u0441\u043F\u0443\u0444\u0438\u043D\u0433 senderLogin \u0432 /touch)", {
+        userLogin: authLogin,
+        providedSender,
+        ip: req.ip
+      });
+      return res.status(403).json({ error: "\u041D\u0435\u043B\u044C\u0437\u044F \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0442\u044C \u043A\u0430\u0441\u0430\u043D\u0438\u044F \u043E\u0442 \u0447\u0443\u0436\u043E\u0433\u043E \u0438\u043C\u0435\u043D\u0438" });
+    }
+    const targetLogin = String(req.body.targetLogin || "").toLowerCase().trim().replace(/^@/, "");
+    const currentUser = await findUserByLogin(authLogin);
+    const actualPartner = currentUser?.partnerLogin ? String(currentUser.partnerLogin).toLowerCase().trim().replace(/^@/, "") : null;
+    if (!actualPartner || targetLogin !== actualPartner) {
+      logger.security("\u041E\u0442\u043A\u0430\u0437 \u0432 \u0434\u043E\u0441\u0442\u0443\u043F\u0435 (IDOR: \u043E\u0442\u043F\u0440\u0430\u0432\u043A\u0430 \u043A\u0430\u0441\u0430\u043D\u0438\u044F \u043F\u043E\u0441\u0442\u043E\u0440\u043E\u043D\u043D\u0435\u043C\u0443 \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044E)", {
+        userLogin: authLogin,
+        targetLogin,
+        actualPartner,
+        ip: req.ip
+      });
+      return res.status(403).json({ error: "\u041A\u0430\u0441\u0430\u043D\u0438\u044F \u043C\u043E\u0436\u043D\u043E \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u0430\u0448\u0435\u043C\u0443 \u0442\u0435\u043A\u0443\u0449\u0435\u043C\u0443 \u043F\u0430\u0440\u0442\u043D\u0451\u0440\u0443" });
+    }
+    const result = await sendQuickTouch({
+      ...req.body,
+      senderLogin: authLogin,
+      targetLogin
+    });
     return res.json(result);
   } catch (err) {
     logger.error("\u041E\u0448\u0438\u0431\u043A\u0430 \u043E\u0442\u043F\u0440\u0430\u0432\u043A\u0438 \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u043A\u0430\u0441\u0430\u043D\u0438\u044F", err);
     return res.status(500).json({ error: "\u041E\u0448\u0438\u0431\u043A\u0430 \u043E\u0442\u043F\u0440\u0430\u0432\u043A\u0438 \u043A\u0430\u0441\u0430\u043D\u0438\u044F" });
   }
 });
-realtimeRouter.get("/touches/:login", requireAuth, async (req, res, next) => {
+realtimeRouter.get("/touches/:login", requireAuth, async (req, res) => {
   try {
     const paramLogin = String(req.params.login || "").toLowerCase().replace(/^@/, "");
     if (!req.user?.login || paramLogin !== req.user.login) {
@@ -7095,10 +7171,18 @@ pushRouter.post("/subscribe", requireAuth, async (req, res) => {
     if (!userLogin) {
       return res.status(401).json({ error: "\u041D\u0435\u0430\u0432\u0442\u043E\u0440\u0438\u0437\u043E\u0432\u0430\u043D" });
     }
+    let validatedCoupleId = null;
+    if (coupleId) {
+      const cleanCoupleId = String(coupleId).trim();
+      if (!await isUserAuthorizedForCouple(cleanCoupleId, userLogin)) {
+        return res.status(403).json({ error: "\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043A \u0443\u043A\u0430\u0437\u0430\u043D\u043D\u043E\u0439 \u043F\u0430\u0440\u0435" });
+      }
+      validatedCoupleId = cleanCoupleId;
+    }
     if (subscription) {
       await savePushSubscription({
         userLogin,
-        coupleId: coupleId || null,
+        coupleId: validatedCoupleId,
         subscription
       });
     }
@@ -7459,7 +7543,7 @@ async function initDatabase() {
       `CREATE TABLE IF NOT EXISTS photos (
         id text PRIMARY KEY,
         couple_id text NOT NULL,
-        uploader_login text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        uploader_login text NOT NULL REFERENCES users(login) ON DELETE CASCADE,
         image_bytes bytea NOT NULL,
         mime_type text NOT NULL,
         caption text,
@@ -7697,7 +7781,11 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+        scriptSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          ...config.nodeEnv === "production" ? [] : ["'unsafe-eval'"]
+        ],
         styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
         imgSrc: ["'self'", "data:", "blob:", "https://*"],
@@ -7812,16 +7900,19 @@ apiRouter.post("/admin/clear-all-data", async (req, res) => {
     return res.status(500).json({ error: "Failed to clear data" });
   }
 });
-apiRouter.post("/log-error", (req, res) => {
+apiRouter.post("/log-error", errorLogLimiter, (req, res) => {
   try {
-    if (process.env.NODE_ENV !== "production") {
-      import("fs").then((fs2) => {
-        fs2.appendFileSync("client-errors.log", JSON.stringify(req.body) + "\n");
-      }).catch(() => {
-      });
-    } else {
-      logger.warn("Client error reported:", { clientError: req.body });
-    }
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const sanitizeStr = (val, maxLen) => typeof val === "string" ? val.slice(0, maxLen) : void 0;
+    const clientError = {
+      type: sanitizeStr(body.type, 40) || "client_error",
+      message: sanitizeStr(body.message, 500) || "Unknown client error",
+      filename: sanitizeStr(body.filename, 200),
+      lineno: typeof body.lineno === "number" ? body.lineno : void 0,
+      colno: typeof body.colno === "number" ? body.colno : void 0,
+      stack: sanitizeStr(body.stack, 1500)
+    };
+    logger.warn("Client error reported:", { clientError, ip: req.ip });
   } catch (err) {
     logger.error("Failed to process client-error:", err);
   }
@@ -7839,6 +7930,9 @@ apiRouter.use("/tests", testsRouter);
 apiRouter.use("/photos", photoRouter);
 apiRouter.use("/push", pushRouter);
 app.use("/api", apiRouter);
+app.use("/api", (_req, res) => {
+  res.status(404).json({ error: "API route not found", code: "NOT_FOUND" });
+});
 app.use("/", apiRouter);
 app.use(errorHandler);
 var app_default = app;

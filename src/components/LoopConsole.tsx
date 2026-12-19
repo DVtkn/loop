@@ -337,6 +337,7 @@ export const LoopConsole: React.FC<LoopConsoleProps> = ({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement) return;
+      if (isPauseMenuOpen && e.key !== 'Escape' && e.key.toLowerCase() !== 'b') return;
 
       if (e.key === 'ArrowUp') {
         e.preventDefault();
@@ -367,7 +368,7 @@ export const LoopConsole: React.FC<LoopConsoleProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  });
+  }, [isOpen, isPauseMenuOpen, step]);
 
   const handleRandomName = () => {
     playChime('click');

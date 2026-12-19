@@ -147,7 +147,7 @@ export async function initDatabase() {
       `CREATE TABLE IF NOT EXISTS photos (
         id text PRIMARY KEY,
         couple_id text NOT NULL,
-        uploader_login text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        uploader_login text NOT NULL REFERENCES users(login) ON DELETE CASCADE,
         image_bytes bytea NOT NULL,
         mime_type text NOT NULL,
         caption text,

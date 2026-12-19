@@ -45,6 +45,13 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
   const [currentSlide, setCurrentSlide] = useState(0);
   const [copiedInvite, setCopiedInvite] = useState(false);
 
+  // Sound fanfare on open (placed before early return to satisfy Rules of Hooks)
+  useEffect(() => {
+    if (test) {
+      play8BitAudio('fanfare');
+    }
+  }, [test]);
+
   if (!test) return null;
 
   const meta = getTestMeta(test);
@@ -100,17 +107,16 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
         text: shareText,
         url: window.location.origin,
       }).catch(() => {});
-    } else {
-      navigator.clipboard.writeText(`${shareText}\n${window.location.origin}`);
-      setCopiedInvite(true);
-      setTimeout(() => setCopiedInvite(false), 2500);
+    } else if (navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(`${shareText}\n${window.location.origin}`)
+        .then(() => {
+          setCopiedInvite(true);
+          setTimeout(() => setCopiedInvite(false), 2500);
+        })
+        .catch(() => {});
     }
   };
-
-  // Sound fanfare on open
-  useEffect(() => {
-    play8BitAudio('fanfare');
-  }, []);
 
   return (
     <AnimatePresence>

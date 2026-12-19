@@ -185,16 +185,16 @@ export function computeCoupleRatingAnalytics(params: {
   const pulseCount = pulseHistory.length;
   const completedChallenges = challenges.filter((c) => c.partner1Completed || c.partner2Completed);
 
-  // Calculate categorized points from history + state
-  testXP = (p1TestsCount + p2TestsCount) * 150 + bothTestsCount * 100;
-  dateXP = dateInvites.length * 40 + confirmedDates.length * 100 + completedReviews.length * 150;
-  reactionXP = p1TapsCount * 10 + pulseCount * 25 + 50; // daily checkins
+  // Calculate categorized points from history + state (no hardcoded fake baseline)
+  testXP = (p1TestsCount + p2TestsCount) * 100 + bothTestsCount * 50;
+  dateXP = dateInvites.length * 20 + confirmedDates.length * 50 + completedReviews.length * 80;
+  reactionXP = p1TapsCount * 5 + pulseCount * 25;
   careXP = fulfilledCravings.length * 50 + smallCravings.length * 20;
   challengeXP = completedChallenges.length * 60;
 
   // Calculate partner split
-  p1XP = p1TestsCount * 150 + bothTestsCount * 50 + Math.round(dateXP * 0.48) + Math.round(reactionXP * 0.52) + Math.round(careXP * 0.5);
-  p2XP = p2TestsCount * 150 + bothTestsCount * 50 + Math.round(dateXP * 0.52) + Math.round(reactionXP * 0.48) + Math.round(careXP * 0.5);
+  p1XP = p1TestsCount * 100 + bothTestsCount * 25 + Math.round(dateXP * 0.5) + Math.round(reactionXP * 0.5) + Math.round(careXP * 0.5);
+  p2XP = p2TestsCount * 100 + bothTestsCount * 25 + Math.round(dateXP * 0.5) + Math.round(reactionXP * 0.5) + Math.round(careXP * 0.5);
 
   // Factor in raw xpHistory if exists
   if (xpHistory && xpHistory.length > 0) {
@@ -208,13 +208,9 @@ export function computeCoupleRatingAnalytics(params: {
     });
   }
 
-  const effectiveTotal = Math.max(totalXP, p1XP + p2XP, 50);
-  if (p1XP + p2XP === 0) {
-    p1XP = Math.round(effectiveTotal * 0.52);
-    p2XP = Math.round(effectiveTotal * 0.48);
-  }
-
-  const partner1Percent = Math.min(95, Math.max(5, Math.round((p1XP / (p1XP + p2XP)) * 100)));
+  const effectiveTotal = Math.max(totalXP, p1XP + p2XP, 0);
+  const partnerSum = p1XP + p2XP;
+  const partner1Percent = partnerSum > 0 ? Math.min(95, Math.max(5, Math.round((p1XP / partnerSum) * 100))) : 50;
   const partner2Percent = 100 - partner1Percent;
 
   // Balance calculation: 100 is exact 50/50, 0 is 100/0
@@ -295,49 +291,57 @@ export function computeCoupleRatingAnalytics(params: {
     },
   ];
 
-  // Timeline chart data for rating progression
-  const timelineData = [
-    {
-      name: 'Старт',
-      total: Math.round(effectiveTotal * 0.15),
-      p1: Math.round(p1XP * 0.15),
-      p2: Math.round(p2XP * 0.15),
-      tests: Math.round(testXP * 0.2),
-      dates: Math.round(dateXP * 0.1),
-      reactions: Math.round(reactionXP * 0.1),
-      care: Math.round(careXP * 0.1),
-    },
-    {
-      name: 'Неделя 1',
-      total: Math.round(effectiveTotal * 0.35),
-      p1: Math.round(p1XP * 0.35),
-      p2: Math.round(p2XP * 0.35),
-      tests: Math.round(testXP * 0.4),
-      dates: Math.round(dateXP * 0.3),
-      reactions: Math.round(reactionXP * 0.35),
-      care: Math.round(careXP * 0.3),
-    },
-    {
-      name: 'Неделя 2',
-      total: Math.round(effectiveTotal * 0.65),
-      p1: Math.round(p1XP * 0.65),
-      p2: Math.round(p2XP * 0.65),
-      tests: Math.round(testXP * 0.7),
-      dates: Math.round(dateXP * 0.6),
-      reactions: Math.round(reactionXP * 0.7),
-      care: Math.round(careXP * 0.65),
-    },
-    {
-      name: 'Сейчас',
-      total: effectiveTotal,
-      p1: p1XP,
-      p2: p2XP,
-      tests: testXP,
-      dates: dateXP,
-      reactions: reactionXP,
-      care: careXP,
-    },
-  ];
+  // Real cumulative timeline chart data from xpHistory timestamps
+  const timelineData = (() => {
+    const sorted = [...(xpHistory || [])]
+      .filter((e) => e && typeof e.points === 'number' && e.timestamp)
+      .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+
+    if (sorted.length === 0) {
+      return [
+        { name: 'Старт', total: 0, p1: 0, p2: 0, tests: 0, dates: 0, reactions: 0, care: 0 },
+        { name: 'Сейчас', total: effectiveTotal, p1: p1XP, p2: p2XP, tests: testXP, dates: dateXP, reactions: reactionXP, care: careXP },
+      ];
+    }
+
+    const byDate = new Map<string, { total: number; p1: number; p2: number; tests: number; dates: number; reactions: number; care: number }>();
+    let accTotal = 0, accP1 = 0, accP2 = 0, accTests = 0, accDates = 0, accReactions = 0, accCare = 0;
+
+    for (const entry of sorted) {
+      const d = new Date(entry.timestamp);
+      const label = Number.isNaN(d.getTime())
+        ? 'Ранее'
+        : d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' });
+      accTotal += entry.points;
+      if (entry.partnerId === 'partner1') accP1 += entry.points;
+      else if (entry.partnerId === 'partner2') accP2 += entry.points;
+      else {
+        accP1 += Math.round(entry.points / 2);
+        accP2 += Math.round(entry.points / 2);
+      }
+      if (entry.category === 'test') accTests += entry.points;
+      else if (entry.category === 'date') accDates += entry.points;
+      else if (entry.category === 'craving') accCare += entry.points;
+      else accReactions += entry.points;
+
+      byDate.set(label, {
+        total: accTotal,
+        p1: accP1,
+        p2: accP2,
+        tests: accTests,
+        dates: accDates,
+        reactions: accReactions,
+        care: accCare,
+      });
+    }
+
+    const points = Array.from(byDate.entries())
+      .slice(-7)
+      .map(([name, vals]) => ({ name, ...vals }));
+    return points.length === 1
+      ? [{ name: 'Старт', total: 0, p1: 0, p2: 0, tests: 0, dates: 0, reactions: 0, care: 0 }, ...points]
+      : points;
+  })();
 
   return {
     totalXP: effectiveTotal,

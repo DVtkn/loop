@@ -89,9 +89,17 @@ export interface CoupleContextType {
   rejectPairRequest: (partnerLogin: string) => Promise<void>;
   disconnectPair: () => Promise<void>;
   // Direct helpers
-  createNewCouple: (partner1Name: string, partner2Name: string, startDate?: string) => void;
+  createNewCouple: (
+    partner1Name: string,
+    partner2Name: string,
+    startDate?: string,
+    avatar1?: string,
+    avatar2?: string
+  ) => void;
   joinCoupleByCode: (linkCode: string, myName: string) => void;
   loadDemoCouple: () => void;
+  isDemoMode: boolean;
+  exitDemoMode: () => void;
   resetCoupleData: () => void;
   updatePartnerNames: (p1Name: string, p2Name: string, startDate: string) => void;
   // Tab Navigation

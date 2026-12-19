@@ -56,8 +56,9 @@ export const PhotoLightboxModal: React.FC<PhotoLightboxModalProps> = ({
             <div className="flex items-center gap-1.5">
               <button
                 onClick={onDownload}
+                disabled={!lightboxBlobUrl}
                 title="Скачать фото"
-                className="p-2 rounded-xl hover:bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                className="p-2 rounded-xl hover:bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Download className="w-4 h-4" />
               </button>

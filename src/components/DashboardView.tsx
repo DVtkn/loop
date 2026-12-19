@@ -273,25 +273,34 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
     });
   };
 
+  const toLocalDateKey = (d: Date = new Date()) => {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+
   const handleAnswerSubmit = (answer: string) => {
     answerQuestionOfDay(answer);
-    addFeedItem({
-      author: currentPartnerId,
-      type: 'heart',
-      title: `${currentPartner?.name} ответил(а) на вопрос дня: «${answer}»`,
-      subtitle: 'Вопрос дня',
-    });
     triggerConfetti();
   };
 
   const hasPetCaredToday = useMemo(() => {
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = toLocalDateKey();
     return (xpHistory || []).some(
-      (e) => (e.reason?.toLowerCase().includes('питомц') || e.reason?.toLowerCase().includes('кормл') || e.reason?.toLowerCase().includes('покормил')) && e.timestamp?.startsWith(todayStr)
+      (e) =>
+        (e.reason?.toLowerCase().includes('питомц') ||
+          e.reason?.toLowerCase().includes('кормл') ||
+          e.reason?.toLowerCase().includes('покормил') ||
+          e.reason?.toLowerCase().includes('тамагочи')) &&
+        e.timestamp &&
+        toLocalDateKey(new Date(e.timestamp)) === todayStr
     );
   }, [xpHistory]);
 
-  const hasHugSentToday = quickHugSent || (loveTaps || []).some((t) => t.createdAt?.startsWith(new Date().toISOString().split('T')[0]));
+  const hasHugSentToday =
+    quickHugSent ||
+    (loveTaps || []).some((t) => t.createdAt && toLocalDateKey(new Date(t.createdAt)) === toLocalDateKey());
   const hasQuestionAnsweredToday = !!questionAnswer;
 
   // Partner daily answer check from synced activity

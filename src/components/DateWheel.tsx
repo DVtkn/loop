@@ -177,6 +177,13 @@ export const DateWheel: React.FC<DateWheelProps> = ({ onSelectIdea, compact = fa
   const [isSpinning, setIsSpinning] = useState<boolean>(false);
   const [selectedIdea, setSelectedIdea] = useState<DateIdea | null>(null);
   const currentRotationRef = useRef<number>(0);
+  const spinTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (spinTimerRef.current) clearTimeout(spinTimerRef.current);
+    };
+  }, []);
 
   const numSlices = WHEEL_IDEAS.length;
   const sliceAngle = 360 / numSlices;
@@ -208,11 +215,12 @@ export const DateWheel: React.FC<DateWheelProps> = ({ onSelectIdea, compact = fa
     currentRotationRef.current = newRotation;
     setRotation(newRotation);
 
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       setIsSpinning(false);
       setSelectedIdea(targetIdea);
       triggerHaptic('success');
     }, 3200);
+    spinTimerRef.current = timer;
   };
 
   // Helper to construct SVG arc path
@@ -246,9 +254,7 @@ export const DateWheel: React.FC<DateWheelProps> = ({ onSelectIdea, compact = fa
         <div className="relative w-64 h-64 sm:w-72 sm:h-72">
           {/* Pointer Marker at the top */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 z-20 pointer-events-none drop-shadow-md">
-            <div className="w-5 h-6 bg-rose-500 clip-triangle flex items-center justify-center">
-              <div className="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-rose-500" />
-            </div>
+            <div className="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-rose-500" />
           </div>
 
           {/* Rotating SVG Wheel */}

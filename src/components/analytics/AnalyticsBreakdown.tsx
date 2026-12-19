@@ -6,6 +6,7 @@ import { PracticeModal, PracticeInfo } from './PracticeModal';
 import { WeeklyPlanChecklist } from './WeeklyPlanChecklist';
 import { triggerHaptic } from '../../utils/haptics';
 import { useCouple } from '../../context/CoupleContext';
+import { calculateRadarMetrics } from '../radar/radarUtils';
 
 interface AnalyticsBreakdownProps {
   analysis: DeepCoupleAnalysis;
@@ -16,38 +17,90 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
   analysis,
   onStartTest,
 }) => {
-  const { coupleProfile, addCoupleXP, triggerConfetti } = useCouple();
+  const {
+    coupleProfile,
+    tests,
+    pulseHistory,
+    challenges,
+    smallCravings,
+    moodHistory,
+    dateInvites,
+    loveTaps,
+    dailyQuiz,
+    addCoupleXP,
+    triggerConfetti,
+  } = useCouple();
   const [filterType, setFilterType] = useState<'all' | 'growth' | 'strength'>('all');
   const [activePractice, setActivePractice] = useState<PracticeInfo | null>(null);
 
   const p1Name = coupleProfile?.partner1?.name || 'Партнёр 1';
   const p2Name = coupleProfile?.partner2?.name || 'Партнёр 2';
 
-  // Construct comprehensive 6 dimensions with tailored diagnostics and Gottman/Chapman tips
+  // Construct comprehensive 6 dimensions dynamically from real radar metrics & couple analysis
   const dimensionsData: DimensionData[] = useMemo(() => {
+    const radar = calculateRadarMetrics({
+      coupleProfile,
+      pulseHistory: pulseHistory || [],
+      tests: tests || [],
+      challenges: challenges || [],
+      smallCravings: smallCravings || [],
+      moodHistory: moodHistory || [],
+      dateInvites: dateInvites || [],
+      loveTaps: loveTaps || [],
+      dailyQuiz,
+    });
+    const byKey = Object.fromEntries(radar.map((m) => [m.key, m]));
+    const fallbackBase = analysis?.compatibilityScore || 0;
+
+    const getScores = (key: string) => {
+      const m = byKey[key];
+      const avg = m ? m.avgScore : fallbackBase;
+      const p1 = m ? m.p1Score : avg;
+      const p2 = m ? m.p2Score : avg;
+      const isStrength = avg >= 75;
+      const status: 'growth' | 'strength' = isStrength ? 'strength' : 'growth';
+      const statusLabel =
+        avg === 0
+          ? '⏳ Пройдите тест для расчёта'
+          : isStrength
+          ? '🟢 Зона силы (Синхронный резонанс)'
+          : '⚠️ Точка роста (Зона внимания)';
+      return { score: avg, partner1Score: p1, partner2Score: p2, status, statusLabel, insight: m?.insight };
+    };
+
+    const comm = getScores('communication');
+    const close = getScores('closeness');
+    const trust = getScores('trust');
+    const values = getScores('values');
+    const intimacy = getScores('intimacy');
+    const lifestyle = getScores('lifestyle');
+
     return [
       {
         id: 'conflicts',
         title: 'Управление конфликтами (Готтман)',
         sphere: 'Общение',
-        score: 74,
-        partner1Score: 80,
-        partner2Score: 68,
-        status: 'growth',
-        statusLabel: '⚠️ Точка роста (Зона синергии)',
+        score: comm.score,
+        partner1Score: comm.partner1Score,
+        partner2Score: comm.partner2Score,
+        status: comm.status,
+        statusLabel: comm.statusLabel,
         p1Label: p1Name,
         p2Label: p2Name,
-        diagnostic: `${p2Name} в стрессе испытывает физиологическое затопление (пульс >100 уд/мин) и замолкает («Стена молчания»). ${p1Name} считывает это как эмоциональное равнодушие и усиливает давление. Это классический цикл «Преследователь ↔ Отстраняющийся».`,
+        diagnostic:
+          comm.score === 0
+            ? 'Пройдите тест «Четыре всадника Готтмана», чтобы увидеть реальный индекс конструктивности диалога и персональные рекомендации.'
+            : comm.insight || `Индекс конструктивного диалога пары — ${comm.score}%. ${p1Name} (${comm.partner1Score}%) и ${p2Name} (${comm.partner2Score}%).`,
         howToBoost: [
-          'Правило 20 минут: При первых признаках крика или эмоционального ступора брать тайм-аут на 20 минут (прогулка, дыхание 4-7-8, стакан воды) до нормализации сердечного ритма.',
-          'Фраза-антидот: «Я очень люблю тебя. Я сейчас эмоционально перегружен(а), давай сделаем паузу 20 минут, и я обязательно вернусь к нашему разговору».',
-          'Мягкий старт беседы: Начинайте сложные темы с «Я чувствую грусть/тревогу, когда...», вместо обвинений «Ты вечно забываешь...».',
+          'Правило 20 минут: При первых признаках напряжения брать тайм-аут на 20 минут до нормализации состояния.',
+          'Фраза-антидот: «Я очень люблю тебя. Я сейчас эмоционально перегружен(а), давай сделаем паузу 20 минут и вернёмся к разговору».',
+          'Мягкий старт беседы: Начинайте сложные темы с «Я чувствую..., когда...» вместо обвинений.',
         ],
         practice: {
           id: 'soft-start',
           title: 'Мягкий старт беседы',
           duration: '3 минуты',
-          description: 'Сядьте рядом и отключите телефоны на 3 минуты. Партнёр 1 формулирует текущее пожелание строго по формуле: «Я чувствую [эмоция], когда происходит [факт без оценки]. Мне бы помогло, если бы мы [конкретное действие]». Партнёр 2 повторяет услышанное своими словами без оправданий.',
+          description: 'Сядьте рядом и отключите телефоны на 3 минуты. Партнёр 1 формулирует текущее пожелание по формуле: «Я чувствую [эмоция], когда происходит [факт]. Мне бы помогло, если бы мы [действие]». Партнёр 2 повторяет услышанное своими словами без оправданий.',
           xp: 20,
           dimensionTitle: 'Управление конфликтами',
         },
@@ -56,16 +109,19 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
         id: 'love_languages',
         title: 'Языки любви & Взаимная забота',
         sphere: 'Близость',
-        score: 81,
-        partner1Score: 85,
-        partner2Score: 78,
-        status: 'growth',
-        statusLabel: '⚠️ Точка роста (Разница каналов)',
+        score: close.score,
+        partner1Score: close.partner1Score,
+        partner2Score: close.partner2Score,
+        status: close.status,
+        statusLabel: close.statusLabel,
         p1Label: p1Name,
         p2Label: p2Name,
-        diagnostic: `Разница ведущих каналов эмоционального подкрепления: у ${p1Name} преобладает «Качественное время» (42%), а у ${p2Name} — «Слова поощрения» (38%). Из-за этого искренняя забота одного партнёра порой остаётся эмоционально «незамеченной» вторым.`,
+        diagnostic:
+          close.score === 0
+            ? 'Пройдите тест «Пять языков любви», чтобы определить ведущие каналы заботы для каждого из вас.'
+            : close.insight || `Эмоциональная близость пары — ${close.score}%. ${p1Name}: ${coupleProfile?.partner1?.loveLanguage || 'не определён'}, ${p2Name}: ${coupleProfile?.partner2?.loveLanguage || 'не определён'}.`,
         howToBoost: [
-          'Ежедневный депозит: Совершать минимум одно осознанное микро-действие строго на ведущем языке партнёра в первой половине дня.',
+          'Ежедневный депозит: Совершать минимум одно осознанное микро-действие на ведущем языке партнёра.',
           'Слова валидации: Замечать и проговаривать вслух: «Я вижу, сколько сил ты вложил(а) в это, спасибо тебе».',
           'Чистое присутствие: 15 минут в день контакта глазами без смартфонов и фонового телевизора.',
         ],
@@ -73,7 +129,7 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
           id: 'love-note',
           title: 'Микро-сюрприз на языке любви',
           duration: '3 минуты',
-          description: 'Напишите короткую нежную записку или сообщение со словами искреннего восхищения конкретным поступком партнёра за последние 24 часа. Спрячьте в сумку или отправьте прямо сейчас.',
+          description: 'Напишите короткую нежную записку или сообщение со словами искреннего восхищения конкретным поступком партнёра за последние 24 часа.',
           xp: 15,
           dimensionTitle: 'Языки любви',
         },
@@ -82,23 +138,26 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
         id: 'attachment',
         title: 'Стиль привязанности & Безопасность',
         sphere: 'Доверие',
-        score: 92,
-        partner1Score: 94,
-        partner2Score: 90,
-        status: 'strength',
-        statusLabel: '🟢 Зона силы (Синхронный резонанс)',
+        score: trust.score,
+        partner1Score: trust.partner1Score,
+        partner2Score: trust.partner2Score,
+        status: trust.status,
+        statusLabel: trust.statusLabel,
         p1Label: p1Name,
         p2Label: p2Name,
-        diagnostic: `Надёжная база союза: высокий уровень доверия, способность быть уязвимыми без страха отвержения или манипуляций дистанцией. Это главный фундамент долгосрочной устойчивости вашей пары.`,
+        diagnostic:
+          trust.score === 0
+            ? 'Пройдите тест «Стили привязанности», чтобы измерить уровень эмоциональной безопасности вашего союза.'
+            : trust.insight || `Индекс доверия и безопасности — ${trust.score}%.`,
         howToBoost: [
           'Ритуал воссоединения Готтмана: 6-секундный осознанный поцелуй и крепкое объятие при встрече после рабочего дня.',
-          'Упреждающая весточка: Короткое сообщение «Думаю о тебе» в течение насыщенного дня до возникновения чувства одиночества.',
+          'Упреждающая весточка: Короткое сообщение «Думаю о тебе» в течение насыщенного дня.',
         ],
         practice: {
           id: 'six-sec-kiss',
           title: '6-секундный поцелуй воссоединения',
           duration: '1 минута',
-          description: 'Джон Готтман доказал: поцелуй длительностью не менее 6 секунд снижает уровень гормона стресса кортизола и активирует окситоцин, переключая мозг в режим близости и безопасности.',
+          description: 'Джон Готтман доказал: поцелуй длительностью не менее 6 секунд снижает уровень кортизола и активирует окситоцин, переключая мозг в режим близости и безопасности.',
           xp: 20,
           dimensionTitle: 'Стиль привязанности',
         },
@@ -107,23 +166,26 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
         id: 'values',
         title: 'Синхронизация ценностей & Будущее',
         sphere: 'Ценности',
-        score: 94,
-        partner1Score: 95,
-        partner2Score: 93,
-        status: 'strength',
-        statusLabel: '🟢 Зона силы (Синхронный резонанс)',
+        score: values.score,
+        partner1Score: values.partner1Score,
+        partner2Score: values.partner2Score,
+        status: values.status,
+        statusLabel: values.statusLabel,
         p1Label: p1Name,
         p2Label: p2Name,
-        diagnostic: `Высокая мировоззренческая конгруэнтность: единое видение жизненного уклада, финансовой безопасности, карьерных приоритетов и фундаментальных целей пары.`,
+        diagnostic:
+          values.score === 0
+            ? 'Пройдите тест «Идеальный совместный день», чтобы увидеть совпадение жизненных ориентиров и планов.'
+            : values.insight || `Созвучие ценностей союза — ${values.score}%.`,
         howToBoost: [
-          'Совет союза: 20-минутная ежемесячная сверка финансовых и семейных целей за чашкой чая в атмосфере сотрудничества.',
-          'Правило личной автономии: Четкое разделение общих накоплений и суммы личных спонтанных трат без отчётности.',
+          'Совет союза: 20-минутная ежемесячная сверка финансовых и семейных целей за чашкой чая.',
+          'Правило личной автономии: Чёткое разделение общих накоплений и личных трат без отчётности.',
         ],
         practice: {
           id: 'dream-sync',
           title: 'Сверка карты общих мечтаний',
           duration: '5 минут',
-          description: 'Назовите по одной мечте на ближайшие полгода, которую вы хотите реализовать именно вдвоём (путешествие, навык, уют в доме).',
+          description: 'Назовите по одной мечте на ближайшие полгода, которую вы хотите реализовать именно вдвоём.',
           xp: 20,
           dimensionTitle: 'Синхронизация ценностей',
         },
@@ -132,23 +194,26 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
         id: 'intimacy',
         title: 'Эмоциональная & Чувственная близость',
         sphere: 'Интимность',
-        score: 89,
-        partner1Score: 90,
-        partner2Score: 88,
-        status: 'strength',
-        statusLabel: '🟢 Зона силы (Синхронный резонанс)',
+        score: intimacy.score,
+        partner1Score: intimacy.partner1Score,
+        partner2Score: intimacy.partner2Score,
+        status: intimacy.status,
+        statusLabel: intimacy.statusLabel,
         p1Label: p1Name,
         p2Label: p2Name,
-        diagnostic: `Открытость интимных желаний и романтический трепет. Точка внимания — не допускать вытеснения страсти бытовой рутиной.`,
+        diagnostic:
+          intimacy.score === 0
+            ? 'Пройдите исследование «Баланс страсти и тепла», чтобы исследовать совпадение романтических желаний и ритмов.'
+            : intimacy.insight || `Чувственная гармония пары — ${intimacy.score}%.`,
         howToBoost: [
-          'Дневной флирт: Отправить нежное или интригующее сообщение в середине дня без ожидания немедленного действия.',
+          'Дневной флирт: Отправить нежное или интригующее сообщение в середине дня.',
           'Смена декораций: Регулярные свидания вне привычного домашнего пространства.',
         ],
         practice: {
           id: 'eye-contact',
           title: '2 минуты контакта глазами',
           duration: '2 минуты',
-          description: 'Сядьте напротив друг друга, возьмитесь за руки и 2 минуты молча смотрите друг другу в глаза с лёгкой улыбкой. Это моментально восстанавливает трепет первых дней.',
+          description: 'Сядьте напротив друг друга, возьмитесь за руки и 2 минуты молча смотрите друг другу в глаза с лёгкой улыбкой.',
           xp: 20,
           dimensionTitle: 'Эмоциональная близость',
         },
@@ -157,16 +222,19 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
         id: 'lifestyle',
         title: 'Ритм жизни & Баланс «Мы / Я»',
         sphere: 'Быт',
-        score: 90,
-        partner1Score: 92,
-        partner2Score: 88,
-        status: 'strength',
-        statusLabel: '🟢 Зона силы (Синхронный резонанс)',
+        score: lifestyle.score,
+        partner1Score: lifestyle.partner1Score,
+        partner2Score: lifestyle.partner2Score,
+        status: lifestyle.status,
+        statusLabel: lifestyle.statusLabel,
         p1Label: p1Name,
         p2Label: p2Name,
-        diagnostic: `Здоровые личные границы без чувства изоляции или вины за время, проведённое порознь. Каждый партнёр сохраняет свою индивидуальность, обогащая союз.`,
+        diagnostic:
+          lifestyle.score === 0
+            ? 'Пройдите исследование «Семейные сценарии и быт», чтобы оценить синхронизацию повседневного уклада.'
+            : lifestyle.insight || `Синхронизация быта и ритма жизни — ${lifestyle.score}%.`,
         howToBoost: [
-          'День личного ресурса: У каждого партнёра есть право на вечер своих увлечений без обид со стороны второго.',
+          'День личного ресурса: У каждого партнёра есть право на вечер своих увлечений без обид.',
           'Священное совместное время: Один вечер в неделю, полностью защищённый от рабочих звонков и бытовых споров.',
         ],
         practice: {
@@ -179,7 +247,20 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
         },
       },
     ];
-  }, [p1Name, p2Name]);
+  }, [
+    tests,
+    coupleProfile,
+    pulseHistory,
+    challenges,
+    smallCravings,
+    moodHistory,
+    dateInvites,
+    loveTaps,
+    dailyQuiz,
+    analysis?.compatibilityScore,
+    p1Name,
+    p2Name,
+  ]);
 
   const filteredDimensions = useMemo(() => {
     if (filterType === 'growth') {

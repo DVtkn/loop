@@ -208,17 +208,9 @@ export const AuthView: React.FC = () => {
 
             {/* If Wrong Password: offer reset */}
             {error.includes('парол') && mode === 'login' && (
-              <button
-                id="auth-error-reset-password-btn"
-                type="button"
-                onClick={() => {
-                  setMode('reset');
-                  setError(null);
-                }}
-                className="self-start text-[11px] font-bold text-[var(--accent)] underline hover:opacity-80 mt-0.5 min-h-[44px] flex items-center"
-              >
-                Забыли пароль? Нажмите здесь, чтобы задать новый пароль →
-              </button>
+              <p className="text-[11px] text-[var(--text-2)] leading-relaxed">
+                Проверьте раскладку клавиатуры. Если доступ к аккаунту утерян — обратитесь в поддержку Loop.
+              </p>
             )}
 
             {/* If Already Exists in register mode */}

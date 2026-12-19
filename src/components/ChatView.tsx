@@ -130,14 +130,51 @@ export const ChatView: React.FC = () => {
     inputRef.current?.focus();
   };
 
+  const recognitionRef = React.useRef<any>(null);
+  const supportsSpeechRecognition =
+    typeof window !== 'undefined' &&
+    Boolean((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
+
+  useEffect(() => {
+    return () => {
+      try {
+        recognitionRef.current?.stop?.();
+      } catch {}
+      document.body.classList.remove('keyboard-open', 'keyboard-visible');
+    };
+  }, []);
+
   const toggleRecording = () => {
+    if (!supportsSpeechRecognition) return;
     if (!isRecording) {
-      setIsRecording(true);
-      setTimeout(() => {
-        setInputMessage((prev) => (prev ? prev + ' ' : '') + 'Мы спорим о распределении обязанностей по дому...');
+      try {
+        const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+        const recognition = new SpeechRec();
+        recognition.lang = 'ru-RU';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        recognition.onresult = (event: any) => {
+          const transcript = event?.results?.[0]?.[0]?.transcript;
+          if (transcript) {
+            setInputMessage((prev) => (prev ? `${prev} ${transcript}` : transcript));
+          }
+        };
+        recognition.onerror = () => {
+          setIsRecording(false);
+        };
+        recognition.onend = () => {
+          setIsRecording(false);
+        };
+        recognitionRef.current = recognition;
+        setIsRecording(true);
+        recognition.start();
+      } catch {
         setIsRecording(false);
-      }, 2500);
+      }
     } else {
+      try {
+        recognitionRef.current?.stop?.();
+      } catch {}
       setIsRecording(false);
     }
   };
@@ -213,12 +250,13 @@ export const ChatView: React.FC = () => {
             ) : (
               <button
                 type="button"
+                disabled={!isPaired || isAITyping}
                 onClick={() => sendPartnerMessage('Сова, помоги нам разобраться с этим.', false)}
-                className="px-3 py-1.5 whitespace-nowrap rounded-full bg-[var(--surface-2)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white border border-[var(--divider)] text-xs font-semibold flex items-center gap-1.5 transition-colors"
-                title="Позвать Сову в чат"
+                className="px-3 py-1.5 whitespace-nowrap rounded-full bg-[var(--surface-2)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white border border-[var(--divider)] text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                title={isPaired ? 'Позвать Сову в чат' : 'Подключите партнёра для совместного чата'}
               >
                 <Bot className="w-3.5 h-3.5" />
-                <span>Позвать Сову</span>
+                <span>{isAITyping ? 'Сова думает...' : 'Позвать Сову'}</span>
               </button>
             )}
           </div>
@@ -249,8 +287,8 @@ export const ChatView: React.FC = () => {
                 : 'text-[var(--text-2)] hover:text-[var(--text)] font-semibold'
             }`}
           >
-            <Users className="w-4 h-4" />
-            <span>Вместе (с {otherPartner.name})</span>
+            <Users className="w-4 h-4 shrink-0" />
+            <span className="truncate">Вместе (с {otherPartner.name})</span>
           </button>
         </div>
       </header>
@@ -263,7 +301,11 @@ export const ChatView: React.FC = () => {
             <span>Экстренная психологическая помощь</span>
           </div>
           <p className="text-xs leading-relaxed font-normal">
-            Если вы переживаете острый кризис, обратитесь на бесплатную горячую линию: <b>8 (800) 200-01-22</b> (круглосуточно).
+            Если вы переживаете острый кризис, обратитесь на бесплатную горячую линию:{' '}
+            <a href="tel:88002000122" className="font-bold underline hover:opacity-80">
+              8 (800) 200-01-22
+            </a>{' '}
+            (круглосуточно).
           </p>
         </div>
       )}
@@ -398,18 +440,21 @@ export const ChatView: React.FC = () => {
             : 'pb-[max(10px,calc(env(safe-area-inset-bottom,0px)+8px))]'
         }`}
       >
-        <button
-          type="button"
-          onClick={toggleRecording}
-          className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all ${
-            isRecording
-              ? 'bg-rose-500 text-white animate-pulse'
-              : 'bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] active:scale-95'
-          }`}
-          title={isRecording ? 'Идёт запись...' : 'Голосовой ввод'}
-        >
-          {isRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-        </button>
+        {supportsSpeechRecognition && (
+          <button
+            type="button"
+            onClick={toggleRecording}
+            className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all cursor-pointer ${
+              isRecording
+                ? 'bg-rose-500 text-white animate-pulse'
+                : 'bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] active:scale-95'
+            }`}
+            title={isRecording ? 'Остановить запись' : 'Голосовой ввод'}
+            aria-label={isRecording ? 'Остановить голосовой ввод' : 'Голосовой ввод'}
+          >
+            {isRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+          </button>
+        )}
 
         <input
           ref={inputRef}
@@ -431,13 +476,13 @@ export const ChatView: React.FC = () => {
             }, 200);
           }}
           placeholder={owlMode === 'solo' ? "Напишите сообщение Сове..." : "Напишите сообщение партнёру..."}
-          className="flex-1 bg-[var(--surface-2)] px-3.5 py-2.5 text-base sm:text-[15px] font-normal rounded-xl text-[var(--text)] placeholder:text-[var(--text-2)] focus:outline-none focus:ring-1.5 focus:ring-[var(--accent)] border border-transparent focus:border-[var(--accent)]/30 transition-all"
+          className="flex-1 bg-[var(--surface-2)] px-3.5 py-2.5 text-base sm:text-[15px] font-normal rounded-xl text-[var(--text)] placeholder:text-[var(--text-2)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] border border-transparent focus:border-[var(--accent)]/30 transition-all"
         />
 
         <button
           type="submit"
-          disabled={!inputMessage.trim() || (owlMode === 'solo' && isAITyping)}
-          className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#FF453A] to-[#FF2D55] text-white flex items-center justify-center shrink-0 disabled:opacity-30 transition-all shadow-sm active:scale-95 hover:opacity-95"
+          disabled={!inputMessage.trim() || (owlMode === 'solo' && isAITyping) || (owlMode === 'together' && !isPaired)}
+          className="w-11 h-11 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white flex items-center justify-center shrink-0 disabled:opacity-30 transition-all shadow-sm active:scale-95 cursor-pointer"
           title="Отправить"
         >
           <Send className="w-4 h-4 fill-white" />

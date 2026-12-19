@@ -59,20 +59,28 @@ export const WeeklyPlanChecklist: React.FC<WeeklyPlanChecklistProps> = ({
   const storageKey = getUserStorageKey('loop_weekly_plan_completed', coupleCtx?.currentUser?.login);
   const loadedKeyRef = useRef<string>(storageKey);
 
+  const awardedKey = getUserStorageKey('loop_weekly_plan_awarded', coupleCtx?.currentUser?.login);
+
   const [completedTaskIds, setCompletedTaskIds] = useState<string[]>(() => {
-    const saved = safeGetStorage<string[]>(storageKey, ['plan_mon']);
-    return Array.isArray(saved) ? saved : ['plan_mon'];
+    const saved = safeGetStorage<string[]>(storageKey, []);
+    return Array.isArray(saved) ? saved : [];
+  });
+  const [awardedTaskIds, setAwardedTaskIds] = useState<string[]>(() => {
+    const saved = safeGetStorage<string[]>(awardedKey, []);
+    return Array.isArray(saved) ? saved : [];
   });
 
   useEffect(() => {
     if (loadedKeyRef.current !== storageKey) {
       loadedKeyRef.current = storageKey;
-      const saved = safeGetStorage<string[]>(storageKey, ['plan_mon']);
-      setCompletedTaskIds(Array.isArray(saved) ? saved : ['plan_mon']);
+      const saved = safeGetStorage<string[]>(storageKey, []);
+      setCompletedTaskIds(Array.isArray(saved) ? saved : []);
+      const savedAwarded = safeGetStorage<string[]>(awardedKey, []);
+      setAwardedTaskIds(Array.isArray(savedAwarded) ? savedAwarded : []);
       return;
     }
     safeSetStorage(storageKey, completedTaskIds);
-  }, [completedTaskIds, storageKey]);
+  }, [completedTaskIds, storageKey, awardedKey]);
 
   const toggleTask = (task: WeeklyPlanTask) => {
     triggerHaptic('selection');
@@ -82,7 +90,10 @@ export const WeeklyPlanChecklist: React.FC<WeeklyPlanChecklistProps> = ({
     } else {
       triggerHaptic('success');
       setCompletedTaskIds((prev) => [...prev, task.id]);
-      if (onTaskComplete) {
+      if (onTaskComplete && !awardedTaskIds.includes(task.id)) {
+        const nextAwarded = [...awardedTaskIds, task.id];
+        setAwardedTaskIds(nextAwarded);
+        safeSetStorage(awardedKey, nextAwarded);
         onTaskComplete(task);
       }
     }

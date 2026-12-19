@@ -58,25 +58,29 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({ onComplete }) =>
 
   const handleFinishCreate = async () => {
     setIsGenerating(true);
+    setJoinError(null);
     try {
-      const res = await apiFetch('/api/couple/generate-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
-      if (res.ok) {
-        const data: any = await res.json();
-        if (data.code) setCreatedLinkCode(String(data.code).toUpperCase());
-        else {
-          const fallback = `LOOP-${Math.floor(100000 + Math.random() * 900000)}`;
-          setCreatedLinkCode(fallback);
-        }
-      } else {
-        const fallback = `LOOP-${Math.floor(100000 + Math.random() * 900000)}`;
-        setCreatedLinkCode(fallback);
+      const res = await apiFetch('/api/couple/generate-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          partner1Name: partner1Name.trim(),
+          partner2Name: partner2Name.trim(),
+          startDate: justStarted ? new Date().toISOString().split('T')[0] : startDate,
+        }),
+      });
+      if (!res.ok) {
+        const data: any = await res.json().catch(() => ({}));
+        throw new Error(data.error || data.message || 'Не удалось создать код на сервере');
       }
-    } catch {
-      const fallback = `LOOP-${Math.floor(100000 + Math.random() * 900000)}`;
-      setCreatedLinkCode(fallback);
+      const data: any = await res.json();
+      if (!data.code) throw new Error('Сервер не вернул код сопряжения');
+      setCreatedLinkCode(String(data.code).toUpperCase());
+      setStep('create_success');
+    } catch (e: any) {
+      setJoinError(e?.message || 'Ошибка соединения. Попробуйте ещё раз.');
     } finally {
       setIsGenerating(false);
-      setStep('create_success');
     }
   };
 
@@ -414,7 +418,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({ onComplete }) =>
               id="onboarding-enter-app-btn"
               onClick={() => {
                 const finalDate = justStarted ? new Date().toISOString().split('T')[0] : startDate;
-                createNewCouple(partner1Name, partner2Name, finalDate);
+                createNewCouple(partner1Name, partner2Name, finalDate, selectedAvatar1, selectedAvatar2);
                 if (onComplete) onComplete();
               }}
               className="w-full py-3.5 px-5 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 text-white font-bold rounded-2xl shadow-lg flex items-center justify-center gap-2"
@@ -443,7 +447,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({ onComplete }) =>
                   value={joinCode}
                   onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                   autoFocus
-                  className="w-full px-4 py-3 bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl font-mono text-center text-lg text-rose-500 font-boldst focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  className="w-full px-4 py-3 bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl font-mono text-center text-lg text-rose-500 font-bold focus:outline-none focus:ring-2 focus:ring-rose-500"
                 />
               </div>
 

@@ -26,7 +26,16 @@ import {
 import { safeGetStorage, safeSetStorage, getUserStorageKey } from '../../utils/safeStorage.ts';
 import { dispatchInAppNotification, playNotificationSound } from '../../utils/pushManager.ts';
 
+import type { FeedItem } from '../types.ts';
+import type { NavigationTab } from '../../types.ts';
+
 interface UseCoupleSyncParams {
+  isDemoMode?: boolean;
+  activeTab?: NavigationTab;
+  feedItems?: FeedItem[];
+  setFeedItems?: React.Dispatch<React.SetStateAction<FeedItem[]>>;
+  questionAnswer?: string | null;
+  setQuestionAnswer?: React.Dispatch<React.SetStateAction<string | null>>;
   currentUser: UserAccount | null;
   setCurrentUserState: React.Dispatch<React.SetStateAction<UserAccount | null>>;
   currentPartnerId: PartnerId;
@@ -74,6 +83,12 @@ interface UseCoupleSyncParams {
 
 export function useCoupleSync(params: UseCoupleSyncParams) {
   const {
+    isDemoMode = false,
+    activeTab,
+    feedItems,
+    setFeedItems,
+    questionAnswer,
+    setQuestionAnswer,
     currentUser,
     setCurrentUserState,
     currentPartnerId,
@@ -260,6 +275,15 @@ export function useCoupleSync(params: UseCoupleSyncParams) {
               return data.timeCapsules;
             });
           }
+          if (Array.isArray(data.feedItems) && setFeedItems) {
+            setFeedItems((prev) => {
+              if (JSON.stringify(prev) === JSON.stringify(data.feedItems)) return prev;
+              return data.feedItems;
+            });
+          }
+          if (typeof data.questionAnswer === 'string' && setQuestionAnswer) {
+            setQuestionAnswer((prev) => prev || data.questionAnswer);
+          }
         }
       }
       await refreshTestsStatus();
@@ -383,9 +407,12 @@ export function useCoupleSync(params: UseCoupleSyncParams) {
                         icon: lastMsg.senderLogin === 'ai' ? 'bot' : 'chat',
                       });
                       playNotificationSound();
-                      setUnreadChatCount((c) => c + 1);
+                      if (activeTab !== 'chat' && activeTab !== 'owl') {
+                        setUnreadChatCount((c) => c + 1);
+                      }
                     }
                   }
+                  safeSetStorage(getUserStorageKey('together_partner_messages', cleanLogin), msgsData.messages);
                   return msgsData.messages;
                 }
                 return prev;
@@ -626,6 +653,14 @@ export function useCoupleSync(params: UseCoupleSyncParams) {
       eventSource.addEventListener('couple_updated', () => {
         applyEvent('couple_updated', {});
       });
+      eventSource.addEventListener('pet_updated', (event: MessageEvent) => {
+        try {
+          const detail = event.data ? JSON.parse(event.data) : {};
+          window.dispatchEvent(new CustomEvent('loop:pet_updated', { detail }));
+        } catch {
+          window.dispatchEvent(new CustomEvent('loop:pet_updated'));
+        }
+      });
       eventSource.onerror = () => {
         if (eventSource) {
           eventSource.close();
@@ -644,13 +679,19 @@ export function useCoupleSync(params: UseCoupleSyncParams) {
         executeSmartPoll();
       }
     };
+    const handleOnline = () => {
+      executeSmartPoll();
+      fetchCoupleDataFromRemote();
+    };
     document.addEventListener('visibilitychange', handleTabActive);
+    window.addEventListener('online', handleOnline);
 
     return () => {
       isSubscribed = false;
       if (eventSource) eventSource.close();
       if (pollInterval) clearInterval(pollInterval);
       document.removeEventListener('visibilitychange', handleTabActive);
+      window.removeEventListener('online', handleOnline);
     };
   }, [
     currentUser?.login,
@@ -664,7 +705,7 @@ export function useCoupleSync(params: UseCoupleSyncParams) {
 
   // 6. Debounced sync to database
   useEffect(() => {
-    if (!currentUser || !isInitialRemoteLoadDone.current) return;
+    if (!currentUser || !isInitialRemoteLoadDone.current || isDemoMode) return;
 
     if (syncTimeoutRef.current) clearTimeout(syncTimeoutRef.current);
 
@@ -699,6 +740,8 @@ export function useCoupleSync(params: UseCoupleSyncParams) {
               timeCapsules,
               loveTaps,
               dailyQuiz,
+              feedItems,
+              questionAnswer,
             },
           }),
         });
@@ -731,6 +774,9 @@ export function useCoupleSync(params: UseCoupleSyncParams) {
     timeCapsules,
     loveTaps,
     dailyQuiz,
+    feedItems,
+    questionAnswer,
+    isDemoMode,
   ]);
 
   return {

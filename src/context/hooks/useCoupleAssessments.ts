@@ -156,7 +156,8 @@ export function useCoupleAssessments({
           const p1Done = currentPartnerId === 'partner1' ? !ch.partner1Completed : ch.partner1Completed;
           const p2Done = currentPartnerId === 'partner2' ? !ch.partner2Completed : ch.partner2Completed;
           const bothDone = p1Done && p2Done;
-          if (bothDone && (!ch.partner1Completed || !ch.partner2Completed)) {
+          const alreadyAwarded = Boolean((ch as any).xpAwarded);
+          if (bothDone && !alreadyAwarded) {
             addCoupleXP(60, `Выполнено испытание: ${ch.title}`, 'challenge');
             triggerConfetti();
           }
@@ -164,8 +165,9 @@ export function useCoupleAssessments({
             ...ch,
             partner1Completed: p1Done,
             partner2Completed: p2Done,
-            completedAt: bothDone ? new Date().toISOString() : undefined,
-          };
+            completedAt: bothDone ? (ch.completedAt || new Date().toISOString()) : undefined,
+            xpAwarded: alreadyAwarded || bothDone,
+          } as any;
         })
       );
     },

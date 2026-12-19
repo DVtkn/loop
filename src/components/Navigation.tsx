@@ -224,10 +224,10 @@ export const Navigation: React.FC<NavigationProps> = ({
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="flex -space-x-2 overflow-hidden shrink-0">
                 <div className="w-7 h-7 rounded-full bg-[var(--accent)] text-white font-semibold text-xs flex items-center justify-center ring-2 ring-[var(--surface)] shadow-2xs">
-                  {partner1.name[0]}
+                  {(partner1.name || '?').charAt(0).toUpperCase()}
                 </div>
                 <div className="w-7 h-7 rounded-full bg-[var(--accent-2)] text-white font-semibold text-xs flex items-center justify-center ring-2 ring-[var(--surface)] shadow-2xs">
-                  {partner2.name[0]}
+                  {(partner2.name || '?').charAt(0).toUpperCase()}
                 </div>
               </div>
               <div className="min-w-0">

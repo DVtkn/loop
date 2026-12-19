@@ -100,7 +100,7 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({ photo, onClick, partnerNam
             </p>
           )}
           <div className="flex items-center justify-between text-[10px] text-white/80 font-medium">
-            <span className="max-w-[90px]">{authorDisplayName}</span>
+            <span className="max-w-[90px] truncate">{authorDisplayName}</span>
             <span>{formattedDate}</span>
           </div>
         </div>

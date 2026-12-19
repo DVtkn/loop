@@ -300,6 +300,8 @@ export function calculateRadarMetrics({
       p1Score: trustP1,
       p2Score: trustP2,
       avgScore: trustAvg,
+      isCompletedByMe: trustP1 > 0,
+      isCompletedByPartner: trustP2 > 0,
       statusLabel: getStatusLabel(trustAvg),
       description: 'Ощущение эмоциональной защищённости, надёжности и готовности открываться друг другу без страха осуждения.',
       insight:
@@ -319,6 +321,8 @@ export function calculateRadarMetrics({
       p1Score: closeP1,
       p2Score: closeP2,
       avgScore: closeAvg,
+      isCompletedByMe: closeP1 > 0,
+      isCompletedByPartner: closeP2 > 0,
       statusLabel: getStatusLabel(closeAvg),
       description: 'Теплота, взаимное сопереживание, знание и отклик на ведущие языки заботы партнёра.',
       insight:
@@ -338,6 +342,8 @@ export function calculateRadarMetrics({
       p1Score: commP1,
       p2Score: commP2,
       avgScore: commAvg,
+      isCompletedByMe: commP1 > 0,
+      isCompletedByPartner: commP2 > 0,
       statusLabel: getStatusLabel(commAvg),
       description: 'Способность экологично обсуждать разногласия, применять «мягкий старт» и избегать деструктивных эскалаций.',
       insight:
@@ -357,6 +363,8 @@ export function calculateRadarMetrics({
       p1Score: valP1,
       p2Score: valP2,
       avgScore: valAvg,
+      isCompletedByMe: valP1 > 0,
+      isCompletedByPartner: valP2 > 0,
       statusLabel: getStatusLabel(valAvg),
       description: 'Согласованность жизненных ориентиров, баланс автономии и совместности, взгляд на семью и будущее.',
       insight:
@@ -376,6 +384,8 @@ export function calculateRadarMetrics({
       p1Score: sexP1,
       p2Score: sexP2,
       avgScore: sexAvg,
+      isCompletedByMe: sexP1 > 0,
+      isCompletedByPartner: sexP2 > 0,
       statusLabel: getStatusLabel(sexAvg),
       description: 'Чувственная гармония, романтическое притяжение, взаимная инициатива и открытость сокровенным желаниям.',
       insight:
@@ -395,6 +405,8 @@ export function calculateRadarMetrics({
       p1Score: lifeP1,
       p2Score: lifeP2,
       avgScore: lifeAvg,
+      isCompletedByMe: lifeP1 > 0,
+      isCompletedByPartner: lifeP2 > 0,
       statusLabel: getStatusLabel(lifeAvg),
       description: 'Слаженность в повседневных договоренностях, распределении бюджета и устойчивость перед внешними вызовами.',
       insight:

@@ -33,14 +33,17 @@ export const TimeCapsuleSection: React.FC = () => {
   // Form states
   const [title, setTitle] = useState<string>('');
   const [content, setContent] = useState<string>('');
+  const toLocalDateStr = (d: Date = new Date()) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
   const [unlockDate, setUnlockDate] = useState<string>(() => {
     const d = new Date();
     d.setMonth(d.getMonth() + 1);
-    return d.toISOString().split('T')[0];
+    return toLocalDateStr(d);
   });
   const [category, setCategory] = useState<TimeCapsule['category']>('letter');
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = toLocalDateStr();
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,7 +69,7 @@ export const TimeCapsuleSection: React.FC = () => {
     triggerHaptic('selection');
     const d = new Date();
     d.setMonth(d.getMonth() + months);
-    setUnlockDate(d.toISOString().split('T')[0]);
+    setUnlockDate(toLocalDateStr(d));
   };
 
   const getDaysLeft = (targetDate: string) => {
@@ -278,7 +281,7 @@ export const TimeCapsuleSection: React.FC = () => {
 
                 <div>
                   <label className="text-xs font-bold text-[var(--text-2)] block mb-1">
-                    Текст послания (зашифрован до дня распаковки)
+                    Текст послания (скрыт до дня распаковки)
                   </label>
                   <textarea
                     required

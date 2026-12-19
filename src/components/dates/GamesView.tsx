@@ -36,14 +36,16 @@ export const GamesView: React.FC<GamesViewProps> = ({
     if (gameMode === 'deep_talks') arr = DEEP_TALKS;
     else if (gameMode === 'spicy') arr = SPICY_18;
     else if (gameMode === 'this_or_that') arr = THIS_OR_THAT;
-    setSimpleGameText(arr[Math.floor(Math.random() * arr.length)]);
+    const pool = arr.length > 1 ? arr.filter((t) => t !== simpleGameText) : arr;
+    setSimpleGameText(pool[Math.floor(Math.random() * pool.length)]);
   };
 
   const handleDrawCard = (type: 'truth' | 'dare') => {
     triggerHaptic('light');
     setTdAction(type);
     const arr = type === 'truth' ? TRUTHS : DARES;
-    setTdCardText(arr[Math.floor(Math.random() * arr.length)]);
+    const pool = arr.length > 1 ? arr.filter((t) => t !== tdCardText) : arr;
+    setTdCardText(pool[Math.floor(Math.random() * pool.length)]);
   };
 
   const handleNextPlayer = () => {

@@ -169,6 +169,8 @@ export const CoupleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     createNewCouple,
     joinCoupleByCode,
     loadDemoCouple,
+    isDemoMode,
+    exitDemoMode,
     resetCoupleData,
     updatePartnerNames,
   } = useCoupleProfile({
@@ -201,6 +203,7 @@ export const CoupleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setQuestionAnswer,
     answerQuestionOfDay,
     feedItems,
+    setFeedItems,
     addFeedItem,
     clearFeed,
   } = useCoupleDaily({
@@ -365,6 +368,12 @@ export const CoupleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   // 10. Realtime & Cloud Sync Sub-hook
   const { refreshTestsStatus } = useCoupleSync({
+    isDemoMode,
+    activeTab,
+    feedItems,
+    setFeedItems,
+    questionAnswer,
+    setQuestionAnswer,
     currentUser,
     setCurrentUserState,
     currentPartnerId,
@@ -444,6 +453,8 @@ export const CoupleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       createNewCouple,
       joinCoupleByCode,
       loadDemoCouple,
+      isDemoMode,
+      exitDemoMode,
       resetCoupleData,
       updatePartnerNames,
       usSubTab,
@@ -555,6 +566,8 @@ export const CoupleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       createNewCouple,
       joinCoupleByCode,
       loadDemoCouple,
+      isDemoMode,
+      exitDemoMode,
       resetCoupleData,
       updatePartnerNames,
       usSubTab,

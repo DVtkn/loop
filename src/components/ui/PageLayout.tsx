@@ -30,6 +30,9 @@ export function PageLayout({
 
   useEffect(() => {
     document.body.classList.toggle('in-chat-view', isChatTab);
+    return () => {
+      document.body.classList.remove('in-chat-view');
+    };
   }, [isChatTab]);
 
   // Native iOS / Telegram Edge Swipe Back gesture

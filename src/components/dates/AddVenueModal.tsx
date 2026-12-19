@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MapPin, X } from 'lucide-react';
 import { Venue } from '../../types.ts';
+import { useCouple } from '../../context/CoupleContext.tsx';
 import { IconColorTheme } from '../ColoredIcon.tsx';
 
 interface CategoryOption {
@@ -33,6 +34,7 @@ export const AddVenueModal: React.FC<AddVenueModalProps> = ({
   categories,
   onAddVenue,
 }) => {
+  const { selectedCity } = useCouple();
   const [newVenueName, setNewVenueName] = useState<string>('');
   const [newVenueCategory, setNewVenueCategory] = useState<Venue['category']>('restaurant');
   const [newVenueVibe, setNewVenueVibe] = useState<string>('Уютный романтический вечер');
@@ -49,7 +51,7 @@ export const AddVenueModal: React.FC<AddVenueModalProps> = ({
 
     onAddVenue({
       name: newVenueName.trim(),
-      city: 'Москва',
+      city: selectedCity || 'Москва',
       category: newVenueCategory,
       vibe: newVenueVibe.trim() || 'Уютный романтический вечер',
       priceLevel: newVenuePrice,

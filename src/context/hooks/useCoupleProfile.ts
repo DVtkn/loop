@@ -49,6 +49,8 @@ export function useCoupleProfile({
   const profileStorageKey = getUserStorageKey('together_couple_profile', currentUser?.login);
   const loadedKeyRef = useRef<string>(profileStorageKey);
 
+  const [isDemoMode, setIsDemoMode] = useState<boolean>(false);
+
   const [coupleProfile, setCoupleProfile] = useState<CoupleProfile>(() => {
     return safeGetStorage(profileStorageKey, initialCoupleProfile);
   });
@@ -66,11 +68,16 @@ export function useCoupleProfile({
     safeSetStorage(profileStorageKey, coupleProfile);
   }, [coupleProfile, profileStorageKey, currentUser?.login]);
 
-  // Determine current partner ID dynamically
+  // Determine current partner ID deterministically so BOTH partners agree on partner1 vs partner2
   const currentPartnerId = useMemo<PartnerId>(() => {
-    if (!currentUser || !coupleProfile) return 'partner1';
-    const p2Login = coupleProfile.partner2?.login?.toLowerCase().replace(/^@/, '');
-    const myLogin = currentUser.login?.toLowerCase().replace(/^@/, '');
+    if (!currentUser) return 'partner1';
+    const myLogin = currentUser.login?.toLowerCase().trim().replace(/^@/, '') || '';
+    const partnerLogin = currentUser.partnerLogin?.toLowerCase().trim().replace(/^@/, '') || '';
+    if (myLogin && partnerLogin) {
+      const sorted = [myLogin, partnerLogin].sort();
+      return sorted[0] === myLogin ? 'partner1' : 'partner2';
+    }
+    const p2Login = coupleProfile?.partner2?.login?.toLowerCase().trim().replace(/^@/, '');
     if (p2Login && myLogin === p2Login) return 'partner2';
     return 'partner1';
   }, [currentUser, coupleProfile]);
@@ -108,68 +115,74 @@ export function useCoupleProfile({
     // No-op in real backend mode
   }, []);
 
-  // Synchronization with currentUser in accountsDb
+  // Synchronization with currentUser in accountsDb (deterministic partner1/partner2 slots)
   useEffect(() => {
-    if (!currentUser) return;
-    const cleanLogin = currentUser.login.toLowerCase();
+    if (!currentUser || isDemoMode) return;
+    const cleanLogin = currentUser.login.toLowerCase().trim().replace(/^@/, '');
     const userInDb = accountsDb[cleanLogin];
     if (!userInDb) return;
 
-    const partnerLogin = userInDb.partnerLogin || currentUser.partnerLogin;
-    const partnerInDb = partnerLogin ? accountsDb[partnerLogin.toLowerCase()] : null;
+    const partnerLogin = (userInDb.partnerLogin || currentUser.partnerLogin || '').toLowerCase().trim().replace(/^@/, '');
+    const partnerInDb = partnerLogin ? accountsDb[partnerLogin] : null;
+    const mySlot: PartnerId = partnerLogin && [cleanLogin, partnerLogin].sort()[1] === cleanLogin ? 'partner2' : 'partner1';
+
+    const buildMe = (prevSlot: CoupleProfile['partner1'], slotId: PartnerId) => ({
+      ...prevSlot,
+      id: slotId,
+      name: userInDb.name || currentUser.name,
+      login: userInDb.login || currentUser.login,
+      gender: userInDb.gender || currentUser.gender,
+      avatar: userInDb.avatarEmoji || currentUser.avatarEmoji || 'sparkles',
+      loveLanguage: userInDb.loveLanguage || currentUser.loveLanguage || prevSlot.loveLanguage || 'Пройдите тест',
+      attachmentStyle: userInDb.attachmentStyle || currentUser.attachmentStyle || prevSlot.attachmentStyle || 'Пройдите тест',
+      currentMood: userInDb.currentMood || currentUser.currentMood || prevSlot.currentMood,
+      lastActiveAt: userInDb.lastActiveAt || currentUser.lastActiveAt,
+    });
+
+    const buildOther = (prevSlot: CoupleProfile['partner2'], slotId: PartnerId) =>
+      partnerInDb
+        ? {
+            ...prevSlot,
+            id: slotId,
+            name: partnerInDb.name,
+            login: partnerInDb.login,
+            gender: partnerInDb.gender,
+            avatar: partnerInDb.avatarEmoji || 'sparkles',
+            loveLanguage: partnerInDb.loveLanguage || prevSlot.loveLanguage || 'Пройдите тест',
+            attachmentStyle: partnerInDb.attachmentStyle || prevSlot.attachmentStyle || 'Пройдите тест',
+            currentMood: partnerInDb.currentMood || prevSlot.currentMood,
+            lastActiveAt: partnerInDb.lastActiveAt,
+          }
+        : partnerLogin
+        ? {
+            ...prevSlot,
+            id: slotId,
+            name: prevSlot.login?.toLowerCase() === partnerLogin && prevSlot.name ? prevSlot.name : partnerLogin,
+            login: partnerLogin,
+            gender: prevSlot.gender,
+            avatar: prevSlot.avatar || 'sparkles',
+            loveLanguage: prevSlot.loveLanguage || 'Пройдите тест',
+            attachmentStyle: prevSlot.attachmentStyle || 'Пройдите тест',
+          }
+        : {
+            ...prevSlot,
+            id: slotId,
+            name: 'Партнёр не подключён',
+            login: '',
+            avatar: 'user',
+            loveLanguage: 'Ожидание',
+            attachmentStyle: 'Ожидание',
+          };
 
     setCoupleProfile((prev) => ({
       ...prev,
       status: partnerLogin ? 'ACTIVE' : 'PENDING',
       startDate: userInDb.startDate || currentUser.startDate || prev.startDate,
       city: userInDb.city || currentUser.city || prev.city,
-      partner1: {
-        ...prev.partner1,
-        id: 'partner1',
-        name: userInDb.name || currentUser.name,
-        login: userInDb.login || currentUser.login,
-        gender: userInDb.gender || currentUser.gender,
-        avatar: userInDb.avatarEmoji || currentUser.avatarEmoji || 'sparkles',
-        loveLanguage: userInDb.loveLanguage || currentUser.loveLanguage || 'Пройдите тест',
-        attachmentStyle: userInDb.attachmentStyle || currentUser.attachmentStyle || 'Пройдите тест',
-        currentMood: userInDb.currentMood || currentUser.currentMood || prev.partner1.currentMood,
-        lastActiveAt: userInDb.lastActiveAt || currentUser.lastActiveAt,
-      },
-      partner2: partnerInDb
-        ? {
-            ...prev.partner2,
-            id: 'partner2',
-            name: partnerInDb.name,
-            login: partnerInDb.login,
-            gender: partnerInDb.gender,
-            avatar: partnerInDb.avatarEmoji,
-            loveLanguage: partnerInDb.loveLanguage || 'Пройдите тест',
-            attachmentStyle: partnerInDb.attachmentStyle || 'Пройдите тест',
-            currentMood: partnerInDb.currentMood || prev.partner2.currentMood,
-            lastActiveAt: partnerInDb.lastActiveAt,
-          }
-        : partnerLogin
-        ? {
-            ...prev.partner2,
-            id: 'partner2',
-            name: partnerLogin,
-            login: partnerLogin,
-            gender: undefined,
-            avatar: 'sparkles',
-            loveLanguage: 'Пройдите тест',
-            attachmentStyle: 'Пройдите тест',
-          }
-        : {
-            ...prev.partner2,
-            id: 'partner2',
-            name: 'Партнёр не подключён',
-            login: '',
-            avatar: 'user',
-            loveLanguage: 'Ожидание',
-            attachmentStyle: 'Ожидание',
-          },
+      partner1: mySlot === 'partner1' ? buildMe(prev.partner1, 'partner1') : buildOther(prev.partner1, 'partner1'),
+      partner2: mySlot === 'partner2' ? buildMe(prev.partner2, 'partner2') : buildOther(prev.partner2, 'partner2'),
     }));
-  }, [currentUser, accountsDb]);
+  }, [currentUser, accountsDb, isDemoMode]);
 
   const updateCoupleProfile = useCallback((updates: Partial<CoupleProfile>) => {
     setCoupleProfile((prev) => ({ ...prev, ...updates }));
@@ -229,12 +242,15 @@ export function useCoupleProfile({
   const formattedTimeTogether = useMemo(() => getFormattedTimeTogether(), [getFormattedTimeTogether]);
 
   const createNewCouple = useCallback(
-    (partner1Name: string, partner2Name: string, startDate?: string) => {
+    (partner1Name: string, partner2Name: string, startDate?: string, avatar1?: string, avatar2?: string) => {
       const p1 = partner1Name.trim() || 'Партнёр 1';
       const p2 = partner2Name.trim() || 'Партнёр 2';
       const date = startDate || new Date().toISOString().split('T')[0];
 
       const freshProfile = createFreshCoupleProfile(p1, p2, date);
+      if (avatar1) freshProfile.partner1.avatar = avatar1;
+      if (avatar2) freshProfile.partner2.avatar = avatar2;
+      setIsDemoMode(false);
       setCoupleProfile(freshProfile);
       safeSetStorage(profileStorageKey, freshProfile);
 
@@ -255,6 +271,7 @@ export function useCoupleProfile({
   const joinCoupleByCode = useCallback(
     (linkCode: string, myName: string) => {
       const trimmedName = myName.trim() || 'Партнёр 2';
+      setIsDemoMode(false);
       setCoupleProfile((prev) => {
         const updated: CoupleProfile = {
           ...prev,
@@ -271,10 +288,11 @@ export function useCoupleProfile({
       setIsOnboarded(true);
       triggerConfetti();
     },
-    [setIsOnboarded, triggerConfetti]
+    [profileStorageKey, setIsOnboarded, triggerConfetti]
   );
 
   const loadDemoCouple = useCallback(() => {
+    setIsDemoMode(true);
     setCoupleProfile(initialCoupleProfile);
     setPulseHistory(initialPulseHistory);
     setChallenges(initialChallenges);
@@ -283,6 +301,15 @@ export function useCoupleProfile({
     setIsOnboarded(true);
     triggerConfetti();
   }, [setIsOnboarded, triggerConfetti, setChallenges, setMoodHistory, setPulseHistory, setTests]);
+
+  const exitDemoMode = useCallback(() => {
+    setIsDemoMode(false);
+    setCoupleProfile(safeGetStorage(profileStorageKey, initialCoupleProfile));
+    setTests(getFreshTests());
+    setChallenges(getFreshChallenges());
+    setPulseHistory([]);
+    setMoodHistory([]);
+  }, [profileStorageKey, setChallenges, setMoodHistory, setPulseHistory, setTests]);
 
   const resetCoupleData = useCallback(() => {
     setIsOnboarded(false);
@@ -323,6 +350,8 @@ export function useCoupleProfile({
     createNewCouple,
     joinCoupleByCode,
     loadDemoCouple,
+    isDemoMode,
+    exitDemoMode,
     resetCoupleData,
     updatePartnerNames,
   };

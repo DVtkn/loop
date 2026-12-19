@@ -53,13 +53,15 @@ export const IOSInstallPrompt: React.FC<IOSInstallPromptProps> = ({ forceOpen = 
   }, []);
 
   useEffect(() => {
-    if (forceOpen) setShowFullModal(true);
+    setShowFullModal(Boolean(forceOpen));
   }, [forceOpen]);
 
   const handleDismiss = () => {
-    setDismissed(true);
     setShowFullModal(false);
-    safeSetStorage('together_ios_prompt_dismissed', true);
+    if (!forceOpen) {
+      setDismissed(true);
+      safeSetStorage('together_ios_prompt_dismissed', true);
+    }
     if (onClose) onClose();
   };
 

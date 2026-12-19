@@ -59,7 +59,16 @@ export const RadarScalesDrawer: React.FC<RadarScalesDrawerProps> = ({
       {isOpen && (
         <div className="space-y-4 animate-fadeIn">
           {scalesByVector.map((vec, idx) => {
-            const vectorMetric = scoreMap.find((m) => m.key === vec.vectorKey);
+            const vectorKeyMap: Record<string, string> = {
+              v1: 'trust',
+              v2: 'closeness',
+              v3: 'communication',
+              v4: 'values',
+              v5: 'intimacy',
+              v6: 'lifestyle',
+            };
+            const mappedKey = vectorKeyMap[vec.vectorKey] || vec.vectorKey;
+            const vectorMetric = scoreMap.find((m) => m.key === mappedKey || m.key === vec.vectorKey);
             const score = vectorMetric ? vectorMetric[targetPartnerScoreKey] : 0;
 
             return (

@@ -1,26 +1,24 @@
-import { 
-  CouplePetState, 
-  PetActionResult, 
-  PetActionType, 
+import {
+  CouplePetState,
+  PetActionResult,
+  PetActionType,
   PetBirthRequest,
   PetNameProposal,
   PetNameConfirm,
   PetSwitchRequest,
-  PetSpecies
 } from "../types.ts";
-
-const API_BASE = (import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+import { apiFetch } from "../utils/api.ts";
 
 function getErrorMessage(err: any, fallbackStatus?: number): string {
   return err?.error || err?.message || (fallbackStatus ? `Ошибка сервера (${fallbackStatus})` : "Неизвестная ошибка");
 }
 
 async function fetchWithAuth(endpoint: string, options: RequestInit, token: string) {
-  const res = await fetch(`${API_BASE}/api/pet${endpoint}`, {
+  const res = await apiFetch(`/api/pet${endpoint}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
   });

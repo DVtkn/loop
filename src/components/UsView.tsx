@@ -193,8 +193,12 @@ export const UsView: React.FC = () => {
                     {isPaired ? `${currentPartner.name} & ${otherPartner.name}` : 'Вы и Партнёр'}
                   </h1>
                   <p className="text-xs text-[var(--text-2)] font-semibold flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>Союз активен и синхронизирован</span>
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        isPaired ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+                      }`}
+                    />
+                    <span>{isPaired ? 'Союз активен и синхронизирован' : 'Ожидаем подключения партнёра'}</span>
                   </p>
                 </div>
 

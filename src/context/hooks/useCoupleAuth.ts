@@ -419,7 +419,8 @@ export function useCoupleAuth(
         return { success: false, error: detailMsg || data?.error || 'Ошибка смены пароля' };
       }
 
-      const updated = { ...user, password: newPass.trim() };
+      const updated = { ...user };
+      delete (updated as any).password;
       const updatedDb = { ...accountsDb, [cleanLogin]: updated };
       setAccountsDb(updatedDb);
       safeSetStorage('together_accounts_registry', updatedDb);

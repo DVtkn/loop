@@ -23,7 +23,7 @@ export const PET_SPECIES_DETAILS: Record<PetSpecies, SpeciesConfig> = {
     bonus: '+15% к энергии от совместных свиданий',
     eggGradient: 'from-[#FFE394] via-[#FFAEBD] to-[#FF8FA3]',
     image: '/assets/tamagotchi/dog-happy.svg',
-    imageFallback: '',
+    imageFallback: '/assets/tamagotchi/dog-happy.png',
   },
   cat: {
     title: 'КОШЕЧКА',
@@ -32,12 +32,12 @@ export const PET_SPECIES_DETAILS: Record<PetSpecies, SpeciesConfig> = {
     bonus: '+15% к радости от совместных касаний',
     eggGradient: 'from-[#C4B5FD] via-[#A7F3D0] to-[#6EE7B7]',
     image: '/assets/tamagotchi/cat-happy.svg',
-    imageFallback: '',
+    imageFallback: '/assets/tamagotchi/cat-happy.png',
   },
 };
 
 export const SLEEP_IMAGE = '/assets/tamagotchi/dog-sleep.svg';
-export const SLEEP_IMAGE_FALLBACK = '';
+export const SLEEP_IMAGE_FALLBACK = '/assets/tamagotchi/dog-sleep.png';
 
 export const MOOD_BUBBLES: Record<string, string> = {
   happy: 'Тяв! Люблю вас! 💖',

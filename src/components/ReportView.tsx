@@ -113,6 +113,9 @@ export const ReportView: React.FC<ReportViewProps> = ({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          coupleProfile,
+          pulseHistory,
+          tests,
           coupleData: {
             partner1: coupleProfile.partner1,
             partner2: coupleProfile.partner2,
@@ -122,14 +125,17 @@ export const ReportView: React.FC<ReportViewProps> = ({
         }),
       });
       const data = await res.json();
-      if (data.report && data.report.title) {
+      const reportTitle = data.title || data.report?.title || data.report?.archetypeTitle;
+      const reportSummary = data.summary || data.report?.summary;
+      const rawStrengths = Array.isArray(data.strengths) ? data.strengths : [];
+      if (res.ok && reportTitle) {
         setAiReportOverride({
-          archetypeTitle: data.report.title,
-          summary: data.report.summary || baseAnalysis.summary,
-          strengths: data.report.strengths?.length
-            ? data.report.strengths.map((s: string, idx: number) => ({
-                title: `Суперсила ${idx + 1}`,
-                description: s,
+          archetypeTitle: reportTitle,
+          summary: reportSummary || baseAnalysis.summary,
+          strengths: rawStrengths.length
+            ? rawStrengths.map((s: string, idx: number) => ({
+                title: typeof s === 'string' ? s : `Суперсила ${idx + 1}`,
+                description: typeof s === 'string' ? s : String(s),
                 icon: 'CheckCircle2',
                 metricTag: 'Высокая синергия',
               }))
@@ -428,7 +434,10 @@ export const ReportView: React.FC<ReportViewProps> = ({
           )}
 
           {activeSegment === 'rating' && (
-            <CoupleRatingWidget />
+            <CoupleRatingWidget
+              onNavigateToTests={() => setActiveTab('tests')}
+              onNavigateToDates={() => setActiveTab('dates')}
+            />
           )}
         </div>
       </div>

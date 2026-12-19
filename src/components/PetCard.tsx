@@ -38,6 +38,7 @@ function getStatColor(value: number): string {
 
 export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
   const coupleCtx = useContext(CoupleContext);
+  const addCoupleXP = coupleCtx?.addCoupleXP;
   const activeLogin = coupleCtx?.currentUser?.login;
   const petStorageKey = getUserStorageKey('loop_local_pet', activeLogin);
   const token = getToken();
@@ -130,6 +131,19 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
         safeSetStorage(petStorageKey, res.state);
       }
 
+      const xpPoints = action === 'play' ? 20 : action === 'sleep' ? 25 : action === 'feed' || action === 'wash' ? 15 : 10;
+      const actionLabel =
+        action === 'feed'
+          ? 'Покормили питомца'
+          : action === 'play'
+          ? 'Поиграли с питомцем'
+          : action === 'wash'
+          ? 'Покупали питомца'
+          : action === 'sleep'
+          ? 'Уложили питомца спать'
+          : 'Приласкали питомца';
+      addCoupleXP?.(xpPoints, actionLabel, 'bonus');
+
       const rewardText =
         action === 'feed'
           ? '+15 XP 🍓'
@@ -142,8 +156,10 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
           : '+10 XP ❤️';
       setFloatingHeart({ id: Date.now(), text: rewardText });
       setTimeout(() => setFloatingHeart(null), 1400);
-    } catch (err) {
+    } catch (err: any) {
       console.error('Quick action failed:', err);
+      setError(err?.message || 'Не удалось выполнить действие с питомцем');
+      setTimeout(() => setError(null), 3500);
     } finally {
       setQuickActionLoading(false);
     }
@@ -168,14 +184,21 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
     setTimeout(() => setFloatingHeart(null), 1200);
   };
 
-  // Load on mount if paired or when active account changes
+  // Load on mount if paired or when active account changes + listen to SSE pet_updated
   useEffect(() => {
+    const handlePetUpdated = () => {
+      if (isPaired) loadPetState();
+    };
+    window.addEventListener('loop:pet_updated', handlePetUpdated);
     if (isPaired) {
       loadPetState();
     } else {
       setPetState(null);
       setNeedsAuth(false);
     }
+    return () => {
+      window.removeEventListener('loop:pet_updated', handlePetUpdated);
+    };
   }, [isPaired, token, petStorageKey]);
 
   const careNotifiedRef = useRef<string | null>(null);

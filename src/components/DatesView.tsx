@@ -103,19 +103,28 @@ export const DatesView: React.FC = () => {
 
   const otherPartner = currentPartnerId === 'partner1' ? coupleProfile.partner2 : coupleProfile.partner1;
 
-  // Active Sub-tab navigation
-  const [subTab, setSubTab] = useState<DatesSubTab>(() => {
-    if (datesSubTab === 'places') return 'places';
-    if (datesSubTab === 'games') return 'games';
+  // Active Sub-tab navigation (synced with datesSubTab from context)
+  const resolveDatesTab = (tab: string): DatesSubTab => {
+    if (tab === 'places') return 'places';
+    if (tab === 'games') return 'games';
+    if (tab === 'history' || tab === 'invites') return 'invites';
     return 'ideas';
-  });
+  };
 
+  const [subTab, setSubTab] = useState<DatesSubTab>(() => resolveDatesTab(datesSubTab));
   const [selectedGame, setSelectedGame] = useState<'truth_dare' | 'deep_talks' | 'spicy' | 'this_or_that' | 'household_roulette' | null>(null);
 
   // Vibe & Spark Generator State
   const [selectedVibe, setSelectedVibe] = useState<DateVibe>('all');
   const [currentSparkIdea, setCurrentSparkIdea] = useState<DateIdea>(() => DATE_IDEAS[0]);
-  const [isWheelExpanded, setIsWheelExpanded] = useState<boolean>(false);
+  const [isWheelExpanded, setIsWheelExpanded] = useState<boolean>(() => datesSubTab === 'wheel');
+
+  React.useEffect(() => {
+    setSubTab(resolveDatesTab(datesSubTab));
+    if (datesSubTab === 'wheel') {
+      setIsWheelExpanded(true);
+    }
+  }, [datesSubTab]);
 
   // Filtered ideas by active vibe
   const availableVibeIdeas = useMemo(() => {

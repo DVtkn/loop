@@ -74,6 +74,20 @@ export const TestsView: React.FC<{ initialMode?: 'catalog' | 'report' }> = ({
     return firstUncompleted || null;
   }, [tests, getIsMyDone]);
 
+  const userAnswersRef = React.useRef<Record<string, any>>({});
+  const answerMetricsRef = React.useRef<Record<string, any>>({});
+  const draftNoticeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    setSubMode(initialMode);
+  }, [initialMode]);
+
+  React.useEffect(() => {
+    return () => {
+      if (draftNoticeTimerRef.current) clearTimeout(draftNoticeTimerRef.current);
+    };
+  }, []);
+
   const handleStartTest = async (test: TestCategory) => {
     triggerHaptic('selection');
     setActiveTest(test);
@@ -95,6 +109,8 @@ export const TestsView: React.FC<{ initialMode?: 'catalog' | 'report' }> = ({
       console.error("Failed to load draft:", err);
     }
 
+    userAnswersRef.current = initialAnswers;
+    answerMetricsRef.current = {};
     setCurrentQuestionIndex(startIndex);
     setUserAnswers(initialAnswers);
     setAnswerMetrics({});
@@ -130,43 +146,44 @@ export const TestsView: React.FC<{ initialMode?: 'catalog' | 'report' }> = ({
       console.error('Failed to save draft:', err);
       setDraftNotice({ type: 'error', text: 'Не удалось сохранить черновик. Проверьте соединение.' });
     }
-    setTimeout(() => setDraftNotice(null), 4000);
+    if (draftNoticeTimerRef.current) clearTimeout(draftNoticeTimerRef.current);
+    draftNoticeTimerRef.current = setTimeout(() => setDraftNotice(null), 4000);
     setActiveTest(null);
   };
 
   const handleSelectOption = (questionId: string, value: any, metadata?: any) => {
     triggerHaptic('light');
-    setUserAnswers((prev) => ({
-      ...prev,
-      [questionId]: value,
-    }));
+    const nextAnswers = { ...userAnswersRef.current, [questionId]: value };
+    userAnswersRef.current = nextAnswers;
+    setUserAnswers(nextAnswers);
     if (metadata) {
-      setAnswerMetrics((prev) => ({
-        ...prev,
-        [questionId]: metadata,
-      }));
+      const nextMetrics = { ...answerMetricsRef.current, [questionId]: metadata };
+      answerMetricsRef.current = nextMetrics;
+      setAnswerMetrics(nextMetrics);
     }
   };
 
   const handleNextQuestion = () => {
     if (!activeTest) return;
+    const latestAnswers = userAnswersRef.current;
+    const latestMetrics = answerMetricsRef.current;
     if (currentQuestionIndex < activeTest.questions.length - 1) {
       triggerHaptic('selection');
       setCurrentQuestionIndex((prev) => prev + 1);
       
-      // Auto-save draft in background
+      // Auto-save draft in background with latest answers
       apiFetch('/api/tests/draft', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           testId: activeTest.id,
           currentQuestionIndex: currentQuestionIndex + 1,
-          answers: userAnswers
+          answers: latestAnswers
         })
       }).catch(() => {});
     } else {
       triggerHaptic('success');
-      submitTestAnswers(activeTest.id, userAnswers, answerMetrics);
+      submitTestAnswers(activeTest.id, latestAnswers, latestMetrics);
       setTestJustFinished(activeTest);
       setActiveTest(null);
       triggerConfetti();

@@ -368,7 +368,8 @@ export const PrimaryCTA: React.FC<PrimaryCTAProps> = ({
     >
       <div className="flex items-center gap-3.5 min-w-0">
         <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-[var(--surface-blush)] text-[var(--accent)] transition-transform group-hover:scale-105"
+          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white transition-transform group-hover:scale-105"
+          style={{ background: token.gradient, boxShadow: `0 2px 8px ${token.glow}` }}
         >
           {icon}
         </div>
@@ -396,7 +397,9 @@ function iconWithWhite(icon: React.ReactNode): React.ReactNode {
   if (React.isValidElement(icon)) {
     const el = icon as React.ReactElement<{ className?: string }>;
     return React.cloneElement(el, {
-      className: `${el.props?.className || ''} text-white`.replace(/text-\w+-\d+/g, 'text-white'),
+      className: `${(el.props?.className || '')
+        .replace(/(?:dark:)?text-(?:\[[^\]]+\]|\w+-\d+)/g, '')
+        .trim()} text-white`,
     });
   }
   return icon;

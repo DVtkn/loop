@@ -98,7 +98,16 @@ export function useCoupleDatesAndSchedule({
     return Array.isArray(data) ? data.filter((v) => !['v-1', 'v-2', 'v-3', 'v-4', 'v-5', 'v-6'].includes(v.id)) : [];
   });
 
-  const [selectedCity, setSelectedCity] = useState<string>('Москва');
+  const [selectedCity, setSelectedCityState] = useState<string>(() =>
+    safeGetStorage<string>(getUserStorageKey('together_selected_city', userLogin), 'Москва')
+  );
+  const setSelectedCity: React.Dispatch<React.SetStateAction<string>> = (action) => {
+    setSelectedCityState((prev) => {
+      const next = typeof action === 'function' ? action(prev) : action;
+      safeSetStorage(getUserStorageKey('together_selected_city', userLogin), next);
+      return next;
+    });
+  };
 
   const [dateInvites, setDateInvites] = useState<DateInvite[]>(() => {
     const data = safeGetStorage<DateInvite[]>(invitesKey, []);
@@ -324,7 +333,21 @@ export function useCoupleDatesAndSchedule({
     triggerConfetti();
   };
 
-  const confirmDatePlan = (_inviteId: string, _location: string, _dateStr: string) => {};
+  const confirmDatePlan = (inviteId: string, location: string, dateStr: string) => {
+    setDateInvites((prev) =>
+      prev.map((inv) =>
+        inv.id === inviteId
+          ? {
+              ...inv,
+              status: 'CONFIRMED',
+              chosenLocation: location || inv.chosenLocation,
+              chosenDate: dateStr || inv.chosenDate,
+            }
+          : inv
+      )
+    );
+    triggerConfetti();
+  };
 
   const addScheduleEvent = async (eventData: Omit<ScheduleEvent, 'id' | 'createdAt'>) => {
     const newId = `plan-${Date.now()}-${cryptoHex(5)}`;
@@ -335,7 +358,7 @@ export function useCoupleDatesAndSchedule({
     };
     setScheduleEvents((prev) => [newEvent, ...prev]);
 
-    if (newEvent.isDate || newEvent.category === 'date') {
+    if ((newEvent.isDate || newEvent.category === 'date') && !newEvent.isPrivate) {
       const dateInviteId = `inv-plan-${newId}`;
       const partnerRecipient: PartnerId = newEvent.creatorId === 'partner1' ? 'partner2' : 'partner1';
       const newDateInvite: DateInvite = {
@@ -368,7 +391,9 @@ export function useCoupleDatesAndSchedule({
   const updateScheduleEvent = async (id: string, updates: Partial<ScheduleEvent>) => {
     setScheduleEvents((prev) => prev.map((ev) => (ev.id === id ? { ...ev, ...updates } : ev)));
 
-    if (updates.category === 'date' || updates.isDate === true) {
+    const existingEv = scheduleEvents.find((e) => e.id === id);
+    const effectivePrivate = updates.isPrivate ?? existingEv?.isPrivate ?? false;
+    if ((updates.category === 'date' || updates.isDate === true) && !effectivePrivate) {
       setDateInvites((prev) => {
         const exists = prev.some((d) => d.id === `inv-plan-${id}`);
         if (exists) {
@@ -403,7 +428,7 @@ export function useCoupleDatesAndSchedule({
           ];
         }
       });
-    } else if (updates.isDate === false || (updates.category !== undefined && updates.isDate !== true)) {
+    } else if (effectivePrivate || updates.isDate === false || (updates.category !== undefined && updates.isDate !== true)) {
       setDateInvites((prev) => prev.filter((d) => d.id !== `inv-plan-${id}`));
     } else if (updates.date || updates.startTime || updates.title || updates.note) {
       setDateInvites((prev) =>
@@ -490,6 +515,7 @@ export function useCoupleDatesAndSchedule({
       createdAt: new Date().toISOString(),
     };
     setSmallCravings((prev) => [newCraving, ...prev]);
+    addCoupleXP(20, `Добавлена маленькая хотелка: ${title}`, 'bonus');
   };
 
   const toggleCraving = (id: string) => {

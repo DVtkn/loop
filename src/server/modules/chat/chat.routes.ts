@@ -311,12 +311,27 @@ aiRouter.post("/chat", aiLimiter, requireAuth, validateBody(aiChatMessageSchema)
 
 aiRouter.post("/generate-report", aiLimiter, requireAuth, async (req: AuthenticatedRequest, res, next) => {
   try {
-    const coupleProfile = req.body?.coupleProfile || req.body?.coupleData?.coupleProfile || {
-      partner1: { name: "Партнёр 1" },
-      partner2: { name: "Партнёр 2" },
-    };
-    const pulseHistory = req.body?.pulseHistory || req.body?.coupleData?.pulseHistory || [];
-    const tests = req.body?.tests || req.body?.coupleData?.tests || [];
+    const rawCoupleData = req.body?.coupleData;
+    const coupleProfile =
+      req.body?.coupleProfile ||
+      rawCoupleData?.coupleProfile ||
+      (rawCoupleData?.partner1 || rawCoupleData?.partner2
+        ? {
+            partner1:
+              typeof rawCoupleData.partner1 === "string"
+                ? { name: rawCoupleData.partner1 }
+                : rawCoupleData.partner1 || { name: "Партнёр 1" },
+            partner2:
+              typeof rawCoupleData.partner2 === "string"
+                ? { name: rawCoupleData.partner2 }
+                : rawCoupleData.partner2 || { name: "Партнёр 2" },
+          }
+        : {
+            partner1: { name: "Партнёр 1" },
+            partner2: { name: "Партнёр 2" },
+          });
+    const pulseHistory = req.body?.pulseHistory || rawCoupleData?.pulseHistory || rawCoupleData?.pulse || [];
+    const tests = req.body?.tests || rawCoupleData?.tests || [];
 
     // 100% Deterministic Rule-based Psychology Engine (Zero LLM Hallucinations, <10ms response)
     const report = calculateCoupleAnalysis(coupleProfile, pulseHistory, tests);
@@ -328,7 +343,10 @@ aiRouter.post("/generate-report", aiLimiter, requireAuth, async (req: Authentica
       strengths: report.strengths.map((s) => s.title),
       growthZones: report.growthZones.map((g) => g.title),
       gottmanTips: report.growthZones[0]?.gottmanExercise || "Практикуйте ежедневный 15-минутный ритуал «Разгрузка после рабочего дня».",
-      report,
+      report: {
+        ...report,
+        title: report.archetypeTitle,
+      },
       source: "deterministic_engine",
     });
   } catch (err: unknown) {

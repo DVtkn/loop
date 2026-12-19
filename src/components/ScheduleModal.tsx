@@ -11,6 +11,11 @@ import {
   computeFreeGaps,
 } from './schedule/scheduleUtils.ts';
 import { ScheduleEventFormModal } from './schedule/ScheduleEventFormModal.tsx';
+import { ModalPortal } from './ui/ModalPortal.tsx';
+
+function toLocalDateStr(d: Date = new Date()): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 import { TodayScheduleTab } from './schedule/TodayScheduleTab.tsx';
 import { WeekScheduleTab, WeekDayInfo } from './schedule/WeekScheduleTab.tsx';
 import { EveningDateTab } from './schedule/EveningDateTab.tsx';
@@ -36,14 +41,14 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
 
   const [activeTab, setActiveTab] = useState<ScheduleTab>('today');
   const [selectedDateForWeek, setSelectedDateForWeek] = useState<string>(() => {
-    return new Date().toISOString().slice(0, 10);
+    return toLocalDateStr();
   });
 
   // Event Add/Edit Form State
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [formTitle, setFormTitle] = useState('');
-  const [formDate, setFormDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [formDate, setFormDate] = useState(() => toLocalDateStr());
   const [formStartTime, setFormStartTime] = useState('12:00');
   const [formEndTime, setFormEndTime] = useState('13:00');
   const [formCategory, setFormCategory] = useState<PlanCategory>('work');
@@ -51,7 +56,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
   const [formNote, setFormNote] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
 
-  const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const todayStr = useMemo(() => toLocalDateStr(), []);
 
   const isPartner1 = currentPartnerId === 'partner1';
   const myPartnerObj = isPartner1 ? coupleProfile?.partner1 : coupleProfile?.partner2;
@@ -180,7 +185,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
     for (let i = 0; i < 7; i++) {
       const d = new Date(now);
       d.setDate(now.getDate() + i);
-      const dateKey = d.toISOString().slice(0, 10);
+      const dateKey = toLocalDateStr(d);
       const dayOfWeek = dayNames[d.getDay()];
       const dayNum = d.getDate();
       const monthStr = monthNames[d.getMonth()];
@@ -267,28 +272,21 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
     };
   }, [eveningEvents]);
 
-  if (!isOpen) return null;
-
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
-        {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
-        />
-
-        {/* Modal Container */}
-        <motion.div
-          initial={{ y: '100%', opacity: 0.8 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: '100%', opacity: 0 }}
-          transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-          className="relative w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] bg-[var(--surface)] border border-[var(--divider)] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden z-10"
-        >
+    <ModalPortal
+      isOpen={isOpen}
+      onClose={onClose}
+      disableBackdropClose={isFormOpen}
+      className="flex items-end sm:items-center justify-center p-0 sm:p-4"
+    >
+      {/* Modal Container */}
+      <motion.div
+        initial={{ y: '100%', opacity: 0.8 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: '100%', opacity: 0 }}
+        transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+        className="relative w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] bg-[var(--surface)] border border-[var(--divider)] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden z-10"
+      >
           <div className="w-12 h-1.5 bg-[var(--divider)] rounded-full mx-auto mt-3 shrink-0 sm:hidden" />
 
           {/* Header */}
@@ -311,17 +309,19 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
               <button
                 type="button"
                 onClick={() => handleOpenAddForm()}
-                className="w-8 h-8 rounded-xl bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 flex items-center justify-center transition-colors cursor-pointer"
                 title="Добавить событие"
+                aria-label="Добавить событие"
               >
-                <Plus className="w-4.5 h-4.5" />
+                <Plus className="w-5 h-5" />
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="w-8 h-8 rounded-xl bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Закрыть расписание"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center transition-colors cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
           </div>
@@ -439,7 +439,6 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
             onDelete={handleDeleteEvent}
           />
         </motion.div>
-      </div>
-    </AnimatePresence>
+    </ModalPortal>
   );
 };

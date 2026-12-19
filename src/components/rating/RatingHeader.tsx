@@ -52,7 +52,7 @@ export const RatingHeader: React.FC<RatingHeaderProps> = ({
         </div>
 
         {/* Level Progress Bar Card */}
-        <div className="min-w-[280px] p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--divider)] space-y-3">
+        <div className="w-full sm:w-auto sm:min-w-[260px] p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--divider)] space-y-3">
           <div className="flex items-center justify-between text-xs font-semibold">
             <span className="text-[var(--text)]">Прогресс до ранга «{levelInfo.nextLevelName}»</span>
             <span className="text-[var(--accent)] font-bold">{levelInfo.progressPercent}%</span>

@@ -17,7 +17,7 @@ export function ActionRow({ icon, title, subtitle, action, onClick, className = 
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={onClick ? (e) => e.key === 'Enter' && onClick() : undefined}
-      className={`flex items-center justify-between p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] \${onClick ? 'cursor-pointer hover:bg-[var(--surface-3)] transition-colors active:scale-[0.98]' : ''} \${className}`}
+      className={`flex items-center justify-between p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] ${onClick ? 'cursor-pointer hover:bg-[var(--surface-3)] transition-colors active:scale-[0.98]' : ''} ${className}`}
     >
       <div className="flex items-center gap-3">
         {icon && (

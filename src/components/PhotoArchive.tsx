@@ -52,7 +52,10 @@ export const PhotoArchive: React.FC = () => {
   };
 
   const loadPhotos = useCallback(async () => {
-    if (!coupleId) return;
+    if (!coupleId) {
+      setLoadingList(false);
+      return;
+    }
     setLoadingList(true);
     setErrorMessage(null);
     const res = await fetchCouplePhotos(coupleId);
@@ -84,6 +87,7 @@ export const PhotoArchive: React.FC = () => {
 
   const handleFilePicked = (file: File) => {
     if (!file.type.startsWith('image/')) {
+      setErrorMessage('Пожалуйста, выберите файл изображения (JPEG, PNG или WebP)');
       setUploadError('Пожалуйста, выберите файл изображения (JPEG, PNG или WebP)');
       return;
     }

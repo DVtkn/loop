@@ -30,8 +30,10 @@ export const RatingHistoryTab: React.FC<RatingHistoryTabProps> = ({ xpHistory })
                       ? Wine
                       : item.category === 'tap'
                       ? Zap
-                      : item.category === 'mood'
+                      : item.category === 'mood' || item.category === 'craving'
                       ? Heart
+                      : item.category === 'bonus'
+                      ? Zap
                       : Target
                   }
                   color={
@@ -39,9 +41,9 @@ export const RatingHistoryTab: React.FC<RatingHistoryTabProps> = ({ xpHistory })
                       ? 'indigo'
                       : item.category === 'date'
                       ? 'rose'
-                      : item.category === 'tap'
+                      : item.category === 'tap' || item.category === 'bonus'
                       ? 'gold'
-                      : item.category === 'mood'
+                      : item.category === 'mood' || item.category === 'craving'
                       ? 'emerald'
                       : 'coral'
                   }

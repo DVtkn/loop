@@ -131,7 +131,7 @@ export const TestCard: React.FC<TestCardProps> = ({ test, onClick = () => {}, st
           }}
           className="font-black text-[var(--accent)] hover:opacity-85 flex items-center gap-1 cursor-pointer"
         >
-          <span>{activeStatus.actionText}</span>
+          <span>{activeStatus.actionText.replace(/\s*→\s*$/, '')}</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
         </button>
       </div>

@@ -66,15 +66,15 @@ export const DeepTalkView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
   };
 
   const handleCopy = () => {
-    if (!currentCard) return;
-    try {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(currentCard.question);
-      }
-    } catch {}
-    setCopied(true);
-    triggerHaptic('success');
-    setTimeout(() => setCopied(false), 2000);
+    if (!currentCard || !navigator.clipboard?.writeText) return;
+    navigator.clipboard
+      .writeText(currentCard.question)
+      .then(() => {
+        setCopied(true);
+        triggerHaptic('success');
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   const handleSendToChat = () => {

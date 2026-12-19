@@ -17,7 +17,7 @@ export function MetricChip({ label, value, icon, variant = 'secondary' }: Metric
   else if (variant === 'success') variantClasses = "bg-emerald-500/15 text-emerald-600 border-emerald-500/20";
 
   return (
-    <div className={`\${baseClasses} \${variantClasses}`}>
+    <div className={`${baseClasses} ${variantClasses}`}>
       {icon}
       <span>{label}</span>
       {value !== undefined && <span className="opacity-80">{value}</span>}

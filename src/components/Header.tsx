@@ -23,7 +23,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAchievements, onOpenSettin
 
   const isPaired = Boolean(currentUser?.partnerLogin);
   const [showActivity, setShowActivity] = useState(false);
-  const unreadCount = Array.isArray(feedItems) && feedItems.length > 3 ? feedItems.length : 0;
+  const unreadCount = Array.isArray(feedItems) ? feedItems.length : 0;
 
   return (
     <>
@@ -92,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAchievements, onOpenSettin
                   title="Перейти в личный кабинет"
                 >
                   <div className="w-5 h-5 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-[10px] shrink-0">
-                    {currentUser.name ? currentUser.name[0].toUpperCase() : currentUser.login[0].toUpperCase()}
+                    {(currentUser.name || currentUser.login || '?').charAt(0).toUpperCase()}
                   </div>
                   <span className="text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)]">
                     {currentUser.name || `@${currentUser.login}`}
@@ -120,14 +120,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAchievements, onOpenSettin
           </div>
         </div>
       </header>
-      {showActivity && (
-        <NotificationsModal
-          isOpen={showActivity}
-          onClose={() => setShowActivity(false)}
-          feedItems={Array.isArray(feedItems) ? feedItems : []}
-          onClearAll={clearFeed}
-        />
-      )}
+      <NotificationsModal
+        isOpen={showActivity}
+        onClose={() => setShowActivity(false)}
+        feedItems={Array.isArray(feedItems) ? feedItems : []}
+        onClearAll={clearFeed}
+      />
     </>
   );
 };

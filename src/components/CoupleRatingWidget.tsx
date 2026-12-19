@@ -72,7 +72,7 @@ export const CoupleRatingWidget: React.FC<CoupleRatingWidgetProps> = ({
   const handleQuickBoost = (type: 'tap' | 'test' | 'date') => {
     if (type === 'tap') {
       sendLoveTap('thinking', 'Отправлено быстрое касание для рейтинга');
-      setToastMessage('Рейтинг пополнен! Отправлено касание партнёру (+10 XP)');
+      setToastMessage('Касание отправлено партнёру! (+5 XP, не чаще раза в 10 сек)');
     } else if (type === 'test' && onNavigateToTests) {
       onNavigateToTests();
     } else if (type === 'date' && onNavigateToDates) {
@@ -137,7 +137,7 @@ export const CoupleRatingWidget: React.FC<CoupleRatingWidgetProps> = ({
             className="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-500 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Zap className="w-3.5 h-3.5" />
-            +10 XP Касание
+            +5 XP Касание
           </button>
         </div>
       </div>
@@ -168,7 +168,7 @@ export const CoupleRatingWidget: React.FC<CoupleRatingWidgetProps> = ({
               className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--surface-hover)] hover:bg-[var(--surface)] text-[var(--text)] border border-[var(--divider)] flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Zap className="w-3.5 h-3.5 text-amber-500" />
-              Отправить реакцию (+10 XP)
+              Отправить реакцию (+5 XP)
             </button>
             {onNavigateToTests && (
               <button
@@ -176,7 +176,7 @@ export const CoupleRatingWidget: React.FC<CoupleRatingWidgetProps> = ({
                 className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--surface-hover)] hover:bg-[var(--surface)] text-[var(--text)] border border-[var(--divider)] flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-indigo-500" />
-                Пройти тест (+150 XP)
+                Пройти тест (+100 XP)
               </button>
             )}
             {onNavigateToDates && (
@@ -185,7 +185,7 @@ export const CoupleRatingWidget: React.FC<CoupleRatingWidgetProps> = ({
                 className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--surface-hover)] hover:bg-[var(--surface)] text-[var(--text)] border border-[var(--divider)] flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Wine className="w-3.5 h-3.5 text-rose-500" />
-                Запланировать свидание (+100 XP)
+                Запланировать свидание (+20 XP)
               </button>
             )}
           </div>

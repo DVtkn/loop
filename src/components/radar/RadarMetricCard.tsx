@@ -22,20 +22,20 @@ export const RadarMetricCard: React.FC<RadarMetricCardProps> = ({
     if (score >= 75) {
       return {
         label: 'Синхронный резонанс',
-        className: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+        className: 'bg-[var(--sage-tint)] text-[var(--sage-text)] border-[var(--sage-border)]',
         detail: 'Высокое совпадение ценностей и схожие реакции, создающие ощущение глубокого взаимопонимания и надёжности.',
       };
     }
     if (score >= 50) {
       return {
         label: 'Зона синергии',
-        className: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/20',
+        className: 'bg-[var(--taupe-tint)] text-[var(--taupe)] border-[var(--taupe-border)]',
         detail: 'Взаимодополняющие различия и гибкость, которые обогащают союз при открытом диалоге.',
       };
     }
     return {
       label: 'Точка рассинхрона',
-      className: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/20',
+      className: 'bg-[var(--surface-blush)] text-[var(--accent)] border-[var(--surface-blush-border)]',
       detail: 'Разные автоматические реакции или ожидания, требующие бережного проговаривания по правилу Готтмана.',
     };
   };
@@ -131,8 +131,8 @@ export const RadarMetricCard: React.FC<RadarMetricCardProps> = ({
             <p className="text-[var(--text-2)] leading-relaxed text-[11px]">{metric.insight}</p>
           </div>
           
-          <div className="p-3 rounded-xl bg-[var(--surface-2)] space-y-1 text-xs">
-            <div className="font-bold text-emerald-600 flex items-center gap-1">
+          <div className="p-3 rounded-xl bg-[var(--sage-tint)] border border-[var(--sage-border)] space-y-1 text-xs">
+            <div className="font-semibold text-[var(--sage-text)] flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Совет для пары</span>
             </div>
@@ -146,7 +146,7 @@ export const RadarMetricCard: React.FC<RadarMetricCardProps> = ({
                 triggerHaptic('selection');
                 onStartTest(metric.relatedTestId);
               }}
-              className="w-full py-2.5 mt-1 bg-[var(--surface-blush)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white font-bold rounded-xl text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
+              className="w-full min-h-[44px] py-2.5 mt-1 bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white font-semibold rounded-xl text-xs transition-colors active:scale-[0.98] cursor-pointer flex items-center justify-center gap-1.5"
             >
               <span>Исследовать «{metric.relatedTestTitle}»</span>
               <ChevronRight className="w-3.5 h-3.5" />

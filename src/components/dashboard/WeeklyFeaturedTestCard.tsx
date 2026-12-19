@@ -70,11 +70,15 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
     <section
       id="block-weekly-featured-test"
       onClick={handleClick}
-      className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none"
+      className={`p-4 sm:p-5 rounded-[20px] border flex flex-col justify-between gap-3.5 transition-colors cursor-pointer group select-none ${
+        partnerDone && !myDone
+          ? 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)]'
+          : 'bg-[var(--surface-solid)] border-[var(--divider)]'
+      }`}
     >
       {/* Header Meta */}
       <div className="flex items-center justify-between">
-        <span className="text-[12px] font-medium text-[var(--text-3)]">
+        <span className="text-[12px] font-semibold text-[var(--text-2)]">
           Тест недели
         </span>
 
@@ -86,7 +90,7 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
 
       {/* Test Title & Description */}
       <div className="z-10 space-y-1">
-        <h3 className="text-base sm:text-lg font-black text-[var(--text)] tracking-tight leading-snug group-hover:text-[var(--accent)] transition-colors">
+        <h3 className="text-base sm:text-lg font-semibold text-[var(--text)] tracking-tight leading-snug group-hover:text-[var(--accent)] transition-colors">
           {activeTest.title}
         </h3>
         <p className="text-xs text-[var(--text-2)] line-clamp-1 leading-relaxed font-medium">
@@ -95,18 +99,18 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
       </div>
 
       {/* Couple Dual Status Bar */}
-      <div className="z-10 p-3 rounded-2xl bg-[var(--surface-solid)]/80 backdrop-blur-xs border border-[var(--divider)]/50 space-y-2">
-        <div className="flex items-center justify-between text-xs">
+      <div className="z-10 p-3 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-2">
+        <div className="flex items-center justify-between text-xs gap-2 flex-wrap">
           {/* My Status */}
           <div className="flex items-center gap-1.5">
             <span className="font-semibold text-[var(--text)]">Вы:</span>
             {myDone ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--sage-text)] bg-[var(--sage-tint)] border border-[var(--sage-border)] px-2 py-0.5 rounded-full">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Готово</span>
               </span>
             ) : (
-              <span className="inline-flex items-center text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center text-[11px] font-semibold text-[var(--stone)] bg-[var(--stone-tint)] border border-[var(--stone-border)] px-2 py-0.5 rounded-full">
                 Не пройдено
               </span>
             )}
@@ -116,12 +120,12 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
           <div className="flex items-center gap-1.5">
             <span className="font-semibold text-[var(--text)]">{partnerName}:</span>
             {partnerDone ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--sage-text)] bg-[var(--sage-tint)] border border-[var(--sage-border)] px-2 py-0.5 rounded-full">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Готово</span>
               </span>
             ) : (
-              <span className="inline-flex items-center text-[11px] font-semibold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center text-[11px] font-semibold text-[var(--taupe)] bg-[var(--taupe-tint)] border border-[var(--taupe-border)] px-2 py-0.5 rounded-full">
                 Ожидает
               </span>
             )}
@@ -131,7 +135,7 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
         {/* Status Text */}
         <div className="text-[12px] text-[var(--text-3)] font-normal pt-0.5 flex items-center justify-between gap-2">
           {bothDone ? (
-            <span className="text-[#16A34A] dark:text-[#4CC38A] font-medium">
+            <span className="text-[var(--sage-text)] font-medium">
               Оба завершили — разбор готов
             </span>
           ) : partnerDone && !myDone ? (
@@ -162,10 +166,10 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
       {/* Bottom CTA Button */}
       <div className="pt-0.5">
         <div
-          className={`w-full py-2.5 px-4 rounded-[12px] font-medium text-[13px] flex items-center justify-between transition-colors ${
+          className={`w-full min-h-[44px] py-2.5 px-4 rounded-[14px] font-semibold text-[13px] flex items-center justify-between transition-colors active:scale-[0.98] ${
             partnerDone && !myDone
               ? 'bg-[var(--accent)] group-hover:bg-[var(--accent-hover)] text-white'
-              : 'bg-[var(--surface-2)] group-hover:bg-[var(--surface-hover)] text-[var(--text)] border border-[var(--divider)]'
+              : 'bg-[var(--burgundy)] group-hover:bg-[var(--burgundy-hover)] text-white'
           }`}
         >
           <span>
@@ -175,11 +179,7 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
               ? 'Пройти тест'
               : `Напомнить ${partnerName}`}
           </span>
-          <ChevronRight
-            className={`w-4 h-4 stroke-[1.75] ${
-              partnerDone && !myDone ? 'text-white/90' : 'text-[var(--text-3)]'
-            }`}
-          />
+          <ChevronRight className="w-4 h-4 stroke-[1.75] text-white/90" />
         </div>
       </div>
     </section>

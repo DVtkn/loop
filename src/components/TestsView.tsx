@@ -256,10 +256,10 @@ export const TestsView: React.FC<{ initialMode?: 'catalog' | 'report' }> = ({
         {draftNotice && (
           <div
             role="status"
-            className={`px-4 py-3 rounded-2xl text-xs font-bold border shadow-2xs ${
+            className={`px-4 py-3 rounded-2xl text-xs font-semibold border ${
               draftNotice.type === 'success'
-                ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-600 dark:text-emerald-400'
-                : 'bg-red-500/10 border-red-500/25 text-red-500'
+                ? 'bg-[var(--sage-tint)] border-[var(--sage-border)] text-[var(--sage-text)]'
+                : 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)] text-[var(--accent)]'
             }`}
           >
             {draftNotice.text}
@@ -314,14 +314,14 @@ export const TestsView: React.FC<{ initialMode?: 'catalog' | 'report' }> = ({
                 triggerHaptic('selection');
                 setSubMode('report');
               }}
-              className="p-4 sm:p-5 rounded-3xl bg-[var(--surface)] border border-[var(--divider)] hover:border-[var(--accent)]/40 transition-all cursor-pointer flex items-center justify-between gap-3 shadow-2xs group"
+              className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] transition-colors cursor-pointer flex items-center justify-between gap-3 group"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center shrink-0">
                   <Activity className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                  <div className="text-sm font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                     Аналитика союза: {analysis.isCoupleReportReady && analysis.compatibilityScore ? `${analysis.compatibilityScore}%` : 'Калибровка'}
                   </div>
                   <div className="text-xs text-[var(--text-2)] mt-0.5">
@@ -333,9 +333,9 @@ export const TestsView: React.FC<{ initialMode?: 'catalog' | 'report' }> = ({
                   </div>
                 </div>
               </div>
-              <div className="flex items-center gap-1 text-xs font-semibold text-[var(--accent)] shrink-0">
-                <span>Смотреть</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              <div className="px-3 py-2 rounded-xl bg-[var(--burgundy)] text-white flex items-center gap-1 text-xs font-semibold shrink-0">
+                <span>Отчёт</span>
+                <ChevronRight className="w-3.5 h-3.5" />
               </div>
             </div>
 

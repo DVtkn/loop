@@ -61,19 +61,19 @@ export const ScheduleEventFormModal: React.FC<ScheduleEventFormModalProps> = ({
           className="absolute inset-0 bg-[var(--surface)] z-20 flex flex-col"
         >
           {/* Form Header */}
-          <div className="px-5 py-3.5 border-b border-[var(--divider)] flex items-center justify-between shrink-0 bg-[var(--surface)]">
+          <div className="px-5 py-3.5 border-b border-[var(--divider)] flex items-center justify-between shrink-0 bg-[var(--surface-solid)]">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center">
                 <Plus className="w-4 h-4" />
               </div>
-              <h4 className="text-sm font-bold text-[var(--text)]">
+              <h4 className="text-sm font-semibold text-[var(--text)]">
                 {editingEventId ? 'Редактировать событие' : 'Новое событие в расписании'}
               </h4>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-7 h-7 rounded-lg bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 rounded-lg bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -82,7 +82,7 @@ export const ScheduleEventFormModal: React.FC<ScheduleEventFormModalProps> = ({
           {/* Form Body */}
           <form onSubmit={onSave} className="flex-1 overflow-y-auto p-5 space-y-4">
             {formError && (
-              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-medium flex items-center gap-2">
+              <div className="p-2.5 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] text-xs font-medium flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{formError}</span>
               </div>
@@ -90,52 +90,52 @@ export const ScheduleEventFormModal: React.FC<ScheduleEventFormModalProps> = ({
 
             {/* Title */}
             <div className="space-y-1">
-              <label className="text-xs font-bold text-[var(--text)]">Название события</label>
+              <label className="text-xs font-semibold text-[var(--text)]">Название события</label>
               <input
                 type="text"
                 value={formTitle}
                 onChange={(e) => setFormTitle(e.target.value)}
                 placeholder="Например: Работа / Созвон, Спортзал, Ужин"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-xs text-[var(--text)] placeholder-[var(--text-3)] focus:outline-none focus:border-sky-500"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)] text-xs text-[var(--text)] placeholder-[var(--text-3)] focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
 
             {/* Date & Times */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div className="space-y-1">
-                <label className="text-xs font-bold text-[var(--text)]">Дата</label>
+                <label className="text-xs font-semibold text-[var(--text)]">Дата</label>
                 <input
                   type="date"
                   value={formDate}
                   onChange={(e) => setFormDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-xs text-[var(--text)] focus:outline-none focus:border-sky-500"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)] text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-[var(--text)]">Начало</label>
+                <label className="text-xs font-semibold text-[var(--text)]">Начало</label>
                 <input
                   type="time"
                   value={formStartTime}
                   onChange={(e) => setFormStartTime(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-xs text-[var(--text)] focus:outline-none focus:border-sky-500"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)] text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-[var(--text)]">Окончание</label>
+                <label className="text-xs font-semibold text-[var(--text)]">Окончание</label>
                 <input
                   type="time"
                   value={formEndTime}
                   onChange={(e) => setFormEndTime(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-xs text-[var(--text)] focus:outline-none focus:border-sky-500"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)] text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
             </div>
 
             {/* Category Selection */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[var(--text)]">Категория</label>
+              <label className="text-xs font-semibold text-[var(--text)]">Категория</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 {(Object.keys(CATEGORY_CONFIG) as PlanCategory[]).map((catKey) => {
                   const cfg = CATEGORY_CONFIG[catKey];
@@ -149,10 +149,10 @@ export const ScheduleEventFormModal: React.FC<ScheduleEventFormModalProps> = ({
                         triggerHaptic('light');
                         setFormCategory(catKey);
                       }}
-                      className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
+                      className={`p-2 min-h-[42px] rounded-xl border text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-sky-500/10 border-sky-500 text-sky-600 dark:text-sky-400 font-bold'
-                          : 'bg-[var(--surface-2)] border-[var(--divider)] text-[var(--text-2)] hover:text-[var(--text)]'
+                          ? 'bg-[var(--surface-blush)] border-[var(--accent)] text-[var(--accent)]'
+                          : 'bg-[var(--stone-tint)] border-[var(--stone-border)] text-[var(--text-2)] hover:text-[var(--text)]'
                       }`}
                     >
                       <div
@@ -167,8 +167,8 @@ export const ScheduleEventFormModal: React.FC<ScheduleEventFormModalProps> = ({
               </div>
 
               {formCategory === 'date' && (
-                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-center gap-2 text-xs text-rose-700 dark:text-rose-300 mt-1">
-                  <Heart className="w-4 h-4 text-rose-500 fill-rose-500 shrink-0" />
+                <div className="p-2.5 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] flex items-center gap-2 text-xs text-[var(--accent)] mt-1">
+                  <Heart className="w-4 h-4 fill-current shrink-0" />
                   <span>
                     Это свидание появится в блоке «Ближайшее свидание» на главном экране.
                   </span>
@@ -177,18 +177,18 @@ export const ScheduleEventFormModal: React.FC<ScheduleEventFormModalProps> = ({
             </div>
 
             {/* Privacy Flag */}
-            <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] space-y-2">
+            <div className="p-3 rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)] space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-[var(--surface)] text-[var(--text-2)] flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-lg bg-[var(--surface-solid)] border border-[var(--divider)] flex items-center justify-center">
                     {formIsPrivate ? (
-                      <Lock className="w-4 h-4 text-amber-500" />
+                      <Lock className="w-4 h-4 text-[var(--taupe)]" />
                     ) : (
-                      <Eye className="w-4 h-4 text-sky-500" />
+                      <Eye className="w-4 h-4 text-[var(--sage-text)]" />
                     )}
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[var(--text)]">
+                    <p className="text-xs font-semibold text-[var(--text)]">
                       {formIsPrivate ? 'Личное событие' : 'Открытое событие'}
                     </p>
                     <p className="text-[11px] text-[var(--text-2)]">
@@ -206,7 +206,7 @@ export const ScheduleEventFormModal: React.FC<ScheduleEventFormModalProps> = ({
                     setFormIsPrivate(!formIsPrivate);
                   }}
                   className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${
-                    formIsPrivate ? 'bg-amber-500' : 'bg-sky-500'
+                    formIsPrivate ? 'bg-[var(--taupe)]' : 'bg-[var(--sage)]'
                   }`}
                 >
                   <div
@@ -220,13 +220,13 @@ export const ScheduleEventFormModal: React.FC<ScheduleEventFormModalProps> = ({
 
             {/* Note */}
             <div className="space-y-1">
-              <label className="text-xs font-bold text-[var(--text)]">Заметка (необязательно)</label>
+              <label className="text-xs font-semibold text-[var(--text)]">Заметка (необязательно)</label>
               <textarea
                 value={formNote}
                 onChange={(e) => setFormNote(e.target.value)}
                 placeholder="Место, ссылка или короткая памятка"
                 rows={2}
-                className="w-full px-3.5 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-xs text-[var(--text)] placeholder-[var(--text-3)] focus:outline-none focus:border-sky-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)] text-xs text-[var(--text)] placeholder-[var(--text-3)] focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
 
@@ -234,7 +234,7 @@ export const ScheduleEventFormModal: React.FC<ScheduleEventFormModalProps> = ({
             <div className="pt-2 flex items-center gap-2">
               <button
                 type="submit"
-                className="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
+                className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition-colors active:scale-[0.98] cursor-pointer"
               >
                 {editingEventId ? 'Сохранить изменения' : 'Добавить событие'}
               </button>
@@ -243,7 +243,7 @@ export const ScheduleEventFormModal: React.FC<ScheduleEventFormModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onDelete(editingEventId)}
-                  className="py-2.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 text-xs font-bold transition-colors cursor-pointer"
+                  className="min-h-[44px] py-2.5 px-3 rounded-xl bg-[var(--surface-blush)] hover:opacity-90 text-[var(--accent)] border border-[var(--surface-blush-border)] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Удалить
                 </button>

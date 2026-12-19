@@ -206,8 +206,8 @@ export const SettingsView: React.FC = () => {
                     <p className="text-[11px] text-[var(--text-3)] font-medium">Хочет создать союз</p>
                   </div>
                   <div className="flex gap-2">
-                    <button onClick={() => acceptPairRequest(req.fromLogin)} className="px-3 py-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg text-xs font-bold transition-colors hover:bg-emerald-500/20 active:scale-95">Принять</button>
-                    <button onClick={() => rejectPairRequest(req.fromLogin)} className="px-3 py-1.5 bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-lg text-xs font-bold transition-colors hover:bg-rose-500/20 active:scale-95">Скрыть</button>
+                    <button onClick={() => acceptPairRequest(req.fromLogin)} className="px-3 py-1.5 bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)] rounded-lg text-xs font-semibold transition-colors active:scale-95 cursor-pointer">Принять</button>
+                    <button onClick={() => rejectPairRequest(req.fromLogin)} className="px-3 py-1.5 bg-[var(--surface-blush)] text-[var(--accent)] border border-[var(--surface-blush-border)] rounded-lg text-xs font-semibold transition-colors active:scale-95 cursor-pointer">Скрыть</button>
                   </div>
                 </div>
               ))}
@@ -358,19 +358,20 @@ export const SettingsView: React.FC = () => {
       
       {/* Edit Name Modal */}
       {showEditName && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-sm rounded-3xl bg-[var(--surface)] border border-[var(--divider)] p-5 shadow-2xl">
-            <h3 className="text-lg font-black text-[var(--text)] mb-4">Мой профиль</h3>
+        <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center sm:p-4 bg-black/60 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-t-[28px] sm:rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] p-5 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))]">
+            <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden mb-3" />
+            <h3 className="text-lg font-semibold text-[var(--text)] mb-4">Мой профиль</h3>
             <input 
               type="text" 
               value={nameInput} 
               onChange={e => setNameInput(e.target.value)} 
-              className="w-full bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl px-4 py-3 text-[var(--text)] font-medium outline-none focus:border-[var(--accent)] mb-4"
+              className="w-full min-h-[44px] bg-[var(--stone-tint)] border border-[var(--stone-border)] rounded-xl px-4 py-3 text-[var(--text)] font-medium outline-none focus:border-[var(--accent)] mb-4"
               placeholder="Ваше имя"
             />
             <div className="flex gap-2">
-              <button onClick={() => setShowEditName(false)} className="flex-1 py-3 rounded-xl bg-[var(--surface-2)] font-bold text-sm text-[var(--text)]">Отмена</button>
-              <button onClick={handleSaveName} className="flex-1 py-3 rounded-xl bg-[var(--accent)] font-bold text-sm text-white">Сохранить</button>
+              <button onClick={() => setShowEditName(false)} className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--stone-tint)] font-semibold text-sm text-[var(--text)] cursor-pointer">Отмена</button>
+              <button onClick={handleSaveName} className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] font-semibold text-sm text-white cursor-pointer">Сохранить</button>
             </div>
           </div>
         </div>
@@ -378,21 +379,22 @@ export const SettingsView: React.FC = () => {
 
       {/* Pair Modal */}
       {showPairModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-sm rounded-3xl bg-[var(--surface)] border border-[var(--divider)] p-5 shadow-2xl">
-            <h3 className="text-lg font-black text-[var(--text)] mb-1">Создать союз</h3>
+        <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center sm:p-4 bg-black/60 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-t-[28px] sm:rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] p-5 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))]">
+            <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden mb-3" />
+            <h3 className="text-lg font-semibold text-[var(--text)] mb-1">Создать союз</h3>
             <p className="text-xs font-medium text-[var(--text-2)] mb-4">Введите логин партнёра для связи аккаунтов.</p>
             <input 
               type="text" 
               value={targetLogin} 
               onChange={e => setTargetLogin(e.target.value)} 
-              className="w-full bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl px-4 py-3 text-[var(--text)] font-medium outline-none focus:border-[var(--accent)] mb-2"
+              className="w-full min-h-[44px] bg-[var(--stone-tint)] border border-[var(--stone-border)] rounded-xl px-4 py-3 text-[var(--text)] font-medium outline-none focus:border-[var(--accent)] mb-2"
               placeholder="Логин партнёра"
             />
-            {pairMessage && <p className={`text-xs font-bold mb-4 ${pairMessage.isError ? 'text-rose-500' : 'text-emerald-500'}`}>{pairMessage.text}</p>}
+            {pairMessage && <p className={`text-xs font-semibold mb-4 ${pairMessage.isError ? 'text-[var(--accent)]' : 'text-[var(--sage-text)]'}`}>{pairMessage.text}</p>}
             <div className="flex gap-2 mt-2">
-              <button onClick={() => setShowPairModal(false)} className="flex-1 py-3 rounded-xl bg-[var(--surface-2)] font-bold text-sm text-[var(--text)]">Отмена</button>
-              <button onClick={handlePair} className="flex-1 py-3 rounded-xl bg-[var(--accent)] font-bold text-sm text-white">Отправить</button>
+              <button onClick={() => setShowPairModal(false)} className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--stone-tint)] font-semibold text-sm text-[var(--text)] cursor-pointer">Отмена</button>
+              <button onClick={handlePair} className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] font-semibold text-sm text-white cursor-pointer">Отправить</button>
             </div>
           </div>
         </div>
@@ -400,27 +402,28 @@ export const SettingsView: React.FC = () => {
 
       {/* Password Modal */}
       {showPasswordModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-sm rounded-3xl bg-[var(--surface)] border border-[var(--divider)] p-5 shadow-2xl space-y-3">
-            <h3 className="text-lg font-black text-[var(--text)] mb-2">Изменить пароль</h3>
+        <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center sm:p-4 bg-black/60 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-t-[28px] sm:rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] p-5 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] space-y-3">
+            <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden mb-1" />
+            <h3 className="text-lg font-semibold text-[var(--text)] mb-2">Изменить пароль</h3>
             <input 
               type="password" 
               value={oldPassword} 
               onChange={e => setOldPassword(e.target.value)} 
-              className="w-full bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl px-4 py-3 text-[var(--text)] font-medium outline-none"
+              className="w-full min-h-[44px] bg-[var(--stone-tint)] border border-[var(--stone-border)] rounded-xl px-4 py-3 text-[var(--text)] font-medium outline-none focus:border-[var(--accent)]"
               placeholder="Текущий пароль"
             />
             <input 
               type="password" 
               value={newPassword} 
               onChange={e => setNewPassword(e.target.value)} 
-              className="w-full bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl px-4 py-3 text-[var(--text)] font-medium outline-none"
+              className="w-full min-h-[44px] bg-[var(--stone-tint)] border border-[var(--stone-border)] rounded-xl px-4 py-3 text-[var(--text)] font-medium outline-none focus:border-[var(--accent)]"
               placeholder="Новый пароль"
             />
-            {passwordMsg && <p className={`text-xs font-bold ${passwordMsg.isError ? 'text-rose-500' : 'text-emerald-500'}`}>{passwordMsg.text}</p>}
+            {passwordMsg && <p className={`text-xs font-semibold ${passwordMsg.isError ? 'text-[var(--accent)]' : 'text-[var(--sage-text)]'}`}>{passwordMsg.text}</p>}
             <div className="flex gap-2 pt-2">
-              <button onClick={() => setShowPasswordModal(false)} className="flex-1 py-3 rounded-xl bg-[var(--surface-2)] font-bold text-sm text-[var(--text)]">Отмена</button>
-              <button onClick={handleChangePassword} className="flex-1 py-3 rounded-xl bg-[var(--accent)] font-bold text-sm text-white">Сохранить</button>
+              <button onClick={() => setShowPasswordModal(false)} className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--stone-tint)] font-semibold text-sm text-[var(--text)] cursor-pointer">Отмена</button>
+              <button onClick={handleChangePassword} className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] font-semibold text-sm text-white cursor-pointer">Сохранить</button>
             </div>
           </div>
         </div>
@@ -428,13 +431,14 @@ export const SettingsView: React.FC = () => {
 
       {/* Disconnect Modal */}
       {showDisconnectModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-sm rounded-3xl bg-[var(--surface)] border border-rose-500/30 p-5 shadow-2xl">
-            <h3 className="text-lg font-black text-[var(--text)] mb-2">Разорвать союз?</h3>
+        <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center sm:p-4 bg-black/60 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-t-[28px] sm:rounded-3xl bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] p-5 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))]">
+            <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden mb-3" />
+            <h3 className="text-lg font-semibold text-[var(--text)] mb-2">Разорвать союз?</h3>
             <p className="text-xs font-medium text-[var(--text-2)] mb-4">Вы уверены, что хотите разорвать связь с партнёром? Это действие отключит вас друг от друга.</p>
             <div className="flex gap-2">
-              <button onClick={() => setShowDisconnectModal(false)} className="flex-1 py-3 rounded-xl bg-[var(--surface-2)] font-bold text-sm text-[var(--text)]">Отмена</button>
-              <button onClick={handleDisconnect} className="flex-1 py-3 rounded-xl bg-rose-500 font-bold text-sm text-white">Разорвать</button>
+              <button onClick={() => setShowDisconnectModal(false)} className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--stone-tint)] font-semibold text-sm text-[var(--text)] cursor-pointer">Отмена</button>
+              <button onClick={handleDisconnect} className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] font-semibold text-sm text-white cursor-pointer">Разорвать</button>
             </div>
           </div>
         </div>
@@ -442,13 +446,14 @@ export const SettingsView: React.FC = () => {
 
       {/* Reset Tests Modal */}
       {showResetTestsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-sm rounded-3xl bg-[var(--surface)] border border-[var(--divider)] p-5 shadow-2xl">
-            <h3 className="text-lg font-black text-[var(--text)] mb-2">Сбросить тесты?</h3>
+        <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center sm:p-4 bg-black/60 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-t-[28px] sm:rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] p-5 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))]">
+            <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden mb-3" />
+            <h3 className="text-lg font-semibold text-[var(--text)] mb-2">Сбросить тесты?</h3>
             <p className="text-xs font-medium text-[var(--text-2)] mb-4">Ответы для всех тестов будут очищены.</p>
             <div className="flex gap-2">
-              <button onClick={() => setShowResetTestsModal(false)} className="flex-1 py-3 rounded-xl bg-[var(--surface-2)] font-bold text-sm text-[var(--text)]">Отмена</button>
-              <button onClick={handleResetTests} className="flex-1 py-3 rounded-xl bg-amber-500 font-bold text-sm text-white">Сбросить</button>
+              <button onClick={() => setShowResetTestsModal(false)} className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--stone-tint)] font-semibold text-sm text-[var(--text)] cursor-pointer">Отмена</button>
+              <button onClick={handleResetTests} className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] font-semibold text-sm text-white cursor-pointer">Сбросить</button>
             </div>
           </div>
         </div>
@@ -456,10 +461,15 @@ export const SettingsView: React.FC = () => {
 
       {/* Privacy Policy & Security Modal */}
       {showPrivacyModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
-          <div className="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl bg-[var(--surface)] border border-[var(--divider)] p-6 shadow-2xl space-y-4">
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs animate-fadeIn"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowPrivacyModal(false);
+          }}
+        >
+          <div className="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-[var(--surface-solid)] border-t sm:border border-[var(--card-border)] p-5 sm:p-6 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] flex items-center justify-center text-[var(--accent)] shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
@@ -469,22 +479,22 @@ export const SettingsView: React.FC = () => {
             </div>
 
             <div className="space-y-3 text-xs text-[var(--text-2)] leading-relaxed">
-              <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[var(--stone-tint)] border border-[var(--stone-border)] space-y-1">
                 <p className="font-bold text-[var(--text)]">1. Изоляция данных пары</p>
                 <p>Все ваши ответы на тесты, заметки, фото и переписка изолированы и доступны строго двум авторизованным партнёрам союза. Доступ посторонних лиц исключён (IDOR-валидация).</p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[var(--stone-tint)] border border-[var(--stone-border)] space-y-1">
                 <p className="font-bold text-[var(--text)]">2. Криптографическая защита</p>
                 <p>Пароли хэшируются с солью односторонним алгоритмом bcrypt. Данные передаются исключительно по защищённому протоколу TLS/HTTPS.</p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[var(--stone-tint)] border border-[var(--stone-border)] space-y-1">
                 <p className="font-bold text-[var(--text)]">3. ИИ-психолог Сова</p>
                 <p>Запросы к ИИ обезличены. Ваши приватные диалоги не используются для дообучения публичных нейросетей.</p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[var(--stone-tint)] border border-[var(--stone-border)] space-y-1">
                 <p className="font-bold text-[var(--text)]">4. Право на удаление и экспорт</p>
                 <p>Вы в любой момент можете скачать полную копию данных в JSON через кнопку «Экспорт» или разорвать союз и удалить историю.</p>
               </div>
@@ -492,7 +502,7 @@ export const SettingsView: React.FC = () => {
 
             <button
               onClick={() => setShowPrivacyModal(false)}
-              className="w-full py-3.5 rounded-xl bg-[var(--accent)] font-bold text-xs text-white shadow-xs cursor-pointer active:scale-95 transition-all"
+              className="w-full min-h-[44px] py-3.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] font-bold text-sm text-white cursor-pointer active:scale-[0.98] transition-all"
             >
               Понятно и безопасно
             </button>
@@ -502,12 +512,12 @@ export const SettingsView: React.FC = () => {
 
       {showDemoModal && (
         <div
-          className="fixed inset-0 z-[120] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[120] bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowDemoModal(false);
           }}
         >
-          <div className="bg-[var(--surface-solid)] rounded-3xl p-6 max-w-sm w-full shadow-2xl space-y-4 border border-[var(--divider)]">
+          <div className="bg-[var(--surface-solid)] rounded-t-[28px] sm:rounded-[28px] p-5 sm:p-6 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] max-w-sm w-full space-y-4 border-t sm:border border-[var(--card-border)]">
             <h3 className="font-bold text-lg text-[var(--text)]">Включить Демо-режим?</h3>
             <p className="text-xs text-[var(--text-2)] leading-relaxed">
               В демо-режиме загрузятся демонстрационные данные пары, чтобы посмотреть все функции Loop. Ваши реальные данные в базе не будут затронуты, а выйти можно в любой момент.
@@ -516,7 +526,7 @@ export const SettingsView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowDemoModal(false)}
-                className="flex-1 py-2.5 rounded-xl bg-[var(--surface-2)] font-semibold text-xs text-[var(--text)] cursor-pointer"
+                className="flex-1 min-h-[44px] py-2.5 rounded-xl bg-[var(--stone-tint)] font-semibold text-sm text-[var(--text)] cursor-pointer"
               >
                 Отмена
               </button>
@@ -526,7 +536,7 @@ export const SettingsView: React.FC = () => {
                   setShowDemoModal(false);
                   loadDemoCouple();
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-[var(--accent)] font-semibold text-xs text-white cursor-pointer"
+                className="flex-1 min-h-[44px] py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] font-semibold text-sm text-white cursor-pointer"
               >
                 Включить демо
               </button>

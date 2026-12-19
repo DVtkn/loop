@@ -94,21 +94,14 @@ export const AuthView: React.FC = () => {
 
   return (
     <div className="h-full w-full bg-[var(--bg)] flex items-center justify-center p-4 sm:p-6 select-none overflow-y-auto relative">
-      {/* Background ambient orbs */}
-      <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-[var(--accent)]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[var(--accent-2)]/10 rounded-full blur-3xl pointer-events-none" />
-
       <div className="w-full max-w-md app-card p-6 sm:p-8 relative overflow-hidden z-10">
-        {/* Glow Header Accent */}
-        <div className="absolute -top-16 -right-16 w-40 h-40 bg-[var(--accent)] opacity-15 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-16 -left-16 w-40 h-40 bg-[var(--accent-2)] opacity-15 rounded-full blur-2xl pointer-events-none" />
 
         {/* Top Header Row with About App Link */}
         <div className="flex items-center justify-between mb-4 relative z-10">
           <button
             type="button"
             onClick={() => setShowLanding(true)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-2)] hover:text-[var(--accent)] transition-colors py-1.5 px-3 rounded-full bg-[var(--surface-2)] border border-[var(--divider)] shadow-2xs cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-2)] hover:text-[var(--accent)] transition-colors py-1.5 px-3 rounded-full bg-[var(--stone-tint)] border border-[var(--stone-border)] cursor-pointer active:scale-[0.98]"
           >
             <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>О приложении</span>
@@ -117,7 +110,7 @@ export const AuthView: React.FC = () => {
 
         {/* Brand Icon & Name */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-[var(--accent)] to-[var(--accent-hover)] text-white shadow-md mb-3">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[var(--accent)] text-white mb-3">
             <Heart className="w-7 h-7 fill-white" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-[var(--text)] tracking-tight">
@@ -184,7 +177,7 @@ export const AuthView: React.FC = () => {
 
         {/* Error Alert with Smart Quick Actions */}
         {error && (
-          <div className="mb-4 p-3 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-semibold flex flex-col gap-2.5 animate-shake">
+          <div className="mb-4 p-3 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] text-xs font-semibold flex flex-col gap-2.5 animate-shake">
             <div className="flex items-start gap-2">
               <ShieldCheck className="w-4 h-4 flex-shrink-0 mt-0.5" />
               <span className="leading-snug">{error}</span>
@@ -192,13 +185,13 @@ export const AuthView: React.FC = () => {
 
             {/* If Account Not Found: 1-click register */}
             {(error.includes('не найден') || error.includes('Не найден')) && mode === 'login' && (
-              <div className="pt-2 border-t border-red-500/20 flex flex-col gap-1.5">
+              <div className="pt-2 border-t border-[var(--surface-blush-border)] flex flex-col gap-1.5">
                 <button
                   id="auth-quick-register-btn"
                   type="button"
                   onClick={handleQuickRegister}
                   disabled={isLoading || !cleanLogin || !password}
-                  className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-red-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm hover:opacity-90 transition-all disabled:opacity-50"
+                  className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Создать аккаунт @{cleanLogin || 'логин'} прямо сейчас</span>
@@ -330,13 +323,13 @@ export const AuthView: React.FC = () => {
                     id="auth-gender-male-btn"
                     type="button"
                     onClick={() => setGender('male')}
-                    className={`min-h-[44px] py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                    className={`min-h-[44px] py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       gender === 'male'
-                        ? 'bg-[var(--accent-blue)]/15 border-[var(--accent-blue)] text-[var(--accent-blue)] ring-1 ring-[var(--accent-blue)]/30'
+                        ? 'bg-[var(--sage-tint)] border-[var(--sage)] text-[var(--sage-text)]'
                         : 'bg-[var(--surface-2)] border-[var(--divider)] text-[var(--text-2)] hover:text-[var(--text)]'
                     }`}
                   >
-                    <User className="w-4 h-4 text-blue-500" />
+                    <User className="w-4 h-4 text-[var(--sage)]" />
                     <span>Мужской (Он)</span>
                   </button>
 
@@ -344,13 +337,13 @@ export const AuthView: React.FC = () => {
                     id="auth-gender-female-btn"
                     type="button"
                     onClick={() => setGender('female')}
-                    className={`min-h-[44px] py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                    className={`min-h-[44px] py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       gender === 'female'
-                        ? 'bg-[var(--accent)]/15 border-[var(--accent)] text-[var(--accent)] ring-1 ring-[var(--accent)]/30'
+                        ? 'bg-[var(--surface-blush)] border-[var(--accent)] text-[var(--accent)]'
                         : 'bg-[var(--surface-2)] border-[var(--divider)] text-[var(--text-2)] hover:text-[var(--text)]'
                     }`}
                   >
-                    <User className="w-4 h-4 text-rose-500" />
+                    <User className="w-4 h-4 text-[var(--accent)]" />
                     <span>Женский (Она)</span>
                   </button>
                 </div>

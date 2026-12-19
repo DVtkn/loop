@@ -55,6 +55,20 @@ export const MoodPickerModal: React.FC<MoodPickerModalProps> = ({
 
   const tier = getBatteryTier(energyLevel);
 
+  const flatTierBadge =
+    tier.tier === 'emerald'
+      ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border-[var(--sage-border)]'
+      : tier.tier === 'amber'
+      ? 'bg-[var(--taupe-tint)] text-[var(--taupe)] border-[var(--taupe-border)]'
+      : 'bg-[var(--surface-blush)] text-[var(--accent)] border-[var(--surface-blush-border)]';
+
+  const flatTierBar =
+    tier.tier === 'emerald'
+      ? 'bg-[var(--sage)]'
+      : tier.tier === 'amber'
+      ? 'bg-[var(--taupe)]'
+      : 'bg-[var(--accent)]';
+
   const handlePresetSelect = (presetKey: CareModePresetKey, defaultEnergy: number, label: string) => {
     setSelectedCareMode(presetKey);
     setEnergyLevel(defaultEnergy);
@@ -91,7 +105,7 @@ export const MoodPickerModal: React.FC<MoodPickerModalProps> = ({
     <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center">
       <div onClick={onClose} className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-fadeIn" />
 
-      <div className="relative z-10 w-full max-w-lg bg-[var(--surface-solid)] rounded-t-[32px] sm:rounded-3xl p-5 sm:p-6 border border-[var(--divider)] shadow-2xl space-y-0 max-h-[92vh] flex flex-col pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] animate-slideUp">
+      <div className="relative z-10 w-full max-w-lg bg-[var(--surface-solid)] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-6 border border-[var(--divider)] space-y-0 max-h-[92vh] flex flex-col pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] animate-slideUp">
         <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden mb-3 shrink-0" />
 
         {/* Modal Header */}
@@ -120,25 +134,25 @@ export const MoodPickerModal: React.FC<MoodPickerModalProps> = ({
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden space-y-3.5">
           <div className="flex-1 overflow-y-auto space-y-4 pr-1">
             {/* 1. Partner Energy & Care Battery Section */}
-            <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] space-y-3">
+            <div className="p-4 rounded-2xl bg-[var(--stone-tint)] border border-[var(--stone-border)] space-y-3">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-base">{tier.icon}</span>
-                  <span className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-[var(--text)] uppercase tracking-wider">
                     Заряд энергии
                   </span>
                 </div>
-                <div className={`px-2.5 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 ${tier.badgeClass}`}>
-                  <span>{energyLevel}%</span>
+                <div className={`px-2.5 py-1 rounded-full text-xs font-semibold border flex items-center gap-1.5 ${flatTierBadge}`}>
+                  <span className="tabular-nums">{energyLevel}%</span>
                   <span className="opacity-70">•</span>
                   <span>{tier.label}</span>
                 </div>
               </div>
 
-              {/* Visual Battery Bar */}
-              <div className="relative w-full h-3 rounded-full bg-[var(--surface-3)] overflow-hidden border border-[var(--divider)]/50">
+              {/* Visual Battery Bar (100% flat) */}
+              <div className="relative w-full h-2.5 rounded-full bg-[var(--surface-3)] overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all duration-300 bg-gradient-to-r ${tier.gradientClass}`}
+                  className={`h-full rounded-full transition-all duration-300 ${flatTierBar}`}
                   style={{ width: `${energyLevel}%` }}
                 />
               </div>
@@ -270,7 +284,7 @@ export const MoodPickerModal: React.FC<MoodPickerModalProps> = ({
             <button
               type="submit"
               disabled={!customMoodLabel.trim()}
-              className="flex-1 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm shadow-md disabled:opacity-50 transition-all flex items-center justify-center gap-1.5 active:scale-98 cursor-pointer"
+              className="flex-1 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm disabled:opacity-50 transition-colors flex items-center justify-center gap-1.5 active:scale-[0.98] cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>Сохранить заряд и состояние</span>

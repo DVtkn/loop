@@ -258,7 +258,7 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
                         className="w-8 h-8 rounded-lg hover:bg-[var(--surface-solid)] flex items-center justify-center text-[var(--text-2)] hover:text-[var(--accent)] transition-colors cursor-pointer"
                       >
                         {sentSection === card.key ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <Check className="w-3.5 h-3.5 text-[var(--sage-text)]" />
                         ) : (
                           <Send className="w-3.5 h-3.5" />
                         )}
@@ -272,7 +272,7 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
                       className="w-8 h-8 rounded-lg hover:bg-[var(--surface-solid)] flex items-center justify-center text-[var(--text-2)] hover:text-[var(--text)] transition-colors cursor-pointer"
                     >
                       {copiedSection === card.key ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <Check className="w-3.5 h-3.5 text-[var(--sage-text)]" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}

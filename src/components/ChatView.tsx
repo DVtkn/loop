@@ -12,7 +12,7 @@ import Markdown from 'react-markdown';
 import { PageLayout } from './ui/PageLayout';
 import {
   Bot,
-  Send,
+  ArrowUp,
   Mic,
   MicOff,
   ShieldAlert,
@@ -222,8 +222,8 @@ export const ChatView: React.FC = () => {
                 {owlMode === 'solo' ? (
                   <span className="text-[var(--text-2)]">Сеанс для {currentPartner.name}</span>
                 ) : isPartnerOnline ? (
-                  <span className="text-emerald-500 font-medium flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-[var(--sage-text)] font-medium flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--sage)]" />
                     В сети
                   </span>
                 ) : (
@@ -240,8 +240,8 @@ export const ChatView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowCrisisHelp((prev) => !prev)}
-                className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
-                  showCrisisHelp ? 'bg-rose-100 text-rose-500 dark:bg-rose-950/40' : 'bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)]'
+                className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  showCrisisHelp ? 'bg-[var(--surface-blush)] text-[var(--accent)] border border-[var(--surface-blush-border)]' : 'bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)]'
                 }`}
                 title="Экстренная помощь"
               >
@@ -252,10 +252,10 @@ export const ChatView: React.FC = () => {
                 type="button"
                 disabled={!isPaired || isAITyping}
                 onClick={() => sendPartnerMessage('Сова, помоги нам разобраться с этим.', false)}
-                className="px-3 py-1.5 whitespace-nowrap rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text)] border border-[var(--divider)] text-[12px] font-medium flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
+                className="px-3.5 py-2 min-h-[38px] whitespace-nowrap rounded-xl bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white text-[12px] font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
                 title={isPaired ? 'Позвать Сову в чат' : 'Подключите партнёра для совместного чата'}
               >
-                <Bot className="w-3.5 h-3.5 stroke-[1.5] text-[var(--text-2)]" />
+                <Bot className="w-3.5 h-3.5 stroke-[1.75] text-white/90" />
                 <span>{isAITyping ? 'Сова думает' : 'Позвать Сову'}</span>
               </button>
             )}
@@ -295,7 +295,7 @@ export const ChatView: React.FC = () => {
 
       {/* Optional Crisis Help Drawer */}
       {showCrisisHelp && (
-        <div className="shrink-0 p-3.5 mx-3 mt-2 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-xs sm:text-sm text-rose-700 dark:text-rose-300 space-y-1 animate-fadeIn font-normal">
+        <div className="shrink-0 p-3.5 mx-3 mt-2 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-xs sm:text-sm text-[var(--accent)] space-y-1 animate-fadeIn font-normal">
           <div className="flex items-center gap-2 font-semibold">
             <PhoneCall className="w-4 h-4" />
             <span>Экстренная психологическая помощь</span>
@@ -334,7 +334,7 @@ export const ChatView: React.FC = () => {
               return (
                 <div
                   key={msg.id}
-                  className="text-center text-xs sm:text-sm text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/20 p-3 rounded-2xl my-2 shadow-2xs font-normal"
+                  className="text-center text-xs sm:text-sm text-[var(--accent)] bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] p-3 rounded-2xl my-2 font-normal"
                 >
                   {msg.content}
                 </div>
@@ -349,8 +349,8 @@ export const ChatView: React.FC = () => {
                 <div
                   className={`max-w-[88%] px-4 py-3 rounded-2xl text-sm sm:text-base leading-relaxed ${
                     isBot
-                      ? 'bg-[var(--surface)] text-[var(--text)] rounded-bl-xs border border-[var(--divider)] shadow-2xs font-normal'
-                      : 'bg-[var(--accent)] text-white rounded-br-xs shadow-xs font-normal'
+                      ? 'bg-[var(--stone-tint)] text-[var(--text)] rounded-bl-xs border border-[var(--stone-border)] font-normal'
+                      : 'bg-[var(--burgundy)] text-white rounded-br-xs font-normal'
                   }`}
                 >
                   {isBot ? (
@@ -406,10 +406,10 @@ export const ChatView: React.FC = () => {
                 <div
                   className={`max-w-[88%] px-4 py-3 rounded-2xl text-sm sm:text-base leading-relaxed ${
                     isBot 
-                      ? 'bg-[var(--surface)] text-[var(--text)] rounded-bl-xs border border-[var(--divider)] shadow-2xs font-normal'
+                      ? 'bg-[var(--taupe-tint)] text-[var(--text)] rounded-bl-xs border border-[var(--taupe-border)] font-normal'
                       : isMe
-                      ? 'bg-[var(--accent)] text-white rounded-br-xs shadow-xs font-normal'
-                      : 'bg-[var(--surface-2)] text-[var(--text)] rounded-bl-xs border border-[var(--divider)] shadow-2xs font-normal'
+                      ? 'bg-[var(--burgundy)] text-white rounded-br-xs font-normal'
+                      : 'bg-[var(--stone-tint)] text-[var(--text)] rounded-bl-xs border border-[var(--stone-border)] font-normal'
                   }`}
                 >
                    {isBot ? (
@@ -505,16 +505,17 @@ export const ChatView: React.FC = () => {
             }, 200);
           }}
           placeholder={owlMode === 'solo' ? 'Напишите Сове...' : `Напишите ${partnerDisplayName}...`}
-          className="flex-1 bg-[var(--surface-2)] px-4 h-10 text-[15px] font-normal rounded-full text-[var(--text)] placeholder:text-[var(--text-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 border border-[var(--divider)] focus:border-[var(--accent)]/40 transition-colors"
+          className="flex-1 bg-[var(--stone-tint)] px-4 h-11 min-h-[44px] text-[15px] font-normal rounded-full text-[var(--text)] placeholder:text-[var(--text-3)] focus:outline-none border border-[var(--stone-border)] focus:border-[var(--accent)] transition-colors"
         />
 
         <button
           type="submit"
           disabled={!inputMessage.trim() || (owlMode === 'solo' && isAITyping) || (owlMode === 'together' && !isPaired)}
-          className="w-10 h-10 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white flex items-center justify-center shrink-0 disabled:opacity-35 transition-colors active:scale-95 cursor-pointer"
+          className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white flex items-center justify-center shrink-0 disabled:opacity-35 transition-colors active:scale-[0.95] cursor-pointer"
           title="Отправить"
+          aria-label="Отправить сообщение"
         >
-          <Send className="w-4 h-4 stroke-[2]" />
+          <ArrowUp className="w-5 h-5 stroke-[2.25]" />
         </button>
       </form>
 

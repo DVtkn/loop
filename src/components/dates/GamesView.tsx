@@ -114,14 +114,14 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   setActiveGame('truth_dare');
                   setTdCurrentPlayer(currentPartnerName || 'Я');
                 }}
-                className="p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--divider)] shadow-2xs hover:border-emerald-500/40 transition-all cursor-pointer flex items-center justify-between gap-3 group"
+                className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)]/50 transition-colors cursor-pointer flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--sage-tint)] border border-[var(--sage-border)] text-[var(--sage-text)] flex items-center justify-center shrink-0">
                     <Gamepad2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[var(--text)] group-hover:text-emerald-600 transition-colors">
+                    <h4 className="text-sm font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                       Правда или Действие
                     </h4>
                     <p className="text-xs text-[var(--text-2)] mt-0.5">
@@ -129,7 +129,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-[var(--text-2)] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:translate-x-0.5 transition-transform shrink-0" />
               </div>
 
               <div
@@ -138,14 +138,14 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   setActiveGame('spicy');
                   handleDrawSimpleCard('spicy');
                 }}
-                className="p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--divider)] shadow-2xs hover:border-rose-500/40 transition-all cursor-pointer flex items-center justify-between gap-3 group"
+                className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)]/50 transition-colors cursor-pointer flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center shrink-0">
                     <Flame className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[var(--text)] group-hover:text-rose-500 transition-colors">
+                    <h4 className="text-sm font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                       Пикантные вопросы 18+
                     </h4>
                     <p className="text-xs text-[var(--text-2)] mt-0.5">
@@ -153,7 +153,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-[var(--text-2)] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:translate-x-0.5 transition-transform shrink-0" />
               </div>
 
               <div
@@ -162,14 +162,14 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   setActiveGame('deep_talks');
                   handleDrawSimpleCard('deep_talks');
                 }}
-                className="p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--divider)] shadow-2xs hover:border-indigo-500/40 transition-all cursor-pointer flex items-center justify-between gap-3 group"
+                className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)]/50 transition-colors cursor-pointer flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--burgundy-tint)] border border-[var(--burgundy-border)] text-[var(--burgundy)] dark:text-[var(--coral)] flex items-center justify-center shrink-0">
                     <MessageCircle className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[var(--text)] group-hover:text-indigo-500 transition-colors">
+                    <h4 className="text-sm font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                       Глубокие беседы
                     </h4>
                     <p className="text-xs text-[var(--text-2)] mt-0.5">
@@ -177,7 +177,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-[var(--text-2)] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:translate-x-0.5 transition-transform shrink-0" />
               </div>
 
               <div
@@ -186,14 +186,14 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   setActiveGame('this_or_that');
                   handleDrawSimpleCard('this_or_that');
                 }}
-                className="p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--divider)] shadow-2xs hover:border-amber-500/40 transition-all cursor-pointer flex items-center justify-between gap-3 group"
+                className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)]/50 transition-colors cursor-pointer flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] text-[var(--taupe)] flex items-center justify-center shrink-0">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[var(--text)] group-hover:text-amber-500 transition-colors">
+                    <h4 className="text-sm font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                       Или / Или (Выборы)
                     </h4>
                     <p className="text-xs text-[var(--text-2)] mt-0.5">
@@ -201,7 +201,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-[var(--text-2)] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:translate-x-0.5 transition-transform shrink-0" />
               </div>
 
               <div
@@ -209,18 +209,18 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   triggerHaptic('selection');
                   setActiveGame('household_roulette');
                 }}
-                className="p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--divider)] shadow-2xs hover:border-indigo-500/40 transition-all cursor-pointer flex items-center justify-between gap-3 group"
+                className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)]/50 transition-colors cursor-pointer flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)] text-[var(--stone)] flex items-center justify-center shrink-0">
                     <Dices className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-bold text-[var(--text)] group-hover:text-indigo-500 transition-colors">
+                      <h4 className="text-sm font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                         Рулетка честного быта
                       </h4>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-500 dark:text-indigo-400">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--surface-blush)] text-[var(--accent)] border border-[var(--surface-blush-border)]">
                         Новинка
                       </span>
                     </div>
@@ -229,17 +229,17 @@ export const GamesView: React.FC<GamesViewProps> = ({
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-[var(--text-2)] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:translate-x-0.5 transition-transform shrink-0" />
               </div>
             </div>
           </div>
         ) : activeGame === 'truth_dare' ? (
-          <div className="bg-[var(--surface)] p-5 sm:p-6 rounded-3xl border border-[var(--divider)] shadow-xs relative min-h-[420px] flex flex-col justify-between">
+          <div className="bg-[var(--surface-solid)] p-5 sm:p-6 rounded-[20px] border border-[var(--divider)] relative min-h-[420px] flex flex-col justify-between">
             <div className="text-center pt-2">
-              <span className="px-3 py-1 bg-[var(--surface-2)] text-[var(--text-2)] rounded-full text-xs font-bold">
+              <span className="px-3 py-1 bg-[var(--stone-tint)] text-[var(--text-2)] rounded-full text-xs font-semibold">
                 Правда или Действие
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-[var(--text)] mt-3">
+              <h3 className="text-xl sm:text-2xl font-semibold text-[var(--text)] mt-3">
                 Ход игрока: <span className="text-[var(--accent)]">{tdCurrentPlayer}</span>
               </h3>
             </div>
@@ -249,37 +249,37 @@ export const GamesView: React.FC<GamesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleDrawCard('truth')}
-                  className="aspect-square rounded-3xl bg-emerald-500/10 border-2 border-emerald-500/30 hover:bg-emerald-500 hover:text-white text-emerald-600 dark:text-emerald-400 transition-all flex flex-col items-center justify-center gap-2 cursor-pointer shadow-2xs group"
+                  className="aspect-square rounded-2xl bg-[var(--sage-tint)] border-2 border-[var(--sage-border)] hover:bg-[var(--sage)] hover:text-white text-[var(--sage-text)] transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer group"
                 >
                   <MessageCircle className="w-8 h-8 group-hover:scale-110 transition-transform" />
-                  <span className="font-bold text-base sm:text-lg">Правда</span>
+                  <span className="font-semibold text-base sm:text-lg">Правда</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDrawCard('dare')}
-                  className="aspect-square rounded-3xl bg-rose-500/10 border-2 border-rose-500/30 hover:bg-rose-500 hover:text-white text-rose-600 dark:text-rose-400 transition-all flex flex-col items-center justify-center gap-2 cursor-pointer shadow-2xs group"
+                  className="aspect-square rounded-2xl bg-[var(--surface-blush)] border-2 border-[var(--surface-blush-border)] hover:bg-[var(--accent)] hover:text-white text-[var(--accent)] transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer group"
                 >
                   <Flame className="w-8 h-8 group-hover:scale-110 transition-transform" />
-                  <span className="font-bold text-base sm:text-lg">Действие</span>
+                  <span className="font-semibold text-base sm:text-lg">Действие</span>
                 </button>
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center my-auto py-4 animate-fadeIn">
                 <div
-                  className={`p-6 sm:p-7 rounded-3xl border-2 w-full max-w-sm text-center shadow-md ${
+                  className={`p-6 sm:p-7 rounded-2xl border w-full max-w-sm text-center ${
                     tdAction === 'truth'
-                      ? 'bg-emerald-500 border-emerald-400 text-white'
-                      : 'bg-rose-500 border-rose-400 text-white'
+                      ? 'bg-[var(--sage)] border-[var(--sage)] text-white'
+                      : 'bg-[var(--burgundy)] border-[var(--burgundy)] text-white'
                   }`}
                 >
-                  <div className="w-12 h-12 mx-auto rounded-full bg-white/20 flex items-center justify-center mb-3">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-white/15 flex items-center justify-center mb-3">
                     {tdAction === 'truth' ? (
                       <MessageCircle className="w-6 h-6 text-white" />
                     ) : (
                       <Flame className="w-6 h-6 text-white" />
                     )}
                   </div>
-                  <p className="text-base sm:text-lg font-bold leading-relaxed">{tdCardText}</p>
+                  <p className="text-base sm:text-lg font-semibold leading-relaxed">{tdCardText}</p>
                 </div>
 
                 <div className="flex items-center gap-2.5 mt-6 w-full max-w-sm">
@@ -294,14 +294,14 @@ export const GamesView: React.FC<GamesViewProps> = ({
                       onTriggerConfetti();
                       handleNextPlayer();
                     }}
-                    className="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-2xs cursor-pointer active:scale-95 transition-all"
+                    className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-xs cursor-pointer active:scale-[0.98] transition-colors"
                   >
                     Справился (+{tdAction === 'truth' ? '15' : '25'} XP)
                   </button>
                   <button
                     type="button"
                     onClick={handleNextPlayer}
-                    className="py-3 px-4 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] font-semibold text-[var(--text)] hover:bg-[var(--surface-3)] text-xs cursor-pointer active:scale-95 transition-all"
+                    className="min-h-[44px] py-3 px-4 rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)] font-semibold text-[var(--text)] hover:bg-[var(--surface-hover)] text-xs cursor-pointer active:scale-[0.98] transition-colors"
                   >
                     Пропустить
                   </button>
@@ -320,9 +320,9 @@ export const GamesView: React.FC<GamesViewProps> = ({
             </div>
           </div>
         ) : (
-          <div className="bg-[var(--surface)] p-5 sm:p-6 rounded-3xl border border-[var(--divider)] shadow-xs relative min-h-[420px] flex flex-col justify-between">
+          <div className="bg-[var(--surface-solid)] p-5 sm:p-6 rounded-[20px] border border-[var(--divider)] relative min-h-[420px] flex flex-col justify-between">
             <div className="text-center pt-2">
-              <span className="px-3 py-1 bg-[var(--surface-2)] text-[var(--text-2)] rounded-full text-xs font-bold">
+              <span className="px-3 py-1 bg-[var(--stone-tint)] text-[var(--text-2)] rounded-full text-xs font-semibold">
                 {activeGame === 'deep_talks'
                   ? 'Глубокие беседы'
                   : activeGame === 'spicy'
@@ -333,21 +333,21 @@ export const GamesView: React.FC<GamesViewProps> = ({
 
             <div className="flex flex-col items-center justify-center my-auto py-4 animate-fadeIn">
               <div
-                className={`p-6 sm:p-8 rounded-3xl border w-full max-w-sm text-center shadow-md ${
+                className={`p-6 sm:p-8 rounded-2xl border w-full max-w-sm text-center ${
                   activeGame === 'deep_talks'
-                    ? 'bg-indigo-500/10 border-indigo-500/30'
+                    ? 'bg-[var(--burgundy-tint)] border-[var(--burgundy-border)]'
                     : activeGame === 'spicy'
-                    ? 'bg-rose-500/10 border-rose-500/30'
-                    : 'bg-amber-500/10 border-amber-500/30'
+                    ? 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)]'
+                    : 'bg-[var(--taupe-tint)] border-[var(--taupe-border)]'
                 }`}
               >
                 <div
-                  className={`w-12 h-12 mx-auto rounded-2xl flex items-center justify-center mb-4 ${
+                  className={`w-12 h-12 mx-auto rounded-xl flex items-center justify-center mb-4 text-white ${
                     activeGame === 'deep_talks'
-                      ? 'bg-indigo-500 text-white'
+                      ? 'bg-[var(--burgundy)]'
                       : activeGame === 'spicy'
-                      ? 'bg-rose-500 text-white'
-                      : 'bg-amber-500 text-white'
+                      ? 'bg-[var(--accent)]'
+                      : 'bg-[var(--taupe)]'
                   }`}
                 >
                   {activeGame === 'deep_talks' ? (
@@ -359,7 +359,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
                   )}
                 </div>
 
-                <p className="text-base sm:text-lg font-bold text-[var(--text)] leading-relaxed min-h-[80px] flex items-center justify-center">
+                <p className="text-base sm:text-lg font-semibold text-[var(--text)] leading-relaxed min-h-[80px] flex items-center justify-center">
                   {simpleGameText}
                 </p>
               </div>
@@ -374,20 +374,14 @@ export const GamesView: React.FC<GamesViewProps> = ({
                       handleDrawSimpleCard(activeGame as 'deep_talks' | 'spicy' | 'this_or_that');
                     }
                   }}
-                  className={`w-full py-3.5 rounded-xl text-white font-bold text-xs shadow-2xs cursor-pointer active:scale-95 transition-all ${
-                    activeGame === 'deep_talks'
-                      ? 'bg-indigo-500 hover:bg-indigo-600'
-                      : activeGame === 'spicy'
-                      ? 'bg-rose-500 hover:bg-rose-600'
-                      : 'bg-amber-500 hover:bg-amber-600'
-                  }`}
+                  className="w-full min-h-[44px] py-3.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-xs cursor-pointer active:scale-[0.98] transition-colors"
                 >
                   Следующий вопрос (+5 XP)
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveGame(null)}
-                  className="w-full py-2.5 rounded-xl bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] text-xs font-semibold cursor-pointer transition-colors"
+                  className="w-full min-h-[44px] py-2.5 rounded-xl bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] text-xs font-semibold cursor-pointer transition-colors"
                 >
                   Закончить раунд
                 </button>

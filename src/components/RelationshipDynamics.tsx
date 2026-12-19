@@ -82,7 +82,7 @@ export const RelationshipDynamics: React.FC<DynamicsProps> = ({ coupleId }) => {
     <div className="bg-[var(--surface)] border border-[var(--divider)] rounded-3xl p-5 shadow-sm space-y-5 animate-fadeIn">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-[var(--text)]">
-          <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+          <div className="w-10 h-10 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] flex items-center justify-center text-[var(--accent)]">
             <Activity className="w-5 h-5" />
           </div>
           <div>
@@ -135,12 +135,12 @@ export const RelationshipDynamics: React.FC<DynamicsProps> = ({ coupleId }) => {
                   itemStyle={{ fontSize: '12px', fontWeight: 'bold' }}
                 />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', fontWeight: '600' }} />
-                <Line type="monotone" dataKey="Доверие" stroke="#3b82f6" strokeWidth={3} dot={false} activeDot={{ r: 4 }} />
-                <Line type="monotone" dataKey="Общение" stroke="#10b981" strokeWidth={3} dot={false} activeDot={{ r: 4 }} />
-                <Line type="monotone" dataKey="Страсть" stroke="#ef4444" strokeWidth={3} dot={false} activeDot={{ r: 4 }} />
-                <Line type="monotone" dataKey="Ценности" stroke="#8b5cf6" strokeWidth={3} dot={false} activeDot={{ r: 4 }} />
-                <Line type="monotone" dataKey="Забота" stroke="#f59e0b" strokeWidth={3} dot={false} activeDot={{ r: 4 }} />
-                <Line type="monotone" dataKey="Быт" stroke="#64748b" strokeWidth={3} dot={false} activeDot={{ r: 4 }} />
+                <Line type="monotone" dataKey="Доверие" stroke="#4D7C6F" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
+                <Line type="monotone" dataKey="Общение" stroke="#C81D3A" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
+                <Line type="monotone" dataKey="Страсть" stroke="#F26B7A" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
+                <Line type="monotone" dataKey="Ценности" stroke="#6B1329" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
+                <Line type="monotone" dataKey="Забота" stroke="#7C5C68" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
+                <Line type="monotone" dataKey="Быт" stroke="#5A6577" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -190,7 +190,7 @@ export const RelationshipDynamics: React.FC<DynamicsProps> = ({ coupleId }) => {
               }
             }}
             disabled={isGenerating}
-            className="px-3 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-600 font-bold text-xs hover:bg-indigo-500/20 transition-all disabled:opacity-50"
+            className="px-3.5 py-2 rounded-xl bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white font-semibold text-xs transition-colors disabled:opacity-50 cursor-pointer"
           >
             {isGenerating ? 'Анализирую...' : 'Сгенерировать отчёт'}
           </button>
@@ -199,17 +199,17 @@ export const RelationshipDynamics: React.FC<DynamicsProps> = ({ coupleId }) => {
         {insights.length > 0 ? (
           <div className="space-y-3">
             {insights.slice(0, 1).map((insight) => (
-              <div key={insight.id} className="bg-indigo-50/50 dark:bg-indigo-900/10 p-4 rounded-2xl border border-indigo-100 dark:border-indigo-500/20">
+              <div key={insight.id} className="bg-[var(--taupe-tint)] p-4 rounded-2xl border border-[var(--taupe-border)]">
                 <p className="text-sm text-[var(--text)] leading-relaxed font-medium mb-3">
                   {insight.content.weekSummary}
                 </p>
                 
                 {insight.content.riskZones && insight.content.riskZones.length > 0 && (
                   <div className="mb-3">
-                    <span className="text-xs font-bold text-amber-600 block mb-1">Зоны внимания:</span>
+                    <span className="text-xs font-semibold text-[var(--accent)] block mb-1">Зоны внимания:</span>
                     <div className="flex flex-wrap gap-1.5">
                       {insight.content.riskZones.map((r, i) => (
-                        <span key={i} className="px-2 py-0.5 rounded-md bg-amber-100/50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-500 text-[10px] font-semibold">
+                        <span key={i} className="px-2 py-0.5 rounded-md bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] text-[10px] font-semibold">
                           {r}
                         </span>
                       ))}
@@ -217,20 +217,20 @@ export const RelationshipDynamics: React.FC<DynamicsProps> = ({ coupleId }) => {
                   </div>
                 )}
                 
-                <div className="bg-white dark:bg-[var(--surface)] p-3 rounded-xl border border-indigo-100 dark:border-indigo-500/20 mb-3">
-                  <span className="text-xs font-bold text-indigo-600 block mb-1">Рекомендация на неделю:</span>
+                <div className="bg-[var(--surface-solid)] p-3 rounded-xl border border-[var(--divider)] mb-3">
+                  <span className="text-xs font-semibold text-[var(--sage-text)] block mb-1">Рекомендация на неделю:</span>
                   <p className="text-xs text-[var(--text-2)]">{insight.content.recommendation}</p>
                 </div>
 
-                <div className="bg-white dark:bg-[var(--surface)] p-3 rounded-xl border border-indigo-100 dark:border-indigo-500/20">
-                  <span className="text-xs font-bold text-indigo-600 block mb-1">Вопрос для обсуждения:</span>
+                <div className="bg-[var(--surface-solid)] p-3 rounded-xl border border-[var(--divider)]">
+                  <span className="text-xs font-semibold text-[var(--burgundy)] dark:text-[var(--coral)] block mb-1">Вопрос для обсуждения:</span>
                   <p className="text-xs text-[var(--text-2)] italic">"{insight.content.conversationStarter}"</p>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="text-center p-4 bg-[var(--surface-2)] rounded-2xl border border-dashed border-[var(--divider)]">
+          <div className="text-center p-4 bg-[var(--stone-tint)] rounded-2xl border border-dashed border-[var(--stone-border)]">
             <p className="text-xs text-[var(--text-2)]">Пока нет сгенерированных отчётов. Нажмите кнопку выше, чтобы Сова проанализировала вашу динамику за неделю.</p>
           </div>
         )}
@@ -240,16 +240,16 @@ export const RelationshipDynamics: React.FC<DynamicsProps> = ({ coupleId }) => {
           {/* Key Changes Section Orig */}
           {deltas.length > 0 && (
             <div className="border-t border-[var(--divider)] pt-4">
-              <h4 className="text-xs font-bold text-[var(--text-2)] mb-3">Ключевые изменения за период</h4>
+              <h4 className="text-xs font-semibold text-[var(--text-2)] mb-3">Ключевые изменения за период</h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {deltas.map(d => {
                   const isPositive = d.delta > 0;
                   const isNeutral = d.delta === 0;
                   return (
-                    <div key={d.key} className="bg-[var(--surface-2)] p-3 rounded-xl border border-[var(--divider)] flex items-center justify-between">
+                    <div key={d.key} className="bg-[var(--stone-tint)] p-3 rounded-xl border border-[var(--stone-border)] flex items-center justify-between">
                       <span className="text-sm font-semibold text-[var(--text)]">{d.label}</span>
-                      <div className={`flex items-center gap-1 font-mono text-sm font-bold ${
-                        isPositive ? 'text-emerald-500' : isNeutral ? 'text-[var(--text-2)]' : 'text-amber-500'
+                      <div className={`flex items-center gap-1 font-mono text-sm font-semibold ${
+                        isPositive ? 'text-[var(--sage-text)]' : isNeutral ? 'text-[var(--text-2)]' : 'text-[var(--accent)]'
                       }`}>
                         {isPositive ? <TrendingUp className="w-4 h-4" /> : isNeutral ? <Minus className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
                         {isPositive ? '+' : ''}{Math.round(d.delta)}%

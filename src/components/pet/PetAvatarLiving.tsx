@@ -155,24 +155,9 @@ export const PetAvatarLiving: React.FC<PetAvatarLivingProps> = ({
         className={`relative ${sizeMap.container} flex items-center justify-center cursor-pointer group`}
         title={interactive ? 'Тапните, чтобы погладить и проверить самочувствие!' : undefined}
       >
-        {/* Ambient Mood Glow */}
+        {/* Pet Sprite — sits directly on the room rug without a detached white box */}
         <div
-          className={`absolute inset-0 rounded-full filter blur-xl opacity-60 pointer-events-none transition-colors duration-700 ${
-            status.isDirty
-              ? 'bg-amber-800/25'
-              : status.isSleepy
-              ? 'bg-indigo-500/30'
-              : status.isHungry
-              ? 'bg-rose-500/25'
-              : status.isSad
-              ? 'bg-sky-500/25'
-              : 'bg-amber-300/30'
-          }`}
-        />
-
-        {/* Pet Frame / Sprite Box */}
-        <div
-          className={`relative z-10 ${sizeMap.petBox} overflow-hidden bg-white/95 dark:bg-zinc-800/90 shadow-md flex items-center justify-center p-1.5 transition-transform duration-200 border border-[var(--divider)] ${getLivingAnimClass()}`}
+          className={`relative z-10 ${sizeMap.petBox} overflow-visible bg-transparent flex items-center justify-center p-1 transition-transform duration-200 ${getLivingAnimClass()}`}
         >
           {/* Main Pet Image */}
           {!imgError ? (
@@ -300,9 +285,9 @@ export const PetAvatarLiving: React.FC<PetAvatarLivingProps> = ({
               ========================================================================= */}
           {status.isSparkling && !status.isDirty && (
             <div className="absolute inset-0 pointer-events-none z-25">
-              <span className="absolute top-2 right-3 text-amber-400 text-xs animate-ping">✨</span>
-              <span className="absolute bottom-3 left-3 text-yellow-300 text-[10px] animate-pulse">✦</span>
-              <span className="absolute top-6 left-2 text-cyan-300 text-[9px]">✨</span>
+              <span className="absolute top-2 right-3 text-[#F26B7A] text-xs animate-ping">✨</span>
+              <span className="absolute bottom-3 left-3 text-[#4D7C6F] text-[10px] animate-pulse">✦</span>
+              <span className="absolute top-6 left-2 text-[#7C5C68] text-[9px]">✨</span>
             </div>
           )}
         </div>
@@ -335,9 +320,9 @@ export const PetAvatarLiving: React.FC<PetAvatarLivingProps> = ({
         {/* 2. Floating Zzz (Sleepy) */}
         {status.isSleepy && (
           <div className="absolute -top-3 -right-2 flex flex-col items-end pointer-events-none z-30 font-pixel">
-            <span className="text-[8px] text-indigo-400 animate-pet-zzz" style={{ animationDelay: '0s' }}>z</span>
-            <span className="text-[10px] text-indigo-300 animate-pet-zzz" style={{ animationDelay: '0.8s' }}>Z</span>
-            <span className="text-[12px] text-cyan-300 animate-pet-zzz drop-shadow-[0_0_4px_#38BDF8]" style={{ animationDelay: '1.6s' }}>Zzz</span>
+            <span className="text-[8px] text-[#5A6577] animate-pet-zzz" style={{ animationDelay: '0s' }}>z</span>
+            <span className="text-[10px] text-[#4D7C6F] animate-pet-zzz" style={{ animationDelay: '0.8s' }}>Z</span>
+            <span className="text-[12px] text-[#6B1329] animate-pet-zzz" style={{ animationDelay: '1.6s' }}>Zzz</span>
           </div>
         )}
 

@@ -165,26 +165,26 @@ export const CoupleRatingWidget: React.FC<CoupleRatingWidgetProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => handleQuickBoost('tap')}
-              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--surface-hover)] hover:bg-[var(--surface)] text-[var(--text)] border border-[var(--divider)] flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--surface-blush)] hover:opacity-90 text-[var(--text)] border border-[var(--surface-blush-border)] flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Zap className="w-3.5 h-3.5 text-amber-500" />
+              <Zap className="w-3.5 h-3.5 text-[var(--coral)]" />
               Отправить реакцию (+5 XP)
             </button>
             {onNavigateToTests && (
               <button
                 onClick={onNavigateToTests}
-                className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--surface-hover)] hover:bg-[var(--surface)] text-[var(--text)] border border-[var(--divider)] flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--burgundy-tint)] hover:opacity-90 text-[var(--text)] border border-[var(--burgundy-border)] flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-indigo-500" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[var(--burgundy)] dark:text-[var(--coral)]" />
                 Пройти тест (+100 XP)
               </button>
             )}
             {onNavigateToDates && (
               <button
                 onClick={onNavigateToDates}
-                className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--surface-hover)] hover:bg-[var(--surface)] text-[var(--text)] border border-[var(--divider)] flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--taupe-tint)] hover:opacity-90 text-[var(--text)] border border-[var(--taupe-border)] flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <Wine className="w-3.5 h-3.5 text-rose-500" />
+                <Wine className="w-3.5 h-3.5 text-[var(--taupe)]" />
                 Запланировать свидание (+20 XP)
               </button>
             )}

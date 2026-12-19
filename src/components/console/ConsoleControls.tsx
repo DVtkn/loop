@@ -101,14 +101,14 @@ export const ConsoleControls: React.FC<ConsoleControlsProps> = ({
           </span>
         </div>
 
-        {/* Right: Round Arcade Action Buttons (B teal & A coral-red) */}
+        {/* Right: Round Arcade Action Buttons (B cool sage & A cherry lacquer) */}
         <div className="flex items-center gap-3">
           <div className="flex flex-col items-center">
             <button
               type="button"
               id="btnB"
               onClick={onButtonB}
-              className="w-12 h-12 rounded-full bg-[#14B8A6] hover:bg-[#0D9488] border-[3px] border-[#16192E] font-bold text-lg text-white shadow-[0_3px_0_#16192E] flex items-center justify-center active:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
+              className="w-12 h-12 rounded-full bg-[#4D7C6F] hover:bg-[#3F695D] border-[3px] border-[#16192E] font-bold text-lg text-white shadow-[0_3px_0_#16192E] flex items-center justify-center active:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
             >
               B
             </button>
@@ -122,11 +122,11 @@ export const ConsoleControls: React.FC<ConsoleControlsProps> = ({
               type="button"
               id="btnA"
               onClick={onButtonA}
-              className="w-12 h-12 rounded-full bg-[#FF4B55] hover:bg-[#E63946] border-[3px] border-[#16192E] font-bold text-lg text-white shadow-[0_3px_0_#16192E] flex items-center justify-center active:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
+              className="w-12 h-12 rounded-full bg-[#C81D3A] hover:bg-[#B01732] border-[3px] border-[#16192E] font-bold text-lg text-white shadow-[0_3px_0_#16192E] flex items-center justify-center active:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
             >
               A
             </button>
-            <span className="text-[8px] font-bold text-[#9F1239] mt-1.5 uppercase">
+            <span className="text-[8px] font-bold text-[#6B1329] mt-1.5 uppercase">
               ДЕЙСТВИЕ
             </span>
           </div>
@@ -137,7 +137,7 @@ export const ConsoleControls: React.FC<ConsoleControlsProps> = ({
         <span className="text-[8px] font-pixel tracking-widest uppercase">
           LOOP.EXE CO-OP SYSTEM
         </span>
-        <span className="text-[9px] text-[#FF4B55]">♡</span>
+        <span className="text-[9px] text-[#C81D3A]">♡</span>
       </div>
     </div>
   );

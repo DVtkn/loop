@@ -69,7 +69,7 @@ export const DatesHistorySection: React.FC<DatesHistorySectionProps> = ({
                     className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] shadow-2xs space-y-1.5 opacity-90"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                      <span className="text-[10px] font-semibold text-[var(--taupe)] flex items-center gap-1">
                         <Clock className="w-3 h-3" /> Ожидает ответа от {otherPartner.name}
                       </span>
                       <span className="text-[11px] text-[var(--text-3)]">
@@ -148,7 +148,7 @@ export const DatesHistorySection: React.FC<DatesHistorySectionProps> = ({
                   <div className="flex items-center gap-2">
                     <div
                       className={`w-2.5 h-2.5 rounded-full ${
-                        isCompleted ? 'bg-emerald-500' : 'bg-[var(--accent)] animate-pulse'
+                        isCompleted ? 'bg-[var(--sage)]' : 'bg-[var(--accent)]'
                       }`}
                     />
                     <div>
@@ -163,11 +163,11 @@ export const DatesHistorySection: React.FC<DatesHistorySectionProps> = ({
                   </div>
 
                   {isCompleted ? (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)]">
                       Завершено
                     </span>
                   ) : (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--surface-blush)] text-[var(--accent)]">
+                    <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] border border-[var(--surface-blush-border)]">
                       Предстоит
                     </span>
                   )}
@@ -187,16 +187,16 @@ export const DatesHistorySection: React.FC<DatesHistorySectionProps> = ({
                             key={star}
                             className={`w-3.5 h-3.5 ${
                               star <= item.review!.rating
-                                ? 'fill-amber-400 text-amber-400'
-                                : 'text-gray-300'
+                                ? 'fill-[var(--coral)] text-[var(--coral)]'
+                                : 'text-[var(--divider)]'
                             }`}
                           />
                         ))}
-                        <span className="text-xs font-bold text-amber-600 dark:text-amber-400 ml-1">
+                        <span className="text-xs font-semibold text-[var(--accent)] ml-1 tabular-nums">
                           {item.review.rating}/5
                         </span>
                       </div>
-                      <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-semibold text-[var(--burgundy)] dark:text-[var(--coral)] bg-[var(--burgundy-tint)] border border-[var(--burgundy-border)] px-2 py-0.5 rounded-full">
                         +200 XP получено
                       </span>
                     </div>
@@ -235,7 +235,7 @@ export const DatesHistorySection: React.FC<DatesHistorySectionProps> = ({
                         onClick={() => setReviewingInviteId(item.id)}
                         className="w-full py-2.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-white text-[var(--text)] text-xs font-bold border border-[var(--divider)] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <Star className="w-3.5 h-3.5 text-amber-500" />
+                        <Star className="w-3.5 h-3.5 text-[var(--coral)]" />
                         <span>Завершить свидание и оставить отзыв (+200 XP)</span>
                       </button>
                     )}

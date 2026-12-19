@@ -20,8 +20,8 @@ export const QuickShortcuts: React.FC<QuickShortcutsProps> = ({
       title: 'Идея свидания',
       subtitle: 'Колесо идей',
       icon: Compass,
-      bg: 'bg-rose-500/10 dark:bg-rose-500/20',
-      color: 'text-rose-500 dark:text-rose-400',
+      bg: 'bg-[var(--surface-blush)] border border-[var(--surface-blush-border)]',
+      color: 'text-[var(--accent)]',
       onClick: () => {
         triggerHaptic('light');
         onOpenWheel();
@@ -32,8 +32,8 @@ export const QuickShortcuts: React.FC<QuickShortcutsProps> = ({
       title: 'Deep Talk',
       subtitle: 'Вопрос для двоих',
       icon: MessageSquare,
-      bg: 'bg-indigo-500/10 dark:bg-indigo-500/20',
-      color: 'text-indigo-500 dark:text-indigo-400',
+      bg: 'bg-[var(--taupe-tint)] border border-[var(--taupe-border)]',
+      color: 'text-[var(--taupe)]',
       onClick: () => {
         triggerHaptic('light');
         onOpenDeepTalk();
@@ -44,8 +44,8 @@ export const QuickShortcuts: React.FC<QuickShortcutsProps> = ({
       title: 'Капсула времени',
       subtitle: 'Письмо в будущее',
       icon: Mail,
-      bg: 'bg-teal-500/10 dark:bg-teal-500/20',
-      color: 'text-teal-600 dark:text-teal-400',
+      bg: 'bg-[var(--sage-tint)] border border-[var(--sage-border)]',
+      color: 'text-[var(--sage-text)]',
       onClick: () => {
         triggerHaptic('light');
         onOpenCapsule();

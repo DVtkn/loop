@@ -127,21 +127,18 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 24 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-md h-[92vh] max-h-[780px] bg-linear-to-b from-stone-900 via-zinc-900 to-black text-white rounded-[40px] border border-white/10 shadow-2xl overflow-hidden flex flex-col justify-between"
+          className="relative w-full max-w-md h-[92vh] max-h-[780px] bg-[#09090B] text-white rounded-[32px] border border-[#22222A] overflow-hidden flex flex-col justify-between"
         >
-          {/* Top Ambient Glow Gradient */}
-          <div className="absolute top-0 left-0 right-0 h-48 bg-linear-to-b from-[var(--accent)]/25 to-transparent blur-3xl pointer-events-none" />
-
           {/* Stories Progress Bars Header */}
           <div className="pt-4 px-5 z-20 space-y-3">
             <div className="flex gap-1.5 items-center">
               {Array.from({ length: totalSlides }).map((_, idx) => (
                 <div
                   key={`story-bar-${idx}`}
-                  className="flex-1 h-1 rounded-full overflow-hidden bg-white/20 relative"
+                  className="flex-1 h-1 rounded-full overflow-hidden bg-white/15 relative"
                 >
                   <motion.div
-                    className="h-full bg-white rounded-full"
+                    className="h-full bg-[#E63956] rounded-full"
                     initial={false}
                     animate={{
                       width: idx < currentSlide ? '100%' : idx === currentSlide ? '100%' : '0%',
@@ -156,10 +153,10 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
             {/* Header Info */}
             <div className="flex items-center justify-between text-xs text-white/80">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-xs">
+                <span className="w-6 h-6 rounded-full bg-[#1B1B21] flex items-center justify-center text-xs">
                   {meta.categoryIcon}
                 </span>
-                <span className="font-bold tracking-tight text-white/90">
+                <span className="font-semibold tracking-tight text-white/90">
                   {meta.emotionalTitle}
                 </span>
               </div>
@@ -167,7 +164,7 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#1B1B21] hover:bg-[#24242C] text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -201,32 +198,29 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
                   transition={{ duration: 0.28 }}
                   className="space-y-6 w-full max-w-sm pointer-events-auto"
                 >
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold shadow-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#12211D] text-[#8AD1BE] border border-[#244038] text-xs font-semibold">
+                    <Sparkles className="w-3.5 h-3.5 text-[#5EA693]" />
                     <span>+{insight.xpEarned} XP союза начислено</span>
                   </div>
 
-                  {/* Big Glowing Archetype Orb */}
-                  <div className="relative mx-auto w-28 h-28 flex items-center justify-center">
-                    <div className="absolute inset-0 rounded-full bg-linear-to-tr from-[var(--accent)] to-amber-400 opacity-60 blur-xl animate-pulse" />
-                    <div className="relative w-24 h-24 rounded-3xl bg-linear-to-b from-white/20 to-white/5 border border-white/30 backdrop-blur-lg flex items-center justify-center text-5xl shadow-2xl">
-                      {insight.archetypeEmoji}
-                    </div>
+                  {/* Flat Archetype Emblem */}
+                  <div className="relative mx-auto w-24 h-24 rounded-3xl bg-[#221116] border border-[#441F2A] flex items-center justify-center text-5xl">
+                    {insight.archetypeEmoji}
                   </div>
 
                   <div className="space-y-2">
-                    <span className="text-[11px] font-black uppercase tracking-widest text-[var(--accent)]">
+                    <span className="text-[11px] font-semibold uppercase tracking-widest text-[#F47282]">
                       Твой психологический архетип
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
+                    <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight leading-tight">
                       «{insight.archetype}»
                     </h2>
-                    <p className="text-xs font-semibold text-white/70">
+                    <p className="text-xs font-medium text-white/70">
                       {insight.topTrait}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-3xl bg-white/10 border border-white/15 backdrop-blur-md text-left text-xs leading-relaxed text-white/90 shadow-md">
+                  <div className="p-4 rounded-2xl bg-[#131317] border border-[#22222A] text-left text-xs leading-relaxed text-white/90">
                     {insight.insight}
                   </div>
                 </motion.div>
@@ -242,15 +236,15 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
                   transition={{ duration: 0.28 }}
                   className="space-y-5 w-full max-w-sm pointer-events-auto"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center mx-auto text-3xl shadow-md">
+                  <div className="w-16 h-16 rounded-2xl bg-[#21181C] border border-[#3B2A31] flex items-center justify-center mx-auto text-3xl">
                     💡
                   </div>
 
                   <div className="space-y-1">
-                    <span className="text-[11px] font-black uppercase tracking-widest text-amber-400">
+                    <span className="text-[11px] font-semibold uppercase tracking-widest text-[#C49AA9]">
                       Секретный ключ к сердцу
                     </span>
-                    <h2 className="text-2xl font-black text-white tracking-tight">
+                    <h2 className="text-2xl font-semibold text-white tracking-tight">
                       Памятка для {partnerName}
                     </h2>
                     <p className="text-xs text-white/60">
@@ -258,10 +252,10 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
                     </p>
                   </div>
 
-                  <div className="p-5 rounded-3xl bg-linear-to-b from-white/15 to-white/5 border border-white/20 backdrop-blur-md text-left text-sm leading-relaxed text-white/95 shadow-xl space-y-3">
+                  <div className="p-5 rounded-2xl bg-[#131317] border border-[#22222A] text-left text-sm leading-relaxed text-white/95 space-y-3">
                     <p>{insight.partnerTip}</p>
-                    <div className="pt-3 border-t border-white/10 text-xs text-amber-300 font-semibold flex items-center gap-1.5">
-                      <Heart className="w-3.5 h-3.5 fill-amber-300" />
+                    <div className="pt-3 border-t border-[#22222A] text-xs text-[#F47282] font-semibold flex items-center gap-1.5">
+                      <Heart className="w-3.5 h-3.5 fill-current" />
                       <span>{partnerName} увидит эту подсказку в своём отчёте</span>
                     </div>
                   </div>
@@ -278,30 +272,27 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
                   transition={{ duration: 0.28 }}
                   className="space-y-5 w-full max-w-sm pointer-events-auto"
                 >
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-linear-to-r from-rose-500/30 to-amber-500/30 text-rose-300 border border-rose-500/40 text-xs font-black shadow-md">
-                    <PartyPopper className="w-3.5 h-3.5 text-rose-400" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#221116] text-[#F47282] border border-[#441F2A] text-xs font-semibold">
+                    <PartyPopper className="w-3.5 h-3.5" />
                     <span>Синхронизация ответов союза</span>
                   </div>
 
-                  <div className="relative mx-auto w-24 h-24 flex items-center justify-center">
-                    <div className="absolute inset-0 rounded-full bg-[var(--accent)] opacity-40 blur-xl animate-pulse" />
-                    <div className="relative w-20 h-20 rounded-2xl bg-linear-to-b from-white/20 to-white/5 border border-white/30 backdrop-blur-lg flex items-center justify-center text-4xl shadow-xl">
-                      {comparison.coupleBadgeEmoji}
-                    </div>
+                  <div className="relative mx-auto w-20 h-20 rounded-2xl bg-[#221116] border border-[#441F2A] flex items-center justify-center text-4xl">
+                    {comparison.coupleBadgeEmoji}
                   </div>
 
                   <div className="space-y-1">
-                    <div className="text-3xl font-black text-transparent bg-clip-text bg-linear-to-r from-rose-400 via-pink-400 to-amber-300">
+                    <div className="text-3xl font-semibold text-[#F47282] tabular-nums">
                       {comparison.synergyScore}% Совпадение
                     </div>
-                    <h3 className="text-xl font-extrabold text-white">
+                    <h3 className="text-xl font-semibold text-white">
                       «{comparison.coupleBadge}»
                     </h3>
                   </div>
 
-                  <div className="p-4 rounded-3xl bg-white/10 border border-white/15 text-left text-xs leading-relaxed text-white/90 shadow-md space-y-2">
+                  <div className="p-4 rounded-2xl bg-[#131317] border border-[#22222A] text-left text-xs leading-relaxed text-white/90 space-y-2">
                     <p className="font-medium">{comparison.synergySummary}</p>
-                    <div className="text-[11px] font-bold text-emerald-400 flex items-center gap-1 pt-1 border-t border-white/10">
+                    <div className="text-[11px] font-semibold text-[#8AD1BE] flex items-center gap-1 pt-1 border-t border-[#22222A]">
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                       <span>{comparison.matchesCount} из {comparison.totalQuestions} ответов совпали на 100%!</span>
                     </div>
@@ -319,12 +310,12 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
                   transition={{ duration: 0.28 }}
                   className="space-y-5 w-full max-w-sm pointer-events-auto"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center mx-auto text-3xl shadow-md">
+                  <div className="w-16 h-16 rounded-2xl bg-[#241016] border border-[#4A1F2C] flex items-center justify-center mx-auto text-3xl">
                     💌
                   </div>
 
                   <div className="space-y-2">
-                    <h2 className="text-2xl font-black text-white tracking-tight">
+                    <h2 className="text-2xl font-semibold text-white tracking-tight">
                       Ты сделал(а) первый шаг!
                     </h2>
                     <p className="text-xs text-white/70 max-w-xs leading-relaxed">
@@ -334,8 +325,8 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-3xl bg-white/10 border border-white/15 text-left text-xs text-white/90 space-y-2">
-                    <div className="font-bold flex items-center gap-1.5 text-amber-300">
+                  <div className="p-4 rounded-2xl bg-[#131317] border border-[#22222A] text-left text-xs text-white/90 space-y-2">
+                    <div className="font-semibold flex items-center gap-1.5 text-[#C49AA9]">
                       <Lock className="w-3.5 h-3.5" />
                       <span>Ответы запечатаны</span>
                     </div>
@@ -356,12 +347,12 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
                   transition={{ duration: 0.28 }}
                   className="space-y-5 w-full max-w-sm pointer-events-auto"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center mx-auto text-3xl shadow-md">
+                  <div className="w-16 h-16 rounded-2xl bg-[#221116] border border-[#441F2A] flex items-center justify-center mx-auto text-3xl">
                     🎉
                   </div>
 
                   <div className="space-y-1">
-                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                       Готово на сегодня!
                     </h2>
                     <p className="text-xs text-white/70">
@@ -370,12 +361,12 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
                   </div>
 
                   {/* Shareable Aesthetic Preview Card */}
-                  <div className="p-4 rounded-3xl bg-linear-to-br from-white/15 to-white/5 border border-white/20 text-left space-y-2 shadow-xl">
+                  <div className="p-4 rounded-2xl bg-[#131317] border border-[#22222A] text-left space-y-2">
                     <div className="flex items-center justify-between text-xs text-white/70">
                       <span>Loop • {meta.emotionalTitle}</span>
-                      <span className="font-bold text-emerald-400">Синхронизировано</span>
+                      <span className="font-semibold text-[#8AD1BE]">Синхронизировано</span>
                     </div>
-                    <div className="text-lg font-black text-white">
+                    <div className="text-lg font-semibold text-white">
                       {insight.archetypeEmoji} «{insight.archetype}»
                     </div>
                     <p className="text-xs text-white/80 line-clamp-2">
@@ -387,7 +378,7 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
                     <button
                       type="button"
                       onClick={handleShare}
-                      className="w-full py-3.5 px-4 rounded-2xl bg-white text-stone-900 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:bg-white/90 active:scale-98 transition-all cursor-pointer"
+                      className="w-full min-h-[44px] py-3.5 px-4 rounded-xl bg-[#E63956] hover:bg-[#F24C68] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-colors cursor-pointer"
                     >
                       <Share2 className="w-4 h-4" />
                       <span>{copiedInvite ? 'Ссылка скопирована! 💕' : 'Поделиться с любимым(ой)'}</span>
@@ -399,7 +390,7 @@ export const TestStoriesModal: React.FC<TestStoriesModalProps> = ({
                         onClose();
                         onViewReport();
                       }}
-                      className="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#8C1D38] hover:bg-[#A32443] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <span>Открыть всю аналитику союза</span>
                       <ArrowRight className="w-3.5 h-3.5" />

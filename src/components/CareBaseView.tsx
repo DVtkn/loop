@@ -131,16 +131,14 @@ export const CareBaseView: React.FC = () => {
       <div className="space-y-5 pt-1 pb-10">
         
         {/* Hero Card: Care Profile of Partner */}
-        <div className="p-6 rounded-[32px] bg-gradient-to-br from-[var(--surface-solid)] via-[var(--surface-blush)]/40 to-amber-500/10 border border-[var(--card-border)] shadow-[var(--card-shadow)] relative overflow-hidden space-y-4">
-          <div className="absolute top-0 right-0 w-56 h-56 bg-gradient-to-bl from-rose-500/15 via-amber-400/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-
+        <div className="p-5 sm:p-6 rounded-[20px] bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] relative overflow-hidden space-y-4">
           <div className="flex items-start justify-between gap-3 relative z-10">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/12 text-rose-600 dark:text-rose-400 text-xs font-black border border-rose-500/20 shadow-2xs">
-                <Heart className="w-3.5 h-3.5 fill-rose-500" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-solid)] text-[var(--accent)] text-xs font-semibold border border-[var(--surface-blush-border)]">
+                <Heart className="w-3.5 h-3.5 fill-current" />
                 <span>Забота без повода</span>
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-[var(--text)] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-semibold text-[var(--text)] tracking-tight">
                 Радости для {otherPartner.name || 'Любимого человека'}
               </h2>
               <p className="text-xs text-[var(--text-2)] font-medium leading-relaxed">
@@ -148,17 +146,17 @@ export const CareBaseView: React.FC = () => {
               </p>
             </div>
 
-            <div className="w-14 h-14 rounded-full ring-3 ring-[var(--surface-solid)] overflow-hidden bg-[var(--surface-2)] flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-14 h-14 rounded-full ring-3 ring-[var(--surface-blush)] overflow-hidden bg-[var(--surface-solid)] flex items-center justify-center shrink-0">
               <ColoredAvatar avatar={otherPartner.avatar || 'heart'} name={otherPartner.name} size="md" />
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[var(--divider)] flex items-center gap-4 text-xs font-bold text-[var(--text-2)] flex-wrap relative z-10">
-            <span className="text-[var(--text)] font-black">
+          <div className="pt-3 border-t border-[var(--surface-blush-border)] flex items-center gap-4 text-xs font-semibold text-[var(--text-2)] flex-wrap relative z-10 tabular-nums">
+            <span className="text-[var(--text)]">
               {smallCravings.length} {smallCravings.length === 1 ? 'хотелка' : 'хотелок'}
             </span>
             <span>•</span>
-            <span className="text-[var(--text)] font-black">
+            <span className="text-[var(--text)]">
               {wishlist.length} {wishlist.length === 1 ? 'подарок' : 'подарков'} в вишлисте
             </span>
           </div>
@@ -174,15 +172,15 @@ export const CareBaseView: React.FC = () => {
               triggerHaptic('selection');
               setShowFlowersModal(true);
             }}
-            className="p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] relative overflow-hidden space-y-3"
+            className="p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)]/50 transition-colors cursor-pointer text-left group relative overflow-hidden space-y-3"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center shrink-0">
                   <Flower2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-[var(--text)] leading-tight">
+                  <h3 className="text-sm font-semibold text-[var(--text)] leading-tight">
                     Любимые цветы
                   </h3>
                   <p className="text-xs text-[var(--text-2)] mt-0.5">
@@ -196,7 +194,7 @@ export const CareBaseView: React.FC = () => {
             <div className="pt-2 border-t border-[var(--divider)] flex items-center gap-1.5 flex-wrap">
               {partnerFlowerPrefs.favoriteFlowers && partnerFlowerPrefs.favoriteFlowers.length > 0 ? (
                 partnerFlowerPrefs.favoriteFlowers.map((f, i) => (
-                  <span key={i} className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                  <span key={i} className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] border border-[var(--surface-blush-border)]">
                     🌸 {f}
                   </span>
                 ))
@@ -213,15 +211,15 @@ export const CareBaseView: React.FC = () => {
               triggerHaptic('selection');
               setShowWishlistModal(true);
             }}
-            className="p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] relative overflow-hidden space-y-3"
+            className="p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)]/50 transition-colors cursor-pointer text-left group relative overflow-hidden space-y-3"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] text-[var(--taupe)] flex items-center justify-center shrink-0">
                   <Gift className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-[var(--text)] leading-tight">
+                  <h3 className="text-sm font-semibold text-[var(--text)] leading-tight">
                     Виш-лист подарков
                   </h3>
                   <p className="text-xs text-[var(--text-2)] mt-0.5">
@@ -233,10 +231,10 @@ export const CareBaseView: React.FC = () => {
             </div>
 
             <div className="pt-2 border-t border-[var(--divider)] flex items-center justify-between text-xs">
-              <span className="font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20 text-[11px]">
+              <span className="font-semibold text-[var(--taupe)] bg-[var(--taupe-tint)] px-2.5 py-0.5 rounded-full border border-[var(--taupe-border)] text-[11px] tabular-nums">
                 {wishlist.length} {wishlist.length === 1 ? 'желание' : 'желаний'}
               </span>
-              <span className="text-[11px] font-bold text-[var(--text-3)]">
+              <span className="text-[11px] font-semibold text-[var(--text-3)]">
                 Открыть список →
               </span>
             </div>
@@ -248,7 +246,7 @@ export const CareBaseView: React.FC = () => {
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-3 px-1">
             <div>
-              <h3 className="text-base font-bold text-[var(--text)]">
+              <h3 className="text-base font-semibold text-[var(--text)]">
                 Маленькие хотелки и радости
               </h3>
               <p className="text-xs text-[var(--text-2)]">
@@ -262,7 +260,7 @@ export const CareBaseView: React.FC = () => {
                 triggerHaptic('selection');
                 setShowAddCravingModal(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[var(--accent)] to-pink-500 text-white text-xs font-black shadow-xs hover:opacity-95 active:scale-95 transition-all cursor-pointer shrink-0"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Добавить</span>
@@ -278,24 +276,24 @@ export const CareBaseView: React.FC = () => {
                     toggleCraving(c.id);
                     triggerHaptic('success');
                   }}
-                  className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 shadow-2xs active:scale-98 ${
+                  className={`p-4 rounded-2xl border transition-colors cursor-pointer flex items-center justify-between gap-3 active:scale-[0.98] ${
                     c.fulfilled
-                      ? 'bg-emerald-500/10 border-emerald-500/30'
-                      : 'bg-[var(--surface-solid)] border-[var(--card-border)] hover:border-[var(--accent)]/40 hover:shadow-xs'
+                      ? 'bg-[var(--sage-tint)] border-[var(--sage-border)]'
+                      : 'bg-[var(--surface-solid)] border-[var(--divider)] hover:bg-[var(--surface-hover)]/50'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform ${
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                         c.fulfilled
-                          ? 'bg-emerald-500 text-white'
-                          : 'bg-rose-500/10 text-rose-500'
+                          ? 'bg-[var(--sage)] text-white'
+                          : 'bg-[var(--surface-blush)] text-[var(--accent)] border border-[var(--surface-blush-border)]'
                       }`}
                     >
                       {c.fulfilled ? <CheckCircle2 className="w-5 h-5" /> : getCravingIcon(c.category)}
                     </div>
                     <div className="min-w-0">
-                      <p className={`text-sm font-bold ${c.fulfilled ? 'line-through text-[var(--text-2)]' : 'text-[var(--text)]'}`}>
+                      <p className={`text-sm font-semibold ${c.fulfilled ? 'line-through text-[var(--sage-text)]' : 'text-[var(--text)]'}`}>
                         {c.title}
                       </p>
                       <p className="text-[11px] text-[var(--text-3)] font-medium">
@@ -304,29 +302,29 @@ export const CareBaseView: React.FC = () => {
                     </div>
                   </div>
 
-                  <span className={`text-[11px] font-black px-2 py-0.5 rounded-full shrink-0 ${
+                  <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 border ${
                     c.fulfilled
-                      ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-[var(--surface-2)] text-[var(--text-2)] border border-[var(--divider)]'
+                      ? 'bg-[var(--surface-solid)] text-[var(--sage-text)] border-[var(--sage-border)]'
+                      : 'bg-[var(--stone-tint)] text-[var(--stone)] border-[var(--stone-border)]'
                   }`}>
-                    {c.fulfilled ? '✓ Готово' : 'Хочу ✨'}
+                    {c.fulfilled ? 'Готово' : 'Хочу'}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="p-8 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] text-center space-y-3 shadow-2xs">
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto">
+            <div className="p-8 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] text-[var(--taupe)] flex items-center justify-center mx-auto">
                 <Coffee className="w-6 h-6" />
               </div>
-              <h4 className="text-sm font-bold text-[var(--text)]">Хотелок пока нет</h4>
+              <h4 className="text-sm font-semibold text-[var(--text)]">Хотелок пока нет</h4>
               <p className="text-xs text-[var(--text-2)] max-w-xs mx-auto">
                 Добавьте свои любимые мелочи (любимый кофе, круассан, массаж), чтобы партнёр знал, как поднять вам настроение!
               </p>
               <button
                 type="button"
                 onClick={() => setShowAddCravingModal(true)}
-                className="px-4 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-xs font-bold text-[var(--accent)] border border-[var(--divider)] transition-colors cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-xs font-semibold text-white transition-colors cursor-pointer"
               >
                 Добавить первую хотелку
               </button>
@@ -338,19 +336,20 @@ export const CareBaseView: React.FC = () => {
 
       {/* MODAL 1: Add Craving */}
       {showAddCravingModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[var(--surface-solid)] rounded-[32px] p-6 max-w-md w-full shadow-2xl border border-[var(--card-border)] space-y-4 animate-fadeIn">
+        <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-xs flex flex-col justify-end sm:justify-center items-center sm:p-4">
+          <div className="bg-[var(--surface-solid)] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-6 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] max-w-md w-full border border-[var(--divider)] space-y-4 animate-slideUp">
+            <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden shrink-0" />
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-amber-500" />
-                <h3 className="text-base font-bold text-[var(--text)]">
+                <Sparkles className="w-5 h-5 text-[var(--accent)]" />
+                <h3 className="text-base font-semibold text-[var(--text)]">
                   Добавить свою хотелку
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddCravingModal(false)}
-                className="p-1 text-[var(--text-2)] hover:text-[var(--text)] rounded-lg cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -358,7 +357,7 @@ export const CareBaseView: React.FC = () => {
 
             {/* Quick Presets */}
             <div className="space-y-1.5">
-              <p className="text-[11px] font-bold text-[var(--text-3)]">Быстрые идеи в 1 клик:</p>
+              <p className="text-[11px] font-semibold text-[var(--text-3)]">Быстрые идеи в 1 клик:</p>
               <div className="flex flex-wrap gap-1.5">
                 {CRAVING_PRESETS.map((p, idx) => (
                   <button
@@ -369,7 +368,7 @@ export const CareBaseView: React.FC = () => {
                       setNewCravingTitle(p.title);
                       setNewCravingCategory(p.category);
                     }}
-                    className="px-2.5 py-1 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[11px] font-semibold text-[var(--text)] border border-[var(--divider)] cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-xl bg-[var(--stone-tint)] hover:bg-[var(--surface-hover)] text-[11px] font-semibold text-[var(--text)] border border-[var(--stone-border)] cursor-pointer"
                   >
                     {p.icon} {p.title}
                   </button>
@@ -379,7 +378,7 @@ export const CareBaseView: React.FC = () => {
 
             <form onSubmit={handleCreateCraving} className="space-y-3.5 pt-1">
               <div>
-                <label className="block text-xs font-bold text-[var(--text-2)] mb-1">
+                <label className="block text-xs font-semibold text-[var(--text-2)] mb-1">
                   Что вас порадует?
                 </label>
                 <input
@@ -388,18 +387,18 @@ export const CareBaseView: React.FC = () => {
                   value={newCravingTitle}
                   onChange={(e) => setNewCravingTitle(e.target.value)}
                   placeholder="Шоколадный эклер, капучино, массаж..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl text-[var(--text)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-[var(--stone-tint)] border border-[var(--stone-border)] rounded-xl text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[var(--text-2)] mb-1">
+                <label className="block text-xs font-semibold text-[var(--text-2)] mb-1">
                   Категория
                 </label>
                 <select
                   value={newCravingCategory}
                   onChange={(e) => setNewCravingCategory(e.target.value as any)}
-                  className="w-full px-3 py-2.5 text-xs bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl text-[var(--text)] focus:outline-none"
+                  className="w-full min-h-[44px] px-3 py-2.5 text-xs bg-[var(--stone-tint)] border border-[var(--stone-border)] rounded-xl text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   <option value="treat">Вкусняшка / Еда</option>
                   <option value="drink">Кофе / Напиток</option>
@@ -413,13 +412,13 @@ export const CareBaseView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowAddCravingModal(false)}
-                  className="w-1/2 py-2.5 text-xs font-bold text-[var(--text-2)] bg-[var(--surface-2)] rounded-xl hover:text-[var(--text)] cursor-pointer"
+                  className="w-1/2 min-h-[44px] py-2.5 text-xs font-semibold text-[var(--text-2)] bg-[var(--stone-tint)] rounded-xl hover:text-[var(--text)] cursor-pointer"
                 >
                   Отмена
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-[var(--accent)] to-pink-500 hover:opacity-95 rounded-xl shadow-xs cursor-pointer"
+                  className="w-1/2 min-h-[44px] py-2.5 text-xs font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl active:scale-[0.98] transition-colors cursor-pointer"
                 >
                   Добавить (+20 XP)
                 </button>
@@ -432,7 +431,7 @@ export const CareBaseView: React.FC = () => {
       {/* MODAL 2: Flowers Details & Editor */}
       {showFlowersModal && (
         <div
-          className="fixed inset-0 z-[120] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[120] bg-black/60 backdrop-blur-xs flex flex-col justify-end sm:justify-center items-center sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) {
               setIsEditingFlowers(false);
@@ -440,11 +439,12 @@ export const CareBaseView: React.FC = () => {
             }
           }}
         >
-          <div className="bg-[var(--surface-solid)] rounded-[32px] p-6 max-w-md w-full shadow-2xl border border-[var(--card-border)] space-y-4 animate-fadeIn max-h-[85vh] overflow-y-auto">
+          <div className="bg-[var(--surface-solid)] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-6 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] max-w-md w-full border border-[var(--divider)] space-y-4 animate-slideUp max-h-[85vh] overflow-y-auto">
+            <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden shrink-0" />
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Flower2 className="w-5 h-5 text-rose-500" />
-                <h3 className="text-base font-bold text-[var(--text)]">
+                <Flower2 className="w-5 h-5 text-[var(--accent)]" />
+                <h3 className="text-base font-semibold text-[var(--text)]">
                   Цветы для {otherPartner.name || 'партнёра'}
                 </h3>
               </div>
@@ -455,7 +455,7 @@ export const CareBaseView: React.FC = () => {
                   setShowFlowersModal(false);
                 }}
                 aria-label="Закрыть"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--text-2)] hover:text-[var(--text)] rounded-xl hover:bg-[var(--surface-2)] cursor-pointer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--text-2)] hover:text-[var(--text)] rounded-full bg-[var(--stone-tint)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -599,19 +599,20 @@ export const CareBaseView: React.FC = () => {
 
       {/* MODAL 3: Wishlist */}
       {showWishlistModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[var(--surface-solid)] rounded-[32px] p-6 max-w-md w-full shadow-2xl border border-[var(--card-border)] space-y-4 animate-fadeIn max-h-[85vh] overflow-y-auto">
+        <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-xs flex flex-col justify-end sm:justify-center items-center sm:p-4">
+          <div className="bg-[var(--surface-solid)] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-6 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] max-w-md w-full border border-[var(--divider)] space-y-4 animate-slideUp max-h-[85vh] overflow-y-auto">
+            <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden shrink-0" />
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Gift className="w-5 h-5 text-amber-500" />
-                <h3 className="text-base font-bold text-[var(--text)]">
+                <Gift className="w-5 h-5 text-[var(--taupe)]" />
+                <h3 className="text-base font-semibold text-[var(--text)]">
                   Виш-лист подарков
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowWishlistModal(false)}
-                className="p-1 text-[var(--text-2)] hover:text-[var(--text)] rounded-lg cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -623,10 +624,10 @@ export const CareBaseView: React.FC = () => {
                 wishlist.map((item) => (
                   <div
                     key={item.id}
-                    className="p-3 bg-[var(--surface-2)] rounded-2xl border border-[var(--divider)] flex items-center justify-between text-xs"
+                    className="p-3 bg-[var(--stone-tint)] rounded-2xl border border-[var(--stone-border)] flex items-center justify-between text-xs"
                   >
                     <div>
-                      <p className="font-bold text-[var(--text)]">{item.title}</p>
+                      <p className="font-semibold text-[var(--text)]">{item.title}</p>
                       {item.priceEstimate && (
                         <p className="text-[11px] text-[var(--accent)] font-semibold">{item.priceEstimate}</p>
                       )}
@@ -637,7 +638,7 @@ export const CareBaseView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => deleteWishlistItem(item.id)}
-                      className="text-rose-500 hover:text-rose-600 p-1 cursor-pointer"
+                      className="text-[var(--accent)] hover:opacity-80 p-1.5 cursor-pointer"
                       title="Удалить"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -653,14 +654,14 @@ export const CareBaseView: React.FC = () => {
 
             {/* Add gift mini form */}
             <form onSubmit={handleCreateWishlistItem} className="space-y-2.5 pt-2 border-t border-[var(--divider)]">
-              <p className="text-xs font-bold text-[var(--text)]">Добавить подарок в вишлист</p>
+              <p className="text-xs font-semibold text-[var(--text)]">Добавить подарок в вишлист</p>
               <input
                 type="text"
                 required
                 value={wishlistTitle}
                 onChange={(e) => setWishlistTitle(e.target.value)}
                 placeholder="Книга, спа, духи, билеты..."
-                className="w-full px-3 py-2 text-xs bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl text-[var(--text)] focus:outline-none"
+                className="w-full min-h-[44px] px-3 py-2 text-xs bg-[var(--stone-tint)] border border-[var(--stone-border)] rounded-xl text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -668,12 +669,12 @@ export const CareBaseView: React.FC = () => {
                   value={wishlistPrice}
                   onChange={(e) => setWishlistPrice(e.target.value)}
                   placeholder="Ориентир цены (3 000 ₽)"
-                  className="w-full px-3 py-2 text-xs bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl text-[var(--text)] focus:outline-none"
+                  className="w-full min-h-[44px] px-3 py-2 text-xs bg-[var(--stone-tint)] border border-[var(--stone-border)] rounded-xl text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
                 <select
                   value={wishlistCategory}
                   onChange={(e) => setWishlistCategory(e.target.value as any)}
-                  className="w-full px-3 py-2 text-xs bg-[var(--surface-2)] border border-[var(--divider)] rounded-xl text-[var(--text)] focus:outline-none"
+                  className="w-full min-h-[44px] px-3 py-2 text-xs bg-[var(--stone-tint)] border border-[var(--stone-border)] rounded-xl text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   <option value="gift">Подарок</option>
                   <option value="experience">Впечатление</option>
@@ -683,7 +684,7 @@ export const CareBaseView: React.FC = () => {
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 text-xs font-bold text-white bg-gradient-to-r from-[var(--accent)] to-pink-500 hover:opacity-95 rounded-xl shadow-xs cursor-pointer"
+                className="w-full min-h-[44px] py-2.5 text-xs font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl active:scale-[0.98] transition-colors cursor-pointer"
               >
                 Сохранить в виш-лист
               </button>

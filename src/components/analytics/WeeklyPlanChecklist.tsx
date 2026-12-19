@@ -124,9 +124,9 @@ export const WeeklyPlanChecklist: React.FC<WeeklyPlanChecklistProps> = ({
       </div>
 
       {/* Progress Line */}
-      <div className="w-full h-1.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
+      <div className="w-full h-1.5 rounded-full bg-[var(--stone-tint)] overflow-hidden">
         <div
-          className="h-full bg-linear-to-r from-rose-500 to-amber-500 transition-all duration-500 rounded-full"
+          className="h-full bg-[var(--sage)] transition-all duration-500 rounded-full"
           style={{ width: `${(completedCount / totalCount) * 100}%` }}
         />
       </div>
@@ -139,17 +139,17 @@ export const WeeklyPlanChecklist: React.FC<WeeklyPlanChecklistProps> = ({
             <div
               key={t.id}
               onClick={() => toggleTask(t)}
-              className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 select-none ${
+              className={`p-3.5 rounded-2xl border transition-colors cursor-pointer flex items-start gap-3 select-none ${
                 isDone
-                  ? 'bg-rose-500/10 border-rose-500/30'
-                  : 'bg-[var(--surface-2)] border-[var(--divider)]/50 hover:border-rose-400/40'
+                  ? 'bg-[var(--sage-tint)] border-[var(--sage-border)]'
+                  : 'bg-[var(--stone-tint)] border-[var(--stone-border)] hover:bg-[var(--surface-hover)]'
               }`}
             >
               <div
-                className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition-all ${
+                className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5 transition-colors ${
                   isDone
-                    ? 'bg-rose-500 text-white shadow-xs'
-                    : 'border-2 border-[var(--divider)] text-transparent hover:border-rose-400'
+                    ? 'bg-[var(--sage)] text-white'
+                    : 'border-2 border-[var(--divider)] text-transparent'
                 }`}
               >
                 {isDone && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -158,10 +158,10 @@ export const WeeklyPlanChecklist: React.FC<WeeklyPlanChecklistProps> = ({
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-black text-rose-500">{t.day}:</span>
+                    <span className="text-xs font-semibold text-[var(--accent)]">{t.day}:</span>
                     <span
-                      className={`text-xs font-bold transition-all ${
-                        isDone ? 'line-through text-[var(--text-3)]' : 'text-[var(--text)]'
+                      className={`text-xs font-semibold transition-all ${
+                        isDone ? 'line-through text-[var(--sage-text)]' : 'text-[var(--text)]'
                       }`}
                     >
                       {t.title}
@@ -170,7 +170,7 @@ export const WeeklyPlanChecklist: React.FC<WeeklyPlanChecklistProps> = ({
                       ({t.duration})
                     </span>
                   </div>
-                  <span className="text-[10px] font-black text-amber-500 shrink-0">
+                  <span className="text-[10px] font-semibold text-[var(--burgundy)] dark:text-[var(--coral)] bg-[var(--burgundy-tint)] border border-[var(--burgundy-border)] px-2 py-0.5 rounded-full shrink-0 tabular-nums">
                     +{t.xp} XP
                   </span>
                 </div>

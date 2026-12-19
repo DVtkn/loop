@@ -79,12 +79,12 @@ export const TradeOffQuestion: React.FC<TradeOffQuestionProps> = ({
           </div>
         </div>
         <div
-          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+          className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors border ${
             remaining === 0
-              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-2xs'
+              ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border-[var(--sage-border)]'
               : remaining < 0
-              ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30'
-              : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 animate-pulse'
+              ? 'bg-[var(--surface-blush)] text-[var(--accent)] border-[var(--surface-blush-border)]'
+              : 'bg-[var(--taupe-tint)] text-[var(--taupe)] border-[var(--taupe-border)]'
           }`}
         >
           {remaining === 0 ? '✓ Готово (0)' : `Осталось: ${remaining}`}

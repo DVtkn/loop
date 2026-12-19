@@ -201,7 +201,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
     if (todayScheduleEvents.length === 0) {
       return {
         badge: 'Свободно',
-        badgeClass: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
+        badgeClass: 'text-[var(--sage-text)] bg-[var(--sage-tint)] border border-[var(--sage-border)]',
         title: 'Наши планы',
         subtitle: 'Вечер свободен у обоих ✨',
       };
@@ -224,7 +224,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
 
     return {
       badge: `${n} ${plural}`,
-      badgeClass: 'text-sky-600 dark:text-sky-400 bg-sky-500/10',
+      badgeClass: 'text-[var(--accent)] bg-[var(--surface-blush)] border border-[var(--surface-blush-border)]',
       title: 'Наши планы',
       subtitle: hasEvening ? `Сегодня: ${n} ${plural}` : `Сегодня: ${n} ${plural} • Вечер свободен`,
     };
@@ -416,7 +416,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
           )}
         </div>
 
-        {/* 1. Зона 1: Партнёр и мгновенная связь */}
+        {/* 1. Зона 1: Единая Hero-карточка партнёра + главная вишнёво-красная кнопка Обнять */}
         <PartnerStatusCard
           isPaired={isPaired}
           partnerName={partnerName}
@@ -429,6 +429,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
           onGoToProfile={() => setActiveTab('profile')}
           onSetStartDate={() => setShowStartDateModal(true)}
           onOpenMyStatus={() => setShowMoodPickerModal(true)}
+          footer={
+            <HugButtonWithMenu
+              partnerName={isPaired ? partnerName : 'половинки'}
+              quickHugSent={quickHugSent}
+              onSendHug={handleQuickHug}
+              onSendSpecificTap={handleSendSpecificTap}
+            />
+          }
         />
 
         {/* Мягкий баннер включения системных push-уведомлений для пары */}
@@ -447,7 +455,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
               <button
                 type="button"
                 onClick={handleEnablePushBanner}
-                className="px-3 py-1.5 text-[12px] font-medium rounded-lg bg-[var(--text)] text-[var(--surface-solid)] hover:opacity-90 active:scale-[0.98] transition-opacity cursor-pointer"
+                className="px-3 py-1.5 text-[12px] font-medium rounded-lg bg-[var(--burgundy)] text-white hover:bg-[var(--burgundy-hover)] active:scale-[0.98] transition-colors cursor-pointer"
               >
                 Включить
               </button>
@@ -462,14 +470,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
             </div>
           </div>
         )}
-
-        {/* Главная кнопка быстрого касания / объятия партнёра */}
-        <HugButtonWithMenu
-          partnerName={isPaired ? partnerName : 'половинки'}
-          quickHugSent={quickHugSent}
-          onSendHug={handleQuickHug}
-          onSendSpecificTap={handleSendSpecificTap}
-        />
 
         {/* 2. Основная Bento-сетка «Сегодня»: Ритуал + Вопрос дня слева, Бусинка справа */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">

@@ -114,9 +114,9 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   return (
     <>
-      {/* DESKTOP SIDEBAR (224px, чистая белая/чёрная база, 4 вкладки + профиль внизу) */}
+      {/* DESKTOP SIDEBAR (240px, чистая белая/чёрная база, 4 вкладки + профиль внизу) */}
       {variant !== 'bottom' && (
-        <aside className="hidden md:flex flex-col w-56 bg-[var(--bg-subtle)] text-[var(--text)] min-h-screen border-r border-[var(--divider)] shrink-0 sticky top-0 h-screen justify-between z-30 select-none transition-colors">
+        <aside className="hidden md:flex flex-col w-60 bg-[var(--bg-subtle)] text-[var(--text)] min-h-screen border-r border-[var(--divider)] shrink-0 sticky top-0 h-screen justify-between z-30 select-none transition-colors">
           <div>
             <div className="px-4 h-16 border-b border-[var(--divider)] flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -126,7 +126,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                     Loop
                   </div>
                   <p className="text-[11px] text-[var(--text-3)] mt-1 truncate">
-                    Пространство пары
+                    Для двоих
                   </p>
                 </div>
               </div>
@@ -248,7 +248,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                   <p className="text-[11px] text-[var(--text-3)] tabular-nums truncate mt-0.5">
                     {currentUser?.partnerLogin
                       ? formattedTimeTogether
-                      : 'Профиль и настройки'}
+                      : 'Настройки профиля'}
                   </p>
                 </div>
               </div>

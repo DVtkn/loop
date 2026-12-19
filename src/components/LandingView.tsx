@@ -54,8 +54,8 @@ const ConstellationHero: React.FC = () => {
           />
         ))}
       </svg>
-      {/* Soft gradient fades for top and bottom so it blends with background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[var(--bg)] via-transparent to-[var(--bg)]" />
+      {/* Flat subtle overlay without gradients */}
+      <div className="absolute inset-0 bg-[var(--bg)]/40" />
     </div>
   );
 };
@@ -87,7 +87,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onEnterApp }) => {
       {/* Top Bar */}
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="relative z-10 flex items-center justify-between py-4 mb-2 px-4 sm:px-1">
         <div className="flex items-center gap-2 font-bold text-lg text-[var(--text)]">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[var(--accent)] to-rose-600 text-white flex items-center justify-center shadow-[inset_0_1px_2px_rgba(255,255,255,0.4),_0_2px_10px_var(--accent-glow)]">
+          <div className="w-8 h-8 rounded-xl bg-[var(--accent)] text-white flex items-center justify-center">
             <Sparkles className="w-4 h-4 fill-white" />
           </div>
           <span className="tracking-tight">Loop</span>
@@ -95,9 +95,9 @@ export const LandingView: React.FC<LandingViewProps> = ({ onEnterApp }) => {
         <motion.button
           whileTap={{ scale: 0.94 }}
           onClick={() => setTheme(theme === 'night' ? 'aurora' : 'night')}
-          className="px-3 py-1.5 rounded-full bg-[var(--surface-2)]/60 backdrop-blur-md text-[var(--text)] text-xs font-semibold shadow-sm hover:bg-[var(--surface)] transition-colors border border-[var(--divider)] flex items-center gap-1.5"
+          className="min-h-[36px] px-3 py-1.5 rounded-full bg-[var(--surface-solid)] text-[var(--text)] text-xs font-semibold hover:bg-[var(--surface-2)] transition-colors border border-[var(--card-border)] flex items-center gap-1.5 cursor-pointer"
         >
-          {theme === 'night' ? <Moon className="w-3.5 h-3.5 text-indigo-400" /> : <Sun className="w-3.5 h-3.5 text-amber-500" />}
+          {theme === 'night' ? <Moon className="w-3.5 h-3.5 text-[var(--coral)]" /> : <Sun className="w-3.5 h-3.5 text-[var(--burgundy)]" />}
         </motion.button>
       </motion.div>
 
@@ -128,9 +128,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onEnterApp }) => {
                 whileTap={{ scale: 0.97 }}
                 className="apple-glass-card p-4 flex flex-col gap-3 relative overflow-hidden group cursor-default"
               >
-                {/* Subtle highlight gradient inside card */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[var(--surface-solid)]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[var(--surface-3)] to-[var(--surface-2)] border border-[var(--divider)] flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] flex items-center justify-center">
                   <Icon className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <h3 className="font-semibold text-[13px] text-[var(--text)] leading-snug tracking-tight">
@@ -141,23 +139,20 @@ export const LandingView: React.FC<LandingViewProps> = ({ onEnterApp }) => {
           })}
         </motion.div>
 
-        {/* 3 Steps / How it works - transformed into a frosted block */}
+        {/* 3 Steps / How it works */}
         <motion.div variants={itemVariants} className="mt-4 apple-glass-card p-5 relative overflow-hidden">
-           {/* Glow behind */}
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-[var(--accent)]/15 blur-3xl pointer-events-none" />
-          
-          <h2 className="text-xl font-bold tracking-tight text-[var(--text)] mb-4 relative z-10">Три шага к гармонии</h2>
-          <div className="flex flex-col gap-4 relative z-10">
+          <h2 className="text-xl font-bold tracking-tight text-[var(--text)] mb-4">Три шага к гармонии</h2>
+          <div className="flex flex-col gap-4">
             <div className="flex gap-3 items-center">
-              <div className="w-8 h-8 rounded-full bg-[var(--surface-3)] font-bold text-xs flex items-center justify-center shrink-0 shadow-sm border border-[var(--divider)]">1</div>
+              <div className="w-8 h-8 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] font-bold text-xs flex items-center justify-center shrink-0 border border-[var(--surface-blush-border)]">1</div>
               <p className="text-sm font-medium text-[var(--text)]">Пройдите исследования пары.</p>
             </div>
             <div className="flex gap-3 items-center">
-              <div className="w-8 h-8 rounded-full bg-[var(--surface-3)] font-bold text-xs flex items-center justify-center shrink-0 shadow-sm border border-[var(--divider)]">2</div>
+              <div className="w-8 h-8 rounded-full bg-[var(--taupe-tint)] text-[var(--taupe)] font-bold text-xs flex items-center justify-center shrink-0 border border-[var(--taupe-border)]">2</div>
               <p className="text-sm font-medium text-[var(--text)]">Откройте карту совместимости.</p>
             </div>
             <div className="flex gap-3 items-center">
-              <div className="w-8 h-8 rounded-full bg-[var(--surface-3)] font-bold text-xs flex items-center justify-center shrink-0 shadow-sm border border-[var(--divider)]">3</div>
+              <div className="w-8 h-8 rounded-full bg-[var(--sage-tint)] text-[var(--sage-text)] font-bold text-xs flex items-center justify-center shrink-0 border border-[var(--sage-border)]">3</div>
               <p className="text-sm font-medium text-[var(--text)]">Растите вместе каждый день.</p>
             </div>
           </div>
@@ -165,7 +160,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onEnterApp }) => {
         
         {/* Quick Privacy Notice */}
         <motion.div variants={itemVariants} className="flex items-center gap-2 mt-4 px-1 text-[11px] text-[var(--text-2)] font-medium justify-center">
-          <ShieldCheck className="w-4 h-4 text-emerald-500" />
+          <ShieldCheck className="w-4 h-4 text-[var(--sage)]" />
           <span>Ответы видит только партнёр. Полная приватность.</span>
         </motion.div>
 
@@ -180,9 +175,9 @@ export const LandingView: React.FC<LandingViewProps> = ({ onEnterApp }) => {
       >
         <div className="w-full max-w-xl pointer-events-auto">
           <motion.button
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.98 }}
             onClick={onEnterApp}
-            className="w-full py-4 px-6 rounded-[22px] bg-gradient-to-b from-[var(--accent)] to-rose-600 text-white font-bold text-base shadow-[0_8px_32px_rgba(255,59,48,0.3),_inset_0_1px_1px_rgba(255,255,255,0.4)] flex items-center justify-center gap-2 border border-red-400/20"
+            className="w-full min-h-[54px] py-4 px-6 rounded-[20px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-base flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <span className="tracking-wide">Открыть приложение</span>
             <ArrowRight className="w-4 h-4" />

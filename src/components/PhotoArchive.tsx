@@ -185,13 +185,13 @@ export const PhotoArchive: React.FC = () => {
       />
 
       {/* Top Header Card */}
-      <div className="p-5 sm:p-6 rounded-[32px] bg-gradient-to-br from-[var(--surface-solid)] via-[var(--surface-blush)]/30 to-amber-500/8 border border-[var(--card-border)] shadow-[var(--card-shadow)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 relative overflow-hidden">
+      <div className="p-5 sm:p-6 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 relative overflow-hidden">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-linear-to-r from-amber-500/15 to-orange-500/10 text-amber-700 dark:text-amber-300 font-bold text-xs border border-amber-500/20 shadow-2xs">
-            <Camera className="w-3.5 h-3.5 text-amber-500" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--taupe-tint)] text-[var(--taupe)] font-semibold text-xs border border-[var(--taupe-border)]">
+            <Camera className="w-3.5 h-3.5" />
             <span>Фотоархив пары</span>
           </div>
-          <h2 className="text-lg sm:text-xl font-black text-[var(--text)] tracking-tight">
+          <h2 className="text-lg sm:text-xl font-semibold text-[var(--text)] tracking-tight">
             Альбом ваших совместных моментов
           </h2>
           <p className="text-xs text-[var(--text-2)] font-medium max-w-md">
@@ -202,7 +202,7 @@ export const PhotoArchive: React.FC = () => {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--accent)] to-pink-500 text-white text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-xs hover:opacity-95 active:scale-95 transition-all cursor-pointer shrink-0"
+          className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-colors cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Добавить фото</span>
@@ -239,12 +239,12 @@ export const PhotoArchive: React.FC = () => {
       </div>
 
       {errorMessage && (
-        <div className="p-3.5 bg-red-500/10 border border-red-500/20 text-red-500 rounded-2xl text-xs font-semibold flex items-center justify-between gap-2">
+        <div className="p-3.5 bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] rounded-2xl text-xs font-semibold flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMessage}</span>
           </div>
-          <button onClick={loadPhotos} className="text-[11px] underline font-bold cursor-pointer">
+          <button onClick={loadPhotos} className="text-[11px] underline font-semibold cursor-pointer">
             Повторить
           </button>
         </div>
@@ -261,18 +261,18 @@ export const PhotoArchive: React.FC = () => {
           ))}
         </div>
       ) : photos.length === 0 ? (
-        <div className="p-8 sm:p-12 flex flex-col items-center justify-center text-center rounded-3xl bg-[var(--surface)] border border-[var(--divider)] border-dashed">
-          <div className="w-16 h-16 rounded-3xl bg-amber-500/10 text-amber-500 flex items-center justify-center mb-3 shadow-inner">
+        <div className="p-8 sm:p-12 flex flex-col items-center justify-center text-center rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] border-dashed">
+          <div className="w-16 h-16 rounded-2xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] text-[var(--taupe)] flex items-center justify-center mb-3">
             <Camera className="w-8 h-8" />
           </div>
-          <h3 className="text-base font-bold text-[var(--text)] mb-1">Здесь будут ваши воспоминания</h3>
+          <h3 className="text-base font-semibold text-[var(--text)] mb-1">Здесь будут ваши воспоминания</h3>
           <p className="text-xs text-[var(--text-2)] max-w-sm mb-5 leading-relaxed">
             Снимки со свиданий, романтических поездок и тёплых моментов. Фотографии надёжно шифруются и хранятся в вашей паре.
           </p>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="px-5 py-2.5 bg-[var(--accent)] text-white text-xs sm:text-sm font-bold rounded-2xl flex items-center gap-2 cursor-pointer hover:opacity-95 active:scale-95 transition-all shadow-sm"
+            className="min-h-[44px] px-5 py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs sm:text-sm font-semibold rounded-xl flex items-center gap-2 cursor-pointer active:scale-[0.98] transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Загрузить первое фото</span>

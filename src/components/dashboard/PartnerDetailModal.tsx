@@ -114,9 +114,24 @@ export const PartnerDetailModal: React.FC<PartnerDetailModalProps> = ({
 
   const formattedDaysTogether = formatDaysTogetherDetailed(coupleStartDate);
 
+  const flatTierBadge =
+    partnerBatteryTier?.tier === 'emerald'
+      ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border-[var(--sage-border)]'
+      : partnerBatteryTier?.tier === 'amber'
+      ? 'bg-[var(--taupe-tint)] text-[var(--taupe)] border-[var(--taupe-border)]'
+      : 'bg-[var(--surface-blush)] text-[var(--accent)] border-[var(--surface-blush-border)]';
+
+  const flatTierBar =
+    partnerBatteryTier?.tier === 'emerald'
+      ? 'bg-[var(--sage)]'
+      : partnerBatteryTier?.tier === 'amber'
+      ? 'bg-[var(--taupe)]'
+      : 'bg-[var(--accent)]';
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-fade-in">
-      <div className="w-full max-w-md bg-[var(--surface-solid)] border border-[var(--divider)] rounded-3xl p-5 shadow-2xl flex flex-col gap-4 relative animate-scale-up max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center sm:p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
+      <div className="w-full max-w-md bg-[var(--surface-solid)] border border-[var(--divider)] rounded-t-[28px] sm:rounded-3xl p-5 flex flex-col gap-4 relative animate-slideUp max-h-[90vh] overflow-y-auto pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))]">
+        <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden shrink-0" />
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-[var(--divider)]">
           <div className="flex items-center gap-3">
@@ -124,12 +139,12 @@ export const PartnerDetailModal: React.FC<PartnerDetailModalProps> = ({
               <ColoredAvatar avatar={safeOtherPartner.avatar || 'sparkles'} name={partnerName} size="md" />
               <span
                 className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full ring-2 ring-[var(--surface-solid)] ${
-                  partnerStatusInfo.isOnline ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'
+                  partnerStatusInfo.isOnline ? 'bg-[var(--sage)]' : 'bg-[var(--text-3)]'
                 }`}
               />
             </div>
             <div>
-              <h3 className="text-base font-bold text-[var(--text)] flex items-center gap-2">
+              <h3 className="text-base font-semibold text-[var(--text)] flex items-center gap-2">
                 <span>{partnerName}</span>
                 {safeOtherPartner.login && (
                   <span className="text-xs text-[var(--text-2)] font-normal">@{safeOtherPartner.login}</span>
@@ -138,30 +153,33 @@ export const PartnerDetailModal: React.FC<PartnerDetailModalProps> = ({
               <div className="text-xs text-[var(--text-2)] flex items-center gap-1.5 mt-0.5">
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    partnerStatusInfo.isOnline ? 'bg-emerald-500' : 'bg-slate-400'
+                    partnerStatusInfo.isOnline ? 'bg-[var(--sage)]' : 'bg-[var(--text-3)]'
                   }`}
                 />
-                <span>{partnerStatusInfo.statusText}</span>
+                <span className={partnerStatusInfo.isOnline ? 'text-[var(--sage-text)] font-medium' : ''}>
+                  {partnerStatusInfo.statusText}
+                </span>
               </div>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
+            aria-label="Закрыть"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center active:scale-95 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Relationship Duration */}
-        <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] flex items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[var(--stone-tint)] border border-[var(--stone-border)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center shrink-0">
               <CalendarHeart className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-bold text-[var(--text)] truncate">
+              <div className="text-xs font-semibold text-[var(--text)] truncate">
                 {formattedDaysTogether || 'Дата начала отношений'}
               </div>
               <div className="text-[11px] text-[var(--text-2)] truncate">
@@ -178,7 +196,7 @@ export const PartnerDetailModal: React.FC<PartnerDetailModalProps> = ({
                 onClose();
                 onSetStartDate();
               }}
-              className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-solid)] hover:bg-[var(--surface-3)] border border-[var(--divider)] text-[11px] font-semibold text-[var(--accent)] transition-all cursor-pointer shrink-0"
+              className="px-3 py-2 min-h-[36px] rounded-lg bg-[var(--surface-solid)] hover:bg-[var(--surface-hover)] border border-[var(--divider)] text-[11px] font-semibold text-[var(--accent)] transition-colors cursor-pointer shrink-0"
             >
               {coupleStartDate ? 'Изменить' : 'Указать'}
             </button>
@@ -187,25 +205,25 @@ export const PartnerDetailModal: React.FC<PartnerDetailModalProps> = ({
 
         {/* Батарейка энергии и режим заботы */}
         {partnerBatteryTier && partnerEnergy !== undefined && (
-          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-[var(--stone-tint)] border border-[var(--stone-border)] space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
                 <span className="text-base">{partnerBatteryTier.icon}</span>
-                <span className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
+                <span className="text-xs font-semibold text-[var(--text)] uppercase tracking-wider">
                   Батарейка энергии и заботы
                 </span>
               </div>
-              <div className={`px-2.5 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 ${partnerBatteryTier.badgeClass}`}>
-                <span>{partnerEnergy}%</span>
+              <div className={`px-2.5 py-1 rounded-full text-xs font-semibold border flex items-center gap-1.5 ${flatTierBadge}`}>
+                <span className="tabular-nums">{partnerEnergy}%</span>
                 <span className="opacity-70">•</span>
                 <span>{partnerBatteryTier.label}</span>
               </div>
             </div>
 
-            {/* Visual animated battery gauge bar */}
-            <div className="relative w-full h-3 rounded-full bg-[var(--surface-3)] overflow-hidden border border-[var(--divider)]/50">
+            {/* Visual battery gauge bar (100% flat) */}
+            <div className="relative w-full h-2.5 rounded-full bg-[var(--surface-3)] overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all duration-500 bg-gradient-to-r ${partnerBatteryTier.gradientClass}`}
+                className={`h-full rounded-full transition-all duration-500 ${flatTierBar}`}
                 style={{ width: `${partnerEnergy}%` }}
               />
             </div>
@@ -215,7 +233,7 @@ export const PartnerDetailModal: React.FC<PartnerDetailModalProps> = ({
               <div className="p-3 rounded-xl bg-[var(--surface-solid)] border border-[var(--divider)] flex items-start gap-2.5">
                 <span className="text-xl shrink-0 mt-0.5">{partnerCarePreset.icon}</span>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-[var(--text)]">
+                  <div className="text-xs font-semibold text-[var(--text)]">
                     Режим заботы: {partnerCarePreset.label}
                   </div>
                   <div className="text-[11px] text-[var(--text-2)] mt-0.5 leading-relaxed">
@@ -228,7 +246,7 @@ export const PartnerDetailModal: React.FC<PartnerDetailModalProps> = ({
             {/* Psychologist Care Advice & Quick Care Reaction Button */}
             {careSuggestion && (
               <div className="p-3 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] space-y-2.5">
-                <div className="text-[11px] font-bold text-[var(--accent)] flex items-center gap-1.5">
+                <div className="text-[11px] font-semibold text-[var(--accent)] flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Совет психолога: {careSuggestion.headline}</span>
                 </div>
@@ -247,7 +265,7 @@ export const PartnerDetailModal: React.FC<PartnerDetailModalProps> = ({
                         : `Полон драйва вместе с тобой! 🚀 «${careSuggestion.headline}»`;
                     onSendSpecificTap('care', actionText, careSuggestion.actionLabel);
                   }}
-                  className="w-full py-2.5 px-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-bold flex items-center justify-center gap-2 transition-all active:scale-98 shadow-xs cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors active:scale-[0.98] cursor-pointer"
                 >
                   <span>{careSuggestion.actionIcon}</span>
                   <span>{careSuggestion.actionLabel}</span>
@@ -386,7 +404,7 @@ export const PartnerDetailModal: React.FC<PartnerDetailModalProps> = ({
               onClose();
               onOpenChat();
             }}
-            className="flex-1 py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
+            className="flex-1 min-h-[44px] py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Написать в чат</span>
@@ -394,7 +412,7 @@ export const PartnerDetailModal: React.FC<PartnerDetailModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--text-2)] font-semibold text-sm transition-all active:scale-98 cursor-pointer"
+            className="px-4 min-h-[44px] py-3 rounded-xl bg-[var(--stone-tint)] hover:bg-[var(--surface-hover)] text-[var(--text-2)] font-semibold text-sm transition-colors active:scale-[0.98] cursor-pointer"
           >
             Закрыть
           </button>

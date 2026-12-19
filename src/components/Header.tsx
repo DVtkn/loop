@@ -49,13 +49,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAchievements, onOpenSettin
                   type="button"
                   id="header-xp-pill-btn"
                   onClick={onOpenAchievements}
-                  className="h-9 px-2.5 rounded-full bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] flex items-center gap-1.5 whitespace-nowrap active:scale-95 transition-colors cursor-pointer"
+                  className="h-9 px-3 rounded-full bg-[var(--burgundy-tint)] border border-[var(--burgundy-border)] hover:opacity-90 flex items-center gap-1.5 whitespace-nowrap active:scale-95 transition-opacity cursor-pointer"
                   title={`Уровень ${coupleLevelInfo.level}: ${coupleLevelInfo.levelName} · ${coupleXP} XP`}
                   aria-label={`Достижения: уровень ${coupleLevelInfo.level}, ${coupleXP} XP`}
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[var(--accent)] stroke-[1.75] shrink-0" />
                   <span className="text-[12px] font-semibold text-[var(--text)] tabular-nums">
-                    {coupleXP}
+                    {coupleXP} XP
                   </span>
                 </button>
               )}

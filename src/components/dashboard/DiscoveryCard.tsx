@@ -105,11 +105,11 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ onAction }) => {
         triggerHaptic('selection');
         onAction(feature.action);
       }}
-      className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none"
+      className="p-4 sm:p-5 rounded-[20px] bg-[var(--taupe-tint)] border border-[var(--taupe-border)] flex flex-col justify-between gap-3.5 transition-colors cursor-pointer group select-none"
     >
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[12px] font-medium text-[var(--text-3)]">
+          <span className="text-[12px] font-semibold text-[var(--taupe)]">
             {feature.badge}
           </span>
 
@@ -118,18 +118,18 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ onAction }) => {
             onClick={handleNext}
             title="Показать другую функцию"
             aria-label="Показать другую функцию"
-            className="w-9 h-9 rounded-full bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--divider)] flex items-center justify-center text-[var(--text-2)] hover:text-[var(--text)] transition-colors cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-full bg-[var(--surface-solid)] hover:bg-[var(--surface-hover)] border border-[var(--taupe-border)] flex items-center justify-center text-[var(--taupe)] hover:text-[var(--text)] transition-colors active:scale-[0.96] cursor-pointer shrink-0"
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
         </div>
 
         <div className="flex items-start gap-3">
-          <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${feature.iconBg}`}>
+          <div className="w-10 h-10 rounded-2xl bg-[var(--surface-solid)] border border-[var(--taupe-border)] text-[var(--taupe)] flex items-center justify-center shrink-0">
             <Icon className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-sm sm:text-base font-bold text-[var(--text)] leading-snug">
+            <h3 className="text-sm sm:text-base font-semibold text-[var(--text)] leading-snug">
               {feature.title}
             </h3>
             <p className="text-xs text-[var(--text-2)] leading-relaxed mt-1">
@@ -139,13 +139,13 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ onAction }) => {
         </div>
       </div>
 
-      <div className="pt-2 border-t border-[var(--divider)] flex items-center justify-between text-xs">
-        <span className="font-semibold flex items-center gap-1 text-[var(--accent)]">
-          {feature.cta}
-        </span>
-        <span className="w-7 h-7 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-[var(--text-2)] group-hover:translate-x-0.5 transition-transform">
-          <ChevronRight className="w-4 h-4" />
-        </span>
+      <div className="pt-0.5">
+        <div className="w-full min-h-[44px] py-2.5 px-4 rounded-[14px] bg-[var(--surface-solid)] group-hover:bg-[var(--surface-hover)] border border-[var(--taupe-border)] flex items-center justify-between text-[13px] transition-colors active:scale-[0.98]">
+          <span className="font-semibold text-[var(--text)]">
+            {feature.cta}
+          </span>
+          <ChevronRight className="w-4 h-4 text-[var(--taupe)] group-hover:translate-x-0.5 transition-transform" />
+        </div>
       </div>
     </section>
   );

@@ -50,10 +50,10 @@ const QUICK_ACTIONS: Array<{
   xp: string;
   color: string;
 }> = [
-  { type: 'feed', emoji: '🍓', label: 'Кормить', xp: '+15', color: 'text-[#FF4B55]' },
-  { type: 'play', emoji: '🎾', label: 'Играть', xp: '+20', color: 'text-[#16A34A]' },
-  { type: 'wash', emoji: '🧼', label: 'Помыть', xp: '+15', color: 'text-[#0284C7]' },
-  { type: 'sleep', emoji: '💤', label: 'Спать', xp: '+25', color: 'text-[#6366F1]' },
+  { type: 'feed', emoji: '🍓', label: 'Кормить', xp: '+15', color: 'text-[#C81D3A]' },
+  { type: 'play', emoji: '🎾', label: 'Играть', xp: '+20', color: 'text-[#7C5C68]' },
+  { type: 'wash', emoji: '🧼', label: 'Помыть', xp: '+15', color: 'text-[#2F5D50]' },
+  { type: 'sleep', emoji: '💤', label: 'Спать', xp: '+25', color: 'text-[#5A6577]' },
 ];
 
 export const LoopConsole: React.FC<LoopConsoleProps> = ({
@@ -404,12 +404,12 @@ export const LoopConsole: React.FC<LoopConsoleProps> = ({
 
         {/* Recessed LCD Screen */}
         <div
-          className={`w-full flex-1 rounded-[24px] border-[3px] border-[#16192E] p-2.5 flex flex-col justify-between overflow-hidden shadow-[inset_0_4px_14px_rgba(0,0,0,0.85)] relative box-border mb-2.5 transition-colors duration-500 ${
+          className={`w-full flex-1 rounded-[24px] border-[3px] border-[#16192E] p-2.5 flex flex-col justify-between overflow-hidden relative box-border mb-2.5 transition-colors duration-500 ${
             step === 'bios'
-              ? 'bg-[#0b1510] text-[#34D399]'
+              ? 'bg-[#09090B] text-[#5EA693]'
               : isNightOrSleepy && step === 'game'
-              ? 'bg-[#0B132B] text-[#38E5FF]'
-              : 'bg-[#EEF8E8] text-[#111C2D]'
+              ? 'bg-[#0D1418] text-[#8AD1BE]'
+              : 'bg-[#EBF4F0] text-[#14151A]'
           }`}
         >
           <div

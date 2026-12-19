@@ -19,22 +19,23 @@ export const AchievementsModal: React.FC<AchievementsModalProps> = ({
   const unlockedCount = safeAchievements.filter((a) => a.unlocked).length;
 
   return (
-    <ModalPortal isOpen={isOpen} onClose={onClose}>
+    <ModalPortal isOpen={isOpen} onClose={onClose} className="flex items-end sm:items-center justify-center p-0 sm:p-4">
       <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 24 }}
         transition={{ duration: 0.2 }}
-        className="bg-[var(--surface)] rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-[var(--divider)] space-y-4 max-h-[85vh] flex flex-col"
+        className="bg-[var(--surface-solid)] rounded-t-[28px] sm:rounded-3xl max-w-lg w-full p-5 sm:p-6 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] border border-[var(--divider)] space-y-4 max-h-[85vh] flex flex-col"
       >
+        <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden shrink-0" />
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[var(--divider)] pb-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-[var(--surface-2)] text-amber-500 border border-[var(--divider)] flex items-center justify-center shadow-xs shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[var(--burgundy-tint)] text-[var(--burgundy)] dark:text-[var(--coral)] border border-[var(--burgundy-border)] flex items-center justify-center shrink-0">
               <Award className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-extrabold text-[var(--text)] text-base truncate">
+              <h3 className="font-semibold text-[var(--text)] text-base truncate">
                 Достижения пары ({unlockedCount} из {safeAchievements.length})
               </h3>
               <p className="text-xs text-[var(--text-2)] truncate">
@@ -47,7 +48,7 @@ export const AchievementsModal: React.FC<AchievementsModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Закрыть достижения"
-            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--text-2)] hover:text-[var(--text)] rounded-full hover:bg-[var(--surface-2)] transition-colors cursor-pointer shrink-0"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--text-2)] hover:text-[var(--text)] rounded-full bg-[var(--stone-tint)] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -63,22 +64,22 @@ export const AchievementsModal: React.FC<AchievementsModalProps> = ({
             safeAchievements.map((ach) => (
               <div
                 key={ach.id}
-                className={`p-3.5 rounded-2xl border flex items-center gap-3.5 transition-all ${
+                className={`p-3.5 rounded-2xl border flex items-center gap-3.5 transition-colors ${
                   ach.unlocked
-                    ? 'bg-[var(--surface-2)] border-[var(--accent)]/40 shadow-xs'
-                    : 'bg-[var(--surface)] border-[var(--divider)] opacity-60'
+                    ? 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)]'
+                    : 'bg-[var(--surface-solid)] border-[var(--divider)] opacity-65'
                 }`}
               >
                 <div
                   className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
                     ach.unlocked
-                      ? 'bg-amber-500/10 border border-amber-500/20 shadow-xs'
-                      : 'bg-[var(--surface-2)] text-[var(--text-2)]'
+                      ? 'bg-[var(--surface-solid)] border border-[var(--surface-blush-border)]'
+                      : 'bg-[var(--stone-tint)] text-[var(--text-2)]'
                   }`}
                 >
                   <ColoredIcon
                     name={ach.icon}
-                    color={ach.unlocked ? 'gold' : 'slate'}
+                    color={ach.unlocked ? 'rose' : 'slate'}
                     size="md"
                     className={ach.unlocked ? '' : 'opacity-40'}
                   />
@@ -86,16 +87,16 @@ export const AchievementsModal: React.FC<AchievementsModalProps> = ({
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 mb-0.5">
-                    <h4 className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">
+                    <h4 className="text-xs sm:text-sm font-semibold text-[var(--text)] truncate">
                       {ach.title}
                     </h4>
                     {ach.unlocked ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-full shrink-0">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--sage-text)] bg-[var(--sage-tint)] border border-[var(--sage-border)] px-2 py-0.5 rounded-full shrink-0">
                         <CheckCircle2 className="w-3 h-3" />
                         Разблокировано
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--text-2)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full shrink-0">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--stone)] bg-[var(--stone-tint)] border border-[var(--stone-border)] px-2 py-0.5 rounded-full shrink-0">
                         <Lock className="w-3 h-3" />
                         Закрыто
                       </span>

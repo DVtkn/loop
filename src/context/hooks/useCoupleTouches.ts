@@ -154,45 +154,45 @@ export function useCoupleTouches({
     let defaultTitle = `${senderName} обратил(а) на вас внимание`;
     let defaultSubtitle = 'Быстрое внимание';
     let defaultIcon = 'heart';
-    let defaultIconBg = 'bg-rose-500/10';
-    let defaultIconColor = 'text-rose-500';
+    let defaultIconBg = 'bg-[var(--surface-blush)]';
+    let defaultIconColor = 'text-[var(--accent)]';
 
     if (actionType === 'hug') {
       defaultTitle = `${senderName} обнял(а) вас`;
       defaultSubtitle = 'Крепкое и тёплое объятие ❤️';
       defaultIcon = 'heart';
-      defaultIconBg = 'bg-rose-500/15';
-      defaultIconColor = 'text-rose-500';
+      defaultIconBg = 'bg-[var(--surface-blush)]';
+      defaultIconColor = 'text-[var(--accent)]';
     } else if (actionType === 'thinking') {
       defaultTitle = `${senderName} думает о вас`;
       defaultSubtitle = 'Нежный знак заботы ✨';
       defaultIcon = 'sparkles';
-      defaultIconBg = 'bg-amber-500/15';
-      defaultIconColor = 'text-amber-500';
+      defaultIconBg = 'bg-[var(--taupe-tint)]';
+      defaultIconColor = 'text-[var(--taupe)]';
     } else if (actionType === 'miss') {
       defaultTitle = `${senderName} скучает по вам`;
       defaultSubtitle = 'Очень скучает прямо сейчас 💌';
       defaultIcon = 'heart';
-      defaultIconBg = 'bg-pink-500/15';
-      defaultIconColor = 'text-pink-500';
+      defaultIconBg = 'bg-[var(--surface-blush)]';
+      defaultIconColor = 'text-[var(--coral)]';
     } else if (actionType === 'kiss') {
       defaultTitle = `${senderName} отправил(а) нежный поцелуй`;
       defaultSubtitle = 'Нежный поцелуй 💋';
       defaultIcon = 'flame';
-      defaultIconBg = 'bg-red-500/15';
-      defaultIconColor = 'text-red-500';
+      defaultIconBg = 'bg-[var(--surface-blush)]';
+      defaultIconColor = 'text-[var(--accent)]';
     } else if (actionType === 'appreciated' || actionType === 'grateful') {
       defaultTitle = `${senderName} благодарит вас`;
       defaultSubtitle = 'За вашу любовь и заботу 🌿';
       defaultIcon = 'thumbs-up';
-      defaultIconBg = 'bg-emerald-500/15';
-      defaultIconColor = 'text-emerald-500';
+      defaultIconBg = 'bg-[var(--sage-tint)]';
+      defaultIconColor = 'text-[var(--sage-text)]';
     } else if (actionType === 'support') {
       defaultTitle = `${senderName} нуждается в поддержке`;
       defaultSubtitle = 'Тёплое дружеское плечо 🫂';
       defaultIcon = 'lifebuoy';
-      defaultIconBg = 'bg-indigo-500/15';
-      defaultIconColor = 'text-indigo-500';
+      defaultIconBg = 'bg-[var(--burgundy-tint)]';
+      defaultIconColor = 'text-[var(--burgundy)]';
     }
 
     const finalTitle = options?.title || defaultTitle;

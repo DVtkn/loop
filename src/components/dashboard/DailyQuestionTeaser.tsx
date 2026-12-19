@@ -80,27 +80,27 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
       <section
         id="block-daily-question"
         onClick={handleOpen}
-        className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none"
+        className="p-4 sm:p-5 rounded-[20px] bg-[var(--stone-tint)] border border-[var(--stone-border)] flex flex-col justify-between gap-3.5 transition-colors cursor-pointer group select-none"
       >
         {/* Card Header Meta */}
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[12px] font-medium text-[var(--text-3)]">
+          <span className="text-[12px] font-semibold text-[var(--text-2)]">
             Вопрос дня
           </span>
 
           {bothAnswered ? (
-            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#16A34A] dark:text-[#4CC38A]">
-              <Unlock className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--sage-text)]">
+              <Unlock className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>Оба ответили</span>
             </span>
           ) : hasMyAnswer ? (
             <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--text-2)]">
-              <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
+              <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>Вы ответили</span>
             </span>
           ) : hasPartnerAnswer ? (
-            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)]">
-              <Lock className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--accent)]">
+              <Lock className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               <span>{partnerName} ответил(а)</span>
             </span>
           ) : (
@@ -113,26 +113,26 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
 
         {/* Question Text */}
         <div className="space-y-2">
-          <p className="text-base sm:text-lg font-bold text-[var(--text)] tracking-tight leading-snug">
+          <p className="text-base sm:text-lg font-semibold text-[var(--text)] tracking-tight leading-snug">
             «{currentDailyQuestion}»
           </p>
 
           {bothAnswered ? (
-            <div className="flex items-center gap-2 text-xs font-medium text-violet-700 dark:text-violet-300 bg-violet-500/10 p-3 rounded-2xl">
+            <div className="flex items-center gap-2 text-xs font-medium text-[var(--sage-text)] bg-[var(--sage-tint)] border border-[var(--sage-border)] p-3 rounded-2xl">
               <Unlock className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Ответы открыты — нажмите, чтобы прочитать и обсудить.</span>
             </div>
           ) : hasMyAnswer ? (
-            <div className="text-xs text-[var(--text-2)] bg-[var(--surface-2)] p-3 rounded-2xl space-y-1">
+            <div className="text-xs text-[var(--text-2)] bg-[var(--surface-solid)] border border-[var(--divider)] p-3 rounded-2xl space-y-1">
               <div className="line-clamp-1 italic font-medium">Ваш ответ: «{questionAnswer}»</div>
               <div className="text-[11px] text-[var(--text-3)] flex items-center gap-1.5 font-medium">
-                <Clock className="w-3 h-3 text-amber-500" aria-hidden="true" />
+                <Clock className="w-3 h-3 text-[var(--coral)]" aria-hidden="true" />
                 <span>Ждём ответ {partnerName}, чтобы открыть оба</span>
               </div>
             </div>
           ) : hasPartnerAnswer ? (
             <div className="p-3 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
                 <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Ответ {partnerName} ждёт вас</span>
               </div>
@@ -147,11 +147,11 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
           )}
         </div>
 
-        {/* Bottom CTA Button */}
+        {/* Bottom CTA Button — Flat Deep Burgundy Secondary Accent */}
         <div className="pt-0.5">
-          <div className="w-full py-2.5 px-4 rounded-2xl bg-[var(--surface-2)] group-hover:bg-[var(--accent)] text-[var(--text)] group-hover:text-white font-semibold text-xs sm:text-sm flex items-center justify-between transition-colors">
+          <div className="w-full py-3 px-4 rounded-[14px] bg-[var(--burgundy)] group-hover:bg-[var(--burgundy-hover)] text-white font-semibold text-xs sm:text-sm flex items-center justify-between transition-colors">
             <span className="flex items-center gap-2">
-              <Heart className="w-4 h-4 text-[var(--accent)] group-hover:text-white transition-colors" />
+              <Heart className="w-4 h-4 text-white/90" />
               <span>
                 {bothAnswered
                   ? 'Посмотреть ответы пары'
@@ -162,7 +162,7 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
                   : 'Ответить и открыть секрет'}
               </span>
             </span>
-            <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+            <ChevronRight className="w-4 h-4 text-white/80 group-hover:translate-x-0.5 transition-transform" />
           </div>
         </div>
       </section>
@@ -172,16 +172,16 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
         <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center">
           <div onClick={handleClose} className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-fadeIn" />
 
-          <div className="relative z-10 w-full max-w-lg bg-[var(--surface-solid)] rounded-t-[32px] sm:rounded-3xl p-5 sm:p-6 border border-[var(--divider)] shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] animate-slideUp">
+          <div className="relative z-10 w-full max-w-lg bg-[var(--surface-solid)] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-6 border border-[var(--divider)] space-y-4 max-h-[90vh] overflow-y-auto pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] animate-slideUp">
             <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden mb-1 shrink-0" />
 
             <div className="flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-2xl bg-[var(--surface-blush)] text-[var(--accent)] border border-[var(--surface-blush-border)] flex items-center justify-center">
                   <Quote className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-[var(--text)] leading-tight">Вопрос дня</h3>
+                  <h3 className="text-base sm:text-lg font-semibold text-[var(--text)] leading-tight">Вопрос дня</h3>
                   <p className="text-xs text-[var(--text-2)]">Для душевного сближения и диалога</p>
                 </div>
               </div>
@@ -190,15 +190,15 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
                 aria-label="Закрыть окно вопроса дня"
                 type="button"
                 onClick={handleClose}
-                className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center active:scale-95 transition-all shrink-0 cursor-pointer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center active:scale-95 transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Question Text Box */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)]">
-              <div className="text-[11px] font-bold text-[var(--accent)] mb-1.5 flex items-center gap-1.5">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[var(--stone-tint)] border border-[var(--stone-border)]">
+              <div className="text-[11px] font-semibold text-[var(--accent)] mb-1.5 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Сегодняшний вопрос</span>
               </div>
@@ -209,11 +209,11 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
 
             {/* PARTNER ANSWER TEASER (IF PARTNER ANSWERED BUT I HAVEN'T) */}
             {!hasMyAnswer && hasPartnerAnswer && (
-              <div className="p-4 rounded-2xl bg-[#FFE8EE] dark:bg-[#241320] border border-rose-300/75 dark:border-rose-500/30 text-center space-y-2">
-                <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center mx-auto">
-                  <Lock className="w-5 h-5 animate-bounce" />
+              <div className="p-4 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-center space-y-2">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center mx-auto">
+                  <Lock className="w-5 h-5" />
                 </div>
-                <div className="text-sm font-bold text-[var(--text)]">
+                <div className="text-sm font-semibold text-[var(--text)]">
                   {partnerName} уже поделился(лась) ответом!
                 </div>
                 <p className="text-xs text-[var(--text-2)] max-w-xs mx-auto">
@@ -227,9 +227,9 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
               <div className="space-y-4">
                 
                 {/* 1. My Answer */}
-                <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5">
+                <div className="p-4 rounded-2xl bg-[var(--sage-tint)] border border-[var(--sage-border)] space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-[var(--sage-text)] flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Ваш ответ:</span>
                     </span>
@@ -239,7 +239,7 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
                         setUserQuestionAnswer(questionAnswer || '');
                         setIsEditingQuestionAnswer(true);
                       }}
-                      className="text-xs text-[var(--text-3)] hover:text-[var(--text)] font-semibold flex items-center gap-1 cursor-pointer"
+                      className="text-xs text-[var(--text-2)] hover:text-[var(--text)] font-semibold flex items-center gap-1 cursor-pointer"
                     >
                       <Pencil className="w-3 h-3" />
                       <span>Изменить</span>
@@ -252,14 +252,14 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
 
                 {/* 2. Partner Answer (Unlocked vs Pending) */}
                 {bothAnswered ? (
-                  <div className="p-4 rounded-2xl bg-purple-500/5 border border-purple-500/20 space-y-2.5">
+                  <div className="p-4 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
-                        <Heart className="w-4 h-4 fill-purple-500/20" />
+                      <span className="text-xs font-semibold text-[var(--accent)] flex items-center gap-1.5">
+                        <Heart className="w-4 h-4 fill-current" />
                         <span>Ответ {partnerName}:</span>
                       </span>
-                      <span className="text-[11px] font-semibold text-purple-500 bg-purple-500/10 px-2 py-0.5 rounded-full">
-                        Раскрыто 🎉
+                      <span className="text-[11px] font-semibold text-[var(--sage-text)] bg-[var(--sage-tint)] border border-[var(--sage-border)] px-2 py-0.5 rounded-full">
+                        Раскрыто
                       </span>
                     </div>
                     <p className="text-sm font-medium text-[var(--text)] leading-relaxed">
@@ -267,7 +267,7 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
                     </p>
 
                     {/* Quick Reactions Bar */}
-                    <div className="pt-2 border-t border-purple-500/15 flex items-center justify-between gap-2">
+                    <div className="pt-2 border-t border-[var(--surface-blush-border)] flex items-center justify-between gap-2">
                       <span className="text-[11px] font-medium text-[var(--text-3)]">
                         Реакция:
                       </span>
@@ -277,10 +277,10 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
                             key={emoji}
                             type="button"
                             onClick={() => handleEmojiClick(emoji)}
-                            className={`w-8 h-8 rounded-full flex items-center justify-center text-sm transition-transform active:scale-125 cursor-pointer ${
+                            className={`w-9 h-9 rounded-full flex items-center justify-center text-sm transition-transform active:scale-110 cursor-pointer ${
                               selectedEmoji === emoji
-                                ? 'bg-purple-500/20 scale-110 shadow-xs'
-                                : 'hover:bg-[var(--surface-3)]'
+                                ? 'bg-[var(--surface-solid)] border border-[var(--accent)] scale-105'
+                                : 'hover:bg-[var(--surface-solid)]'
                             }`}
                           >
                             {emoji}
@@ -290,12 +290,12 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
                     </div>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+                  <div className="p-4 rounded-2xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-[var(--surface-solid)] border border-[var(--taupe-border)] text-[var(--taupe)] flex items-center justify-center shrink-0">
                       <Clock className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-[var(--text)]">
+                      <div className="text-xs font-semibold text-[var(--text)]">
                         Ожидаем ответ от {partnerName}
                       </div>
                       <div className="text-[11px] text-[var(--text-2)] mt-0.5">
@@ -308,7 +308,7 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="w-full py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm shadow-md transition-all active:scale-98 cursor-pointer"
+                  className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-colors active:scale-[0.98] cursor-pointer"
                 >
                   Закрыть
                 </button>
@@ -321,14 +321,14 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
                   placeholder="Напишите искренний ответ для вашего партнёра..."
                   rows={4}
                   autoFocus
-                  className="w-full p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] text-sm text-[var(--text)] placeholder:text-[var(--text-3)] focus:outline-none focus:border-[var(--accent)] resize-none"
+                  className="w-full p-4 rounded-2xl bg-[var(--stone-tint)] border border-[var(--stone-border)] text-sm text-[var(--text)] placeholder:text-[var(--text-3)] focus:outline-none focus:border-[var(--accent)] resize-none"
                 />
                 <div className="flex gap-2 pt-1 border-t border-[var(--divider)]">
                   {hasMyAnswer && (
                     <button
                       type="button"
                       onClick={() => setIsEditingQuestionAnswer(false)}
-                      className="px-4 py-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--text-2)] font-semibold text-sm transition-all active:scale-98 cursor-pointer"
+                      className="px-4 min-h-[44px] py-3 rounded-xl bg-[var(--stone-tint)] hover:bg-[var(--surface-hover)] text-[var(--text-2)] font-semibold text-sm transition-colors active:scale-[0.98] cursor-pointer"
                     >
                       Отмена
                     </button>
@@ -336,7 +336,7 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
                   <button
                     type="submit"
                     disabled={!userQuestionAnswer.trim()}
-                    className="flex-1 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm shadow-md disabled:opacity-50 transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
+                    className="flex-1 min-h-[44px] py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm disabled:opacity-50 transition-colors flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer"
                   >
                     <Heart className="w-4 h-4 fill-white" />
                     <span>Поделиться с партнёром</span>

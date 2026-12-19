@@ -50,10 +50,10 @@ export const RadarChartCanvas: React.FC<RadarChartCanvasProps> = ({
             <Radar
               name={p1Label}
               dataKey="partner1"
-              stroke="var(--text-2)"
+              stroke="#4D7C6F"
               strokeWidth={2}
-              fill="var(--text-2)"
-              fillOpacity={viewMode === 'partner1' ? 0.35 : 0.15}
+              fill="#4D7C6F"
+              fillOpacity={viewMode === 'partner1' ? 0.35 : 0.18}
               isAnimationActive={true}
             />
           )}
@@ -62,10 +62,10 @@ export const RadarChartCanvas: React.FC<RadarChartCanvasProps> = ({
             <Radar
               name={p2Label}
               dataKey="partner2"
-              stroke="var(--accent)"
+              stroke="#C81D3A"
               strokeWidth={2.5}
-              fill="var(--accent)"
-              fillOpacity={viewMode === 'partner2' ? 0.45 : 0.25}
+              fill="#F26B7A"
+              fillOpacity={viewMode === 'partner2' ? 0.4 : 0.25}
               isAnimationActive={true}
             />
           )}

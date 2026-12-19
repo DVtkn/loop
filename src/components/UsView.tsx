@@ -173,11 +173,11 @@ export const UsView: React.FC = () => {
           <div className="space-y-4 sm:space-y-5">
             
             {/* 1. Core Editorial Hero: Days together & Couple presence */}
-            <div className="p-5 sm:p-6 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] space-y-5">
+            <div className="p-5 sm:p-6 rounded-[20px] bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] space-y-5">
 
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="text-[12px] text-[var(--text-3)] font-medium">
+                  <div className="text-[12px] text-[var(--accent)] font-semibold">
                     Паспорт пары
                   </div>
                   <h1 className="text-2xl sm:text-[28px] font-semibold text-[var(--text)]">
@@ -186,31 +186,33 @@ export const UsView: React.FC = () => {
                   <p className="text-[13px] text-[var(--text-2)] font-normal flex items-center gap-1.5">
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
-                        isPaired ? 'bg-[#16A34A] dark:bg-[#4CC38A]' : 'bg-[var(--text-3)]'
+                        isPaired ? 'bg-[var(--sage)]' : 'bg-[var(--text-3)]'
                       }`}
                     />
-                    <span>{isPaired ? 'Синхронизация активна' : 'Ожидаем подключения партнёра'}</span>
+                    <span className={isPaired ? 'text-[var(--sage-text)] font-medium' : ''}>
+                      {isPaired ? 'Синхронизация активна' : 'Ожидаем подключения партнёра'}
+                    </span>
                   </p>
                 </div>
 
-                {/* Overlapping Portraits with Glowing Ring & Heart Bridge */}
+                {/* Overlapping Portraits with Heart Bridge */}
                 <div className="relative flex items-center shrink-0">
                   <div className="flex items-center -space-x-3">
-                    <div className="w-14 h-14 rounded-full ring-3 ring-[var(--surface-solid)] overflow-hidden bg-[var(--surface-2)] flex items-center justify-center shadow-xs">
-                      <ColoredAvatar avatar={currentPartner.avatar || 'sparkles'} name={currentPartner.name} size="md" />
+                    <div className="w-14 h-14 rounded-full ring-3 ring-[var(--surface-blush)] overflow-hidden bg-[var(--surface-solid)] flex items-center justify-center">
+                      <ColoredAvatar avatar={currentPartner.avatar || 'sparkles'} name={currentPartner.name} size="lg" className="w-full h-full rounded-full border-0" />
                     </div>
-                    <div className="w-14 h-14 rounded-full ring-3 ring-[var(--surface-solid)] overflow-hidden bg-[var(--surface-2)] flex items-center justify-center shadow-xs">
-                      <ColoredAvatar avatar={otherPartner.avatar || 'heart'} name={otherPartner.name} size="md" />
+                    <div className="w-14 h-14 rounded-full ring-3 ring-[var(--surface-blush)] overflow-hidden bg-[var(--surface-solid)] flex items-center justify-center">
+                      <ColoredAvatar avatar={otherPartner.avatar || 'heart'} name={otherPartner.name} size="lg" className="w-full h-full rounded-full border-0" />
                     </div>
                   </div>
-                  <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[var(--accent)] flex items-center justify-center text-white ring-2 ring-[var(--surface-solid)] shadow-xs">
+                  <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[var(--accent)] flex items-center justify-center text-white ring-2 ring-[var(--surface-blush)]">
                     <Heart className="w-3 h-3 fill-white" />
                   </div>
                 </div>
               </div>
 
               {/* Dominant Metric (One Accent Figure) */}
-              <div className="pt-4 border-t border-[var(--divider)]">
+              <div className="pt-4 border-t border-[var(--surface-blush-border)]">
                 <div className="flex items-baseline gap-2.5">
                   <span className="text-4xl sm:text-5xl font-semibold text-[var(--accent)] tabular-nums leading-none">
                     {validDays}
@@ -224,7 +226,7 @@ export const UsView: React.FC = () => {
                     {displayTimeTogether}
                   </p>
                   {isPaired && nextMilestone && nextMilestone.left > 0 && (
-                    <span className="text-[12px] font-normal text-[var(--text-3)] tabular-nums">
+                    <span className="text-[12px] font-medium text-[var(--taupe)] bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] px-2.5 py-0.5 rounded-full tabular-nums">
                       До {nextMilestone.text}: {nextMilestone.left} дн.
                     </span>
                   )}
@@ -232,19 +234,19 @@ export const UsView: React.FC = () => {
               </div>
 
               {/* Secondary stats inline */}
-              <div className="flex items-center gap-4 text-[13px] text-[var(--text-2)] font-normal pt-3 border-t border-[var(--divider)] flex-wrap tabular-nums">
+              <div className="flex items-center gap-4 text-[13px] text-[var(--text-2)] font-normal pt-3 border-t border-[var(--surface-blush-border)] flex-wrap tabular-nums">
                 <span className="flex items-center gap-1.5">
-                  <Compass className="w-4 h-4 stroke-[1.5] text-[var(--text-3)]" />
+                  <Compass className="w-4 h-4 stroke-[1.5] text-[var(--taupe)]" />
                   <span><strong className="text-[var(--text)] font-medium">{testsCompleted}</strong> из {tests.length} тестов</span>
                 </span>
                 <span className="text-[var(--text-3)]">·</span>
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 stroke-[1.5] text-[var(--text-3)]" />
+                  <Calendar className="w-4 h-4 stroke-[1.5] text-[var(--taupe)]" />
                   <span><strong className="text-[var(--text)] font-medium">{totalDates}</strong> свиданий</span>
                 </span>
                 <span className="text-[var(--text-3)]">·</span>
                 <span className="flex items-center gap-1.5">
-                  <Camera className="w-4 h-4 stroke-[1.5] text-[var(--text-3)]" />
+                  <Camera className="w-4 h-4 stroke-[1.5] text-[var(--taupe)]" />
                   <span><strong className="text-[var(--text)] font-medium">{feedCount}</strong> воспоминаний</span>
                 </span>
               </div>
@@ -327,9 +329,9 @@ export const UsView: React.FC = () => {
                       triggerHaptic('selection');
                       setActiveTab('report');
                     }}
-                    className="text-[13px] font-medium text-[var(--text-2)] hover:text-[var(--text)] px-3 py-2 rounded-[10px] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
+                    className="min-h-[44px] px-3.5 py-2 rounded-[12px] bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white text-[13px] font-semibold active:scale-[0.98] transition-colors cursor-pointer"
                   >
-                    Аналитика союза
+                    Открыть отчёт
                   </button>
                   <button
                     type="button"
@@ -337,9 +339,9 @@ export const UsView: React.FC = () => {
                       triggerHaptic('selection');
                       setActiveTab('tests');
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-[var(--accent)] text-white text-[13px] font-medium hover:bg-[var(--accent-hover)] active:scale-[0.98] transition-colors cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] bg-[var(--accent)] text-white text-[13px] font-semibold hover:bg-[var(--accent-hover)] active:scale-[0.98] transition-colors cursor-pointer"
                   >
-                    <span>Исследовать</span>
+                    <span>Пройти тесты</span>
                     <ChevronRight className="w-4 h-4 stroke-[1.75]" />
                   </button>
                 </div>
@@ -495,18 +497,18 @@ export const UsView: React.FC = () => {
                       toggleChallenge(c.id);
                       triggerHaptic('success');
                     }}
-                    className={`p-4 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-3 active:scale-[0.99] ${
+                    className={`p-4 rounded-2xl border transition-colors cursor-pointer flex items-center justify-between gap-3 active:scale-[0.99] ${
                       myDone
-                        ? 'bg-[var(--surface-2)] border-[var(--divider)]'
-                        : 'bg-[var(--surface-solid)] border-[var(--divider)] hover:bg-[var(--surface-2)]/60'
+                        ? 'bg-[var(--sage-tint)] border-[var(--sage-border)]'
+                        : 'bg-[var(--surface-solid)] border-[var(--divider)] hover:bg-[var(--surface-hover)]'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                           myDone
-                            ? 'bg-[#16A34A] dark:bg-[#4CC38A] text-white dark:text-[#161513]'
-                            : 'bg-[var(--surface-2)] text-[var(--text-3)] border border-[var(--divider)]'
+                            ? 'bg-[var(--sage)] text-white'
+                            : 'bg-[var(--stone-tint)] text-[var(--stone)] border border-[var(--stone-border)]'
                         }`}
                       >
                         <CheckCircle2 className="w-4 h-4 stroke-[1.75]" />
@@ -515,7 +517,7 @@ export const UsView: React.FC = () => {
                         <div
                           className={`text-[14px] font-medium ${
                             myDone
-                              ? 'line-through text-[var(--text-3)]'
+                              ? 'line-through text-[var(--sage-text)]'
                               : 'text-[var(--text)]'
                           }`}
                         >
@@ -524,7 +526,7 @@ export const UsView: React.FC = () => {
                         <div className="text-[12px] text-[var(--text-3)] flex items-center gap-2 mt-0.5 flex-wrap">
                           <span>{c.description || 'Совместное задание'}</span>
                           {partnerDone && (
-                            <span className="text-[#16A34A] dark:text-[#4CC38A] font-medium">
+                            <span className="text-[var(--sage-text)] font-medium">
                               · {otherPartner.name || 'Партнёр'} выполнил(а)
                             </span>
                           )}
@@ -533,10 +535,10 @@ export const UsView: React.FC = () => {
                     </div>
 
                     <span
-                      className={`text-[12px] font-medium tabular-nums shrink-0 ${
+                      className={`text-[12px] font-semibold tabular-nums shrink-0 px-2.5 py-1 rounded-full ${
                         myDone
-                          ? 'text-[#16A34A] dark:text-[#4CC38A]'
-                          : 'text-[var(--text-3)]'
+                          ? 'bg-[var(--surface-solid)] text-[var(--sage-text)] border border-[var(--sage-border)]'
+                          : 'bg-[var(--surface-blush)] text-[var(--accent)] border border-[var(--surface-blush-border)]'
                       }`}
                     >
                       {myDone ? 'Готово' : '+50 XP'}

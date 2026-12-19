@@ -103,7 +103,7 @@ export const TestResultModal: React.FC<TestResultModalProps> = ({
                 title="Поделиться результатом"
               >
                 {copied ? (
-                  <Check className="w-4 h-4 text-emerald-500" />
+                  <Check className="w-4 h-4 text-[var(--sage-text)]" />
                 ) : (
                   <Share2 className="w-4 h-4" />
                 )}
@@ -124,8 +124,8 @@ export const TestResultModal: React.FC<TestResultModalProps> = ({
             {bothDone && comparison ? (
               <div className="space-y-6">
                 {/* Couple Synergy Banner */}
-                <div className="p-5 rounded-3xl bg-linear-to-br from-[var(--surface-blush)] to-[var(--surface)] border border-[var(--accent)]/30 space-y-3 shadow-sm text-center relative overflow-hidden">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[var(--accent)] text-white text-xs font-extrabold shadow-sm">
+                <div className="p-5 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] space-y-3 text-center relative overflow-hidden">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[var(--sage-tint)] border border-[var(--sage-border)] text-[var(--sage-text)] text-xs font-semibold">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>{comparison.synergyScore}% Общая синергия</span>
                   </div>
@@ -202,10 +202,10 @@ export const TestResultModal: React.FC<TestResultModalProps> = ({
                             {idx + 1}. {item.questionText}
                           </span>
                           <span
-                            className={`shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                            className={`shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
                               item.isExactMatch
-                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                                : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                                ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border-[var(--sage-border)]'
+                                : 'bg-[var(--taupe-tint)] text-[var(--taupe)] border-[var(--taupe-border)]'
                             }`}
                           >
                             {item.isExactMatch ? 'Совпадение' : 'Тандем'}
@@ -265,7 +265,7 @@ export const TestResultModal: React.FC<TestResultModalProps> = ({
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-400 font-medium">
+                <div className="p-4 rounded-2xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] text-xs text-[var(--taupe)] font-medium">
                   {other.name} пока не прошёл(ла) этот опросник. Как только он(а) ответит, здесь откроется полный сравнительный анализ ваших ответов.
                 </div>
               </div>

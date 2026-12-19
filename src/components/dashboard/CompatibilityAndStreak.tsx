@@ -111,34 +111,34 @@ export const CompatibilityAndStreak: React.FC<CompatibilityAndStreakProps> = ({
             className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-fadeIn"
           />
 
-          <div className="relative z-10 w-full max-w-md bg-[var(--surface-solid)] rounded-t-[32px] sm:rounded-3xl p-5 sm:p-6 border border-[var(--divider)] shadow-2xl space-y-4 animate-slideUp pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))]">
+          <div className="relative z-10 w-full max-w-md bg-[var(--surface-solid)] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-6 border border-[var(--divider)] space-y-4 animate-slideUp pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))]">
             <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden mb-1 shrink-0" />
 
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className={`w-10 h-10 rounded-2xl ${currentTier.bg} ${currentTier.color} flex items-center justify-center`}>
-                  <Flame className="w-5 h-5 fill-current" />
+                <div className="w-10 h-10 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center">
+                  <Flame className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[var(--text)]">Огонь союза (Стрик)</h3>
+                  <h3 className="text-base font-semibold text-[var(--text)]">Огонь союза (Стрик)</h3>
                   <p className="text-xs text-[var(--text-2)]">Дни непрерывной близости пары</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowStreakModal(false)}
-                className="w-8 h-8 rounded-full bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center cursor-pointer transition-colors"
+                className="w-11 h-11 rounded-full bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Streak Counter Hero */}
-            <div className="p-4 rounded-2xl bg-[#FFF4DC] dark:bg-[#261C12] border border-amber-300/75 dark:border-amber-500/30 text-center space-y-1">
-              <div className="text-3xl font-black text-[var(--text)] tracking-tight">
+            <div className="p-4 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-center space-y-1">
+              <div className="text-3xl font-semibold text-[var(--text)] tracking-tight tabular-nums">
                 {streakDaysCount} {formatRussianPlural(streakDaysCount, 'день', 'дня', 'дней')}
               </div>
-              <div className="text-xs font-bold text-amber-600 dark:text-amber-400">
+              <div className="text-xs font-semibold text-[var(--accent)]">
                 {currentTier.label}
               </div>
               <p className="text-xs text-[var(--text-2)] pt-1 max-w-xs mx-auto">
@@ -150,16 +150,16 @@ export const CompatibilityAndStreak: React.FC<CompatibilityAndStreakProps> = ({
 
             {/* Rules and Milestones */}
             <div className="space-y-2 text-xs">
-              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] flex items-center gap-3">
-                <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+              <div className="p-3 rounded-xl bg-[var(--sage-tint)] border border-[var(--sage-border)] flex items-center gap-3">
+                <ShieldCheck className="w-4 h-4 text-[var(--sage-text)] shrink-0" />
                 <span className="text-[var(--text-2)]">
-                  Стрик защищён, пока <strong>хотя бы один из вас</strong> совершает действие в Loop раз в 24 часа.
+                  Стрик защищён, пока <strong className="text-[var(--text)]">хотя бы один из вас</strong> совершает действие в Loop раз в 24 часа.
                 </span>
               </div>
-              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] flex items-center gap-3">
-                <Zap className="w-4 h-4 text-amber-500 shrink-0" />
+              <div className="p-3 rounded-xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] flex items-center gap-3">
+                <Zap className="w-4 h-4 text-[var(--taupe)] shrink-0" />
                 <span className="text-[var(--text-2)]">
-                  Каждый день стрика даёт бонусные <strong>+15 XP</strong> на развитие питомца и ранга союза.
+                  Каждый день стрика даёт бонусные <strong className="text-[var(--text)]">+15 XP</strong> на развитие питомца и ранга союза.
                 </span>
               </div>
             </div>
@@ -167,9 +167,9 @@ export const CompatibilityAndStreak: React.FC<CompatibilityAndStreakProps> = ({
             <button
               type="button"
               onClick={() => setShowStreakModal(false)}
-              className="w-full py-3 px-4 rounded-xl bg-[var(--accent)] text-white font-bold text-sm shadow-md transition-all active:scale-98 cursor-pointer"
+              className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-colors active:scale-[0.98] cursor-pointer"
             >
-              Понятно, сохраняем стрик! 🔥
+              Понятно, сохраняем стрик
             </button>
           </div>
         </div>

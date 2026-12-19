@@ -71,8 +71,8 @@ export const PairEventsFeed: React.FC<PairEventsFeedProps> = ({
               </div>
             </div>
           ) : questionAnswer ? (
-            <div className="flex items-start gap-3 p-3 rounded-[12px] bg-[var(--surface-2)]/70 border border-[var(--divider)]">
-              <div className="w-8 h-8 rounded-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <div className="flex items-start gap-3 p-3 rounded-[12px] bg-[var(--sage-tint)] border border-[var(--sage-border)]">
+              <div className="w-8 h-8 rounded-[10px] bg-[var(--surface-solid)] text-[var(--sage-text)] border border-[var(--sage-border)] flex items-center justify-center shrink-0 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1">
@@ -131,7 +131,7 @@ export const PairEventsFeed: React.FC<PairEventsFeedProps> = ({
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <h4 className="text-[14px] font-semibold text-[var(--text)] leading-tight">Ближайшее свидание</h4>
-                <span className="text-[11px] font-medium text-[var(--accent)] bg-[var(--surface-blush)] px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-semibold text-[var(--accent)] bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] px-2 py-0.5 rounded-full">
                   {upcomingDate.status === 'CONFIRMED' ? 'Подтверждено' : 'Запланировано'}
                 </span>
               </div>

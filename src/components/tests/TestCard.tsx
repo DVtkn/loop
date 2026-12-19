@@ -73,7 +73,13 @@ export const TestCard: React.FC<TestCardProps> = ({ test, onClick = () => {}, st
   return (
     <div
       onClick={onClick}
-      className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all cursor-pointer group space-y-3"
+      className={`p-4 sm:p-5 rounded-[20px] border transition-colors cursor-pointer group space-y-3 ${
+        activeStatus.state === 'PARTNER_READY'
+          ? 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)]'
+          : activeStatus.state === 'BOTH_DONE'
+          ? 'bg-[var(--sage-tint)]/60 border-[var(--sage-border)]'
+          : 'bg-[var(--surface-solid)] border-[var(--divider)] hover:bg-[var(--surface-hover)]/50'
+      }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1 min-w-0">
@@ -97,21 +103,21 @@ export const TestCard: React.FC<TestCardProps> = ({ test, onClick = () => {}, st
         {/* Status Badge */}
         <div className="shrink-0 text-right">
           {activeStatus.state === 'BOTH_DONE' ? (
-            <div className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[11px] font-medium flex items-center gap-1 border border-emerald-500/20">
+            <div className="px-2.5 py-1 rounded-full bg-[var(--sage-tint)] text-[var(--sage-text)] text-[11px] font-semibold flex items-center gap-1 border border-[var(--sage-border)]">
               <CheckCircle2 className="w-3.5 h-3.5 stroke-[2]" />
               <span>{activeStatus.label}</span>
             </div>
           ) : activeStatus.state === 'WAITING_PARTNER' ? (
-            <div className="px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--text-2)] text-[11px] font-medium border border-[var(--divider)]">
+            <div className="px-2.5 py-1 rounded-full bg-[var(--taupe-tint)] text-[var(--taupe)] text-[11px] font-semibold border border-[var(--taupe-border)]">
               {activeStatus.label}
             </div>
           ) : activeStatus.state === 'PARTNER_READY' ? (
-            <div className="px-2.5 py-1 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] text-[11px] font-semibold border border-[var(--surface-blush-border)] flex items-center gap-1.5">
+            <div className="px-2.5 py-1 rounded-full bg-[var(--surface-solid)] text-[var(--accent)] text-[11px] font-semibold border border-[var(--surface-blush-border)] flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
               <span>{activeStatus.label}</span>
             </div>
           ) : (
-            <div className="text-[11px] text-[var(--text-3)] font-medium bg-[var(--surface-2)] px-2.5 py-1 rounded-full">
+            <div className="text-[11px] text-[var(--stone)] font-medium bg-[var(--stone-tint)] border border-[var(--stone-border)] px-2.5 py-1 rounded-full">
               {activeStatus.label}
             </div>
           )}
@@ -122,7 +128,7 @@ export const TestCard: React.FC<TestCardProps> = ({ test, onClick = () => {}, st
         {meta.discoveryText}
       </p>
 
-      <div className="pt-2.5 border-t border-[var(--divider)] flex items-center justify-between text-[12px]">
+      <div className="pt-2.5 border-t border-[var(--divider)] flex items-center justify-between gap-2 text-[12px]">
         <span className="text-[var(--text-3)] font-normal">{activeStatus.sublabel}</span>
         <button
           type="button"
@@ -130,7 +136,13 @@ export const TestCard: React.FC<TestCardProps> = ({ test, onClick = () => {}, st
             e.stopPropagation();
             onClick();
           }}
-          className="font-medium text-[var(--accent)] hover:opacity-80 flex items-center gap-1 cursor-pointer"
+          className={`px-3.5 py-2 min-h-[36px] rounded-xl font-semibold flex items-center gap-1 cursor-pointer transition-colors active:scale-[0.98] ${
+            activeStatus.state === 'PARTNER_READY'
+              ? 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white'
+              : activeStatus.state === 'BOTH_DONE'
+              ? 'bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white'
+              : 'text-[var(--accent)] hover:bg-[var(--surface-blush)]'
+          }`}
         >
           <span>{activeStatus.actionText.replace(/\s*→\s*$/, '')}</span>
           <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" />

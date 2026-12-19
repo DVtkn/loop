@@ -285,18 +285,18 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: '100%', opacity: 0 }}
         transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-        className="relative w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] bg-[var(--surface)] border border-[var(--divider)] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden z-10"
+        className="relative w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] bg-[var(--surface-solid)] border border-[var(--divider)] rounded-t-[28px] sm:rounded-3xl flex flex-col overflow-hidden z-10 pb-[env(safe-area-inset-bottom,0px)]"
       >
-          <div className="w-12 h-1.5 bg-[var(--divider)] rounded-full mx-auto mt-3 shrink-0 sm:hidden" />
+          <div className="w-10 h-1 bg-[var(--divider)] rounded-full mx-auto mt-3 shrink-0 sm:hidden" />
 
           {/* Header */}
           <div className="px-5 pt-3 pb-3 sm:pt-5 sm:pb-4 border-b border-[var(--divider)] flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center shrink-0">
                 <Calendar className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-[var(--text)] leading-tight">
+                <h3 className="text-base sm:text-lg font-semibold text-[var(--text)] leading-tight">
                   Наши планы
                 </h3>
                 <p className="text-[11px] sm:text-xs text-[var(--text-2)]">
@@ -309,7 +309,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
               <button
                 type="button"
                 onClick={() => handleOpenAddForm()}
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white flex items-center justify-center transition-colors active:scale-[0.96] cursor-pointer"
                 title="Добавить событие"
                 aria-label="Добавить событие"
               >
@@ -319,7 +319,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
                 type="button"
                 onClick={onClose}
                 aria-label="Закрыть расписание"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -327,8 +327,8 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
           </div>
 
           {/* Segmented Control Tabs */}
-          <div className="px-5 pt-3 pb-2 shrink-0 bg-[var(--surface)]">
-            <div className="grid grid-cols-3 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)]">
+          <div className="px-5 pt-3 pb-2 shrink-0 bg-[var(--surface-solid)]">
+            <div className="grid grid-cols-3 p-1 rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)]">
               {(
                 [
                   { id: 'today', label: 'Сегодня', icon: Clock },
@@ -346,16 +346,16 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, o
                       triggerHaptic('light');
                       setActiveTab(tab.id);
                     }}
-                    className={`relative py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer select-none ${
+                    className={`relative min-h-[38px] py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none ${
                       isActive
-                        ? 'text-sky-600 dark:text-sky-300 shadow-xs'
+                        ? 'text-[var(--accent)]'
                         : 'text-[var(--text-2)] hover:text-[var(--text)]'
                     }`}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="activeScheduleTabPill"
-                        className="absolute inset-0 bg-[var(--surface)] rounded-lg border border-[var(--divider)]"
+                        className="absolute inset-0 bg-[var(--surface-solid)] rounded-lg border border-[var(--divider)]"
                         transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
                       />
                     )}

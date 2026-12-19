@@ -3,14 +3,7 @@ import { motion } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 
 // =======================================================================
-// SEMANTIC COLOR SYSTEM
-// =======================================================================
-// 1. Тепло / забота (Обнять, Думаю о тебе, поцелуй, любовь) -> #FF453A -> #FF6482
-// 2. Настроение / эмоции (Пульс, чувства, радость, энергия) -> #FFB648 -> #FF8A3D
-// 3. Время / ожидание (Скучаю, календарь, фото, воспоминания) -> #4A9EFF -> #2E6FD9
-// 4. Поддержка / забота о состоянии (квесты, помощь, чай, хотелки) -> #34D399 -> #059669
-// 5. Достижения / gamification (XP, награды, стрик, уровень, тесты) -> #7A6BFF -> #4A3AC4
-// 6. Разговоры / диалог (психолог, сова, беседы, мысль, вопросы) -> #A78BFA -> #7C5CE0
+// SEMANTIC COLOR SYSTEM (100% Flat Cherry Lacquer, Burgundy, Coral, Sage, Stone, Taupe)
 // =======================================================================
 
 export type SemanticColorType =
@@ -24,17 +17,16 @@ export type SemanticColorType =
   | string;
 
 export interface SemanticToken {
-  from: string;
-  to: string;
-  gradient: string;
-  glow: string;
+  solid: string;
+  tint: string;
+  border: string;
   text: string;
 }
 
 export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken {
   const c = (typeOrColor || 'warmth').toLowerCase().trim();
 
-  // 1. Тепло / забота / любовь / Primary (Кораллово-красный #FF3B4E)
+  // 1. Тепло / забота / любовь / Primary (Вишнёвый лак)
   if (
     c === 'warmth' ||
     c === 'rose' ||
@@ -42,67 +34,58 @@ export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken
     c === 'pink' ||
     c === 'love' ||
     c === 'hug' ||
-    c === '#ff3b4e' ||
-    c === '#ff453a' ||
-    c === '#ff3b30' ||
-    c === '#f43f5e' ||
-    c === '#e11d48' ||
     c === 'var(--accent)'
   ) {
     return {
-      from: '#E63956',
-      to: '#CE2A47',
-      gradient: 'linear-gradient(180deg, #EE4461 0%, #D92E4C 100%)',
-      glow: 'rgba(230, 57, 86, 0.22)',
-      text: '#E63956',
+      solid: 'var(--accent)',
+      tint: 'var(--surface-blush)',
+      border: 'var(--surface-blush-border)',
+      text: 'var(--accent)',
     };
   }
 
-  // 2. Настроение / эмоции / вдохновение (Тёплый янтарь / шампань)
+  // 2. Настроение / уют / идеи (Rose-Taupe — ноль жёлтого/оранжевого)
   if (
     c === 'mood' ||
+    c === 'taupe' ||
     c === 'amber' ||
     c === 'orange' ||
     c === 'gold' ||
     c === 'yellow' ||
     c === 'energy' ||
-    c === 'pulse' ||
-    c === '#ffb648' ||
-    c === '#ff8a3d' ||
-    c === '#f59e0b' ||
-    c === '#f97316'
+    c === 'pulse'
   ) {
     return {
-      from: '#F59E0B',
-      to: '#EA580C',
-      gradient: 'linear-gradient(180deg, #F59E0B 0%, #EA580C 100%)',
-      glow: 'rgba(245, 158, 11, 0.22)',
-      text: '#EA580C',
+      solid: 'var(--taupe)',
+      tint: 'var(--taupe-tint)',
+      border: 'var(--taupe-border)',
+      text: 'var(--taupe)',
     };
   }
 
-  // 3. Время / фото / воспоминания (Мягкий глубокий коралл-роуз)
+  // 3. Время / фото / планы (Светлый камень)
   if (
     c === 'time' ||
     c === 'miss' ||
     c === 'photo' ||
     c === 'calendar' ||
     c === 'blue' ||
-    c === 'sky'
+    c === 'sky' ||
+    c === 'stone'
   ) {
     return {
-      from: '#2563EB',
-      to: '#1D4ED8',
-      gradient: 'linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)',
-      glow: 'rgba(37, 99, 235, 0.22)',
-      text: '#2563EB',
+      solid: 'var(--stone)',
+      tint: 'var(--stone-tint)',
+      border: 'var(--stone-border)',
+      text: 'var(--stone)',
     };
   }
 
-  // 4. Забота / гармония / здоровье (Мягкая мята / шалфей)
+  // 4. Забота / гармония / выполненное (Прохладный шалфей)
   if (
     c === 'care' ||
     c === 'mint' ||
+    c === 'sage' ||
     c === 'emerald' ||
     c === 'green' ||
     c === 'teal' ||
@@ -110,17 +93,17 @@ export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken
     c === 'craving'
   ) {
     return {
-      from: '#10B981',
-      to: '#059669',
-      gradient: 'linear-gradient(180deg, #10B981 0%, #059669 100%)',
-      glow: 'rgba(16, 185, 129, 0.22)',
-      text: '#059669',
+      solid: 'var(--sage)',
+      tint: 'var(--sage-tint)',
+      border: 'var(--sage-border)',
+      text: 'var(--sage-text)',
     };
   }
 
-  // 5. Достижения / квесты / квиз (Глубокий коралл / рубин)
+  // 5. Достижения / уровни / тесты (Глубокий бургунди)
   if (
     c === 'gamification' ||
+    c === 'burgundy' ||
     c === 'indigo' ||
     c === 'violet' ||
     c === 'xp' ||
@@ -131,17 +114,17 @@ export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken
     c === 'rank'
   ) {
     return {
-      from: '#7C3AED',
-      to: '#6D28D9',
-      gradient: 'linear-gradient(180deg, #8B5CF6 0%, #7C3AED 100%)',
-      glow: 'rgba(124, 58, 237, 0.22)',
-      text: '#7C3AED',
+      solid: 'var(--burgundy)',
+      tint: 'var(--burgundy-tint)',
+      border: 'var(--burgundy-border)',
+      text: 'var(--burgundy)',
     };
   }
 
-  // 6. Разговоры / Сова / вопросы (Тёплый розовый шёлк)
+  // 6. Разговоры / Сова / вопросы (Холодный розово-коралловый)
   if (
     c === 'dialogue' ||
+    c === 'coral' ||
     c === 'purple' ||
     c === 'lavender' ||
     c === 'owl' ||
@@ -150,32 +133,28 @@ export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken
     c === 'question'
   ) {
     return {
-      from: '#FF5E7E',
-      to: '#E63956',
-      gradient: 'linear-gradient(135deg, #FF5E7E 0%, #E63956 100%)',
-      glow: 'rgba(255, 94, 126, 0.35)',
-      text: '#FF5E7E',
+      solid: 'var(--coral)',
+      tint: 'var(--surface-blush)',
+      border: 'var(--surface-blush-border)',
+      text: 'var(--coral)',
     };
   }
 
   // Опасные действия / выход
-  if (c === 'danger' || c === 'logout' || c === '#ef4444' || c === '#dc2626') {
+  if (c === 'danger' || c === 'logout') {
     return {
-      from: '#EF4444',
-      to: '#B91C1C',
-      gradient: 'linear-gradient(135deg, #EF4444 0%, #B91C1C 100%)',
-      glow: 'rgba(239, 68, 68, 0.35)',
-      text: '#EF4444',
+      solid: 'var(--accent)',
+      tint: 'var(--surface-blush)',
+      border: 'var(--surface-blush-border)',
+      text: 'var(--accent)',
     };
   }
 
-  // Fallback warmth (Coral Red)
   return {
-    from: '#FF3B4E',
-    to: '#FF5A6E',
-    gradient: 'linear-gradient(135deg, #FF3B4E 0%, #FF5A6E 100%)',
-    glow: 'rgba(255, 59, 78, 0.35)',
-    text: '#FF3B4E',
+    solid: 'var(--accent)',
+    tint: 'var(--surface-blush)',
+    border: 'var(--surface-blush-border)',
+    text: 'var(--accent)',
   };
 }
 
@@ -183,14 +162,14 @@ export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken
 export function getPastelToken(color?: string) {
   const token = getSemanticToken(color);
   return {
-    bg: 'bg-rose-500/10 dark:bg-rose-500/15',
-    border: 'border-rose-500/20 dark:border-rose-500/30',
+    bg: 'bg-[var(--surface-blush)]',
+    border: 'border-[var(--surface-blush-border)]',
     text: token.text,
   };
 }
 
 // =======================================================================
-// 1. STAT-TILE (Факты, числа, без клика, сдержанный премиальный вид)
+// 1. STAT-TILE (Факты, числа, плоская поверхность 2026 Editorial)
 // =======================================================================
 interface StatTileProps {
   icon: React.ReactNode;
@@ -208,19 +187,23 @@ export const StatTile: React.FC<StatTileProps> = ({
   const token = getSemanticToken(color);
 
   return (
-    <div className="flex flex-col p-4 sm:p-5 rounded-[24px] bg-gradient-to-br from-[var(--surface-solid)] via-[var(--surface-solid)] to-[var(--surface-blush)]/35 border border-[var(--card-border)] shadow-2xs hover:shadow-xs relative overflow-hidden transition-all">
+    <div className="flex flex-col p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--card-border)] relative overflow-hidden transition-colors">
       <div className="flex items-center justify-between mb-2.5">
         <div
-          className="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs"
-          style={{ background: token.gradient, color: '#ffffff', boxShadow: `0 4px 12px -2px ${token.glow}` }}
+          className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border"
+          style={{
+            backgroundColor: token.tint,
+            borderColor: token.border,
+            color: token.text,
+          }}
         >
-          {iconWithWhite(icon)}
+          {icon}
         </div>
       </div>
-      <div className="text-2xl sm:text-3xl font-black text-[var(--text)] leading-none tracking-tight">
+      <div className="text-2xl sm:text-3xl font-semibold text-[var(--text)] leading-none tracking-tight tabular-nums">
         {value}
       </div>
-      <div className="text-xs text-[var(--text-2)] font-bold mt-1.5 line-clamp-2">
+      <div className="text-xs text-[var(--text-2)] font-medium mt-1.5 line-clamp-2">
         {label}
       </div>
     </div>
@@ -260,11 +243,15 @@ export const CarouselTile: React.FC<CarouselTileProps> = ({ items, title }) => {
               type="button"
               whileTap={{ scale: 0.96 }}
               onClick={item.onClick}
-              className="flex-none min-w-[105px] max-w-[120px] p-3 rounded-2xl bg-[var(--surface)] border border-[var(--divider)] hover:border-[var(--accent)]/40 flex flex-col items-start gap-2 transition-all snap-start cursor-pointer group text-left"
+              className="flex-none min-w-[105px] max-w-[120px] p-3 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)] flex flex-col items-start gap-2 transition-colors snap-start cursor-pointer group text-left"
             >
               <div
-                className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors"
-                style={{ background: `${token.text}18`, color: token.text }}
+                className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border"
+                style={{
+                  backgroundColor: token.tint,
+                  borderColor: token.border,
+                  color: token.text,
+                }}
               >
                 {item.icon}
               </div>
@@ -280,7 +267,7 @@ export const CarouselTile: React.FC<CarouselTileProps> = ({ items, title }) => {
 };
 
 // =======================================================================
-// 3. ACTION-ROW (Группа действий, аккуратная строка с шевроном)
+// 3. ACTION-ROW (Группа действий, iOS Inset Grouped строка с шевроном)
 // =======================================================================
 interface ActionRowProps {
   icon: React.ReactNode;
@@ -306,20 +293,24 @@ export const ActionRow: React.FC<ActionRowProps> = ({
       type="button"
       whileTap={{ scale: 0.99 }}
       onClick={onClick}
-      className={`w-full flex items-center justify-between p-3.5 sm:p-4 bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--divider)] mb-[-1px] first:rounded-t-2xl last:rounded-b-2xl transition-colors cursor-pointer ${
-        danger ? 'text-rose-500' : ''
+      className={`w-full min-h-[52px] flex items-center justify-between px-4 py-3.5 bg-[var(--surface-solid)] hover:bg-[var(--surface-hover)] border border-[var(--divider)] mb-[-1px] first:rounded-t-2xl last:rounded-b-2xl transition-colors cursor-pointer ${
+        danger ? 'text-[var(--accent)]' : ''
       }`}
     >
       <div className="flex items-center gap-3 min-w-0">
         <div
-          className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: `${token.text}18`, color: token.text }}
+          className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border"
+          style={{
+            backgroundColor: token.tint,
+            borderColor: token.border,
+            color: token.text,
+          }}
         >
           {icon}
         </div>
         <span
-          className={`text-sm font-semibold text-left line-clamp-2 ${
-            danger ? 'text-rose-500 font-bold' : 'text-[var(--text)]'
+          className={`text-sm font-medium text-left line-clamp-2 ${
+            danger ? 'text-[var(--accent)] font-semibold' : 'text-[var(--text)]'
           }`}
         >
           {title}
@@ -332,7 +323,7 @@ export const ActionRow: React.FC<ActionRowProps> = ({
           </span>
         )}
         <ChevronRight
-          className={`w-4 h-4 ${danger ? 'text-rose-400' : 'text-[var(--text-3)]'}`}
+          className={`w-4 h-4 ${danger ? 'text-[var(--accent)]' : 'text-[var(--text-3)]'}`}
         />
       </div>
     </motion.button>
@@ -340,7 +331,7 @@ export const ActionRow: React.FC<ActionRowProps> = ({
 };
 
 // =======================================================================
-// 4. PRIMARY CTA (Сдержанный, элегантный призыв к действию)
+// 4. PRIMARY CTA (Сдержанный плоский призыв к действию)
 // =======================================================================
 interface PrimaryCTAProps {
   title: string;
@@ -364,17 +355,17 @@ export const PrimaryCTA: React.FC<PrimaryCTAProps> = ({
       type="button"
       whileTap={{ scale: 0.98 }}
       onClick={onClick}
-      className="w-full flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--divider)] hover:border-[var(--accent)]/40 shadow-xs hover:shadow-sm transition-all cursor-pointer group text-left"
+      className="w-full min-h-[56px] flex items-center justify-between p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer group text-left"
     >
       <div className="flex items-center gap-3.5 min-w-0">
         <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white transition-transform group-hover:scale-105"
-          style={{ background: token.gradient, boxShadow: `0 2px 8px ${token.glow}` }}
+          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white"
+          style={{ backgroundColor: token.solid }}
         >
           {icon}
         </div>
         <div className="min-w-0">
-          <div className="text-sm sm:text-base font-bold text-[var(--text)] leading-snug">
+          <div className="text-sm sm:text-base font-semibold text-[var(--text)] leading-snug">
             {title}
           </div>
           {subtitle && (
@@ -385,22 +376,9 @@ export const PrimaryCTA: React.FC<PrimaryCTAProps> = ({
         </div>
       </div>
 
-      <div className="w-8 h-8 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-[var(--text-2)] group-hover:text-[var(--accent)] transition-colors shrink-0 ml-2">
+      <div className="w-8 h-8 rounded-full bg-[var(--stone-tint)] flex items-center justify-center text-[var(--text-2)] group-hover:text-[var(--accent)] transition-colors shrink-0 ml-2">
         <ChevronRight className="w-4 h-4" />
       </div>
     </motion.button>
   );
 };
-
-// Helper to make sure inner icon adopts white color inside rich gradient container
-function iconWithWhite(icon: React.ReactNode): React.ReactNode {
-  if (React.isValidElement(icon)) {
-    const el = icon as React.ReactElement<{ className?: string }>;
-    return React.cloneElement(el, {
-      className: `${(el.props?.className || '')
-        .replace(/(?:dark:)?text-(?:\[[^\]]+\]|\w+-\d+)/g, '')
-        .trim()} text-white`,
-    });
-  }
-  return icon;
-}

@@ -64,7 +64,7 @@ export const RatingLevelsTab: React.FC<RatingLevelsTabProps> = ({
                           Текущий
                         </span>
                       )}
-                      {isReached && !isCurrent && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
+                      {isReached && !isCurrent && <CheckCircle2 className="w-4 h-4 text-[var(--sage-text)]" />}
                     </div>
                     <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">{lvl.description}</p>
                   </div>

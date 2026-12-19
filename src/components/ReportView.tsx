@@ -188,19 +188,19 @@ export const ReportView: React.FC<ReportViewProps> = ({
 
         {/* 2. Archetype Callout (When BOTH partners completed tests and report is ready) */}
         {analysis.isCoupleReportReady && analysis.archetypeTitle ? (
-          <div className="p-6 sm:p-7 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-3.5 shadow-[var(--card-shadow)] relative overflow-hidden">
+          <div className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] space-y-3.5 relative overflow-hidden">
 
             <div className="flex items-start justify-between gap-3 relative z-10">
               <div className="space-y-1.5 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-black shadow-2xs">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-3 py-1 rounded-full bg-[var(--sage-tint)] border border-[var(--sage-border)] text-[var(--sage-text)] text-xs font-semibold tabular-nums">
                     {analysis.compatibilityScore ? `${analysis.compatibilityScore}% Гармония` : '100%'}
                   </span>
-                  <span className="text-[11px] font-black text-[var(--accent)] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-[var(--accent)] uppercase tracking-wider">
                     Психологический архетип союза
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-[var(--text)] tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-semibold text-[var(--text)] tracking-tight">
                   {analysis.archetypeTitle}
                 </h3>
               </div>
@@ -209,7 +209,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
                 type="button"
                 onClick={handleRegenerateAIReport}
                 disabled={isGeneratingAI}
-                className="p-2.5 rounded-2xl bg-[var(--surface-solid)] hover:bg-[var(--surface-blush)] text-[var(--accent)] border border-[var(--card-border)] transition-all shrink-0 cursor-pointer disabled:opacity-50 shadow-2xs"
+                className="w-10 h-10 rounded-xl bg-[var(--surface-solid)] hover:bg-[var(--surface-hover)] text-[var(--accent)] border border-[var(--surface-blush-border)] flex items-center justify-center transition-colors shrink-0 cursor-pointer disabled:opacity-50"
                 title="Обновить психологическую интерпретацию"
               >
                 <RefreshCw className={`w-4 h-4 ${isGeneratingAI ? 'animate-spin' : ''}`} />
@@ -221,17 +221,17 @@ export const ReportView: React.FC<ReportViewProps> = ({
             </p>
           </div>
         ) : (
-          <div className="p-6 rounded-[32px] bg-[var(--surface-solid)] border border-[var(--card-border)] space-y-3.5 shadow-[var(--card-shadow)]">
+          <div className="p-6 rounded-[22px] bg-[var(--surface-solid)] border border-[var(--card-border)] space-y-3.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
-                <span className="text-xs font-bold text-amber-700 dark:text-amber-300">
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--coral)]" />
+                <span className="text-xs font-semibold text-[var(--taupe)]">
                   {analysis.hasData
                     ? `Калибровка союза • ${analysis.waitingFor ? `Ожидание: ${analysis.waitingFor}` : 'Ожидание партнёра'}`
                     : 'Исследования ещё не начаты'}
                 </span>
               </div>
-              <span className="text-xs font-bold text-[var(--text-3)] bg-[var(--surface-2)] px-2.5 py-0.5 rounded-full border border-[var(--divider)]">
+              <span className="text-xs font-semibold text-[var(--text-3)] bg-[var(--stone-tint)] px-2.5 py-0.5 rounded-full border border-[var(--stone-border)] tabular-nums">
                 {analysis.completedTestsCount} из {analysis.totalTestsCount} тестов
               </span>
             </div>
@@ -242,7 +242,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
               <button
                 type="button"
                 onClick={() => handleStartTest()}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--accent)] to-pink-500 text-white text-xs font-black transition-all cursor-pointer shadow-xs flex items-center gap-1.5 active:scale-95"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 active:scale-[0.98]"
               >
                 <span>Пройти опросники</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -257,7 +257,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
             <>
               {!analysis.isCoupleReportReady ? (
                 <div className="p-8 text-center rounded-3xl bg-[var(--surface)] border border-[var(--divider)] space-y-3 shadow-2xs animate-fadeIn">
-                  <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-500/10 flex items-center justify-center text-rose-500 mx-auto text-xl shadow-2xs">
+                  <div className="w-12 h-12 rounded-full bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] flex items-center justify-center text-[var(--accent)] mx-auto text-xl">
                     ⏳
                   </div>
                   <h4 className="text-base font-semibold text-[var(--text)]">Аналитика союза формируется</h4>
@@ -268,10 +268,10 @@ export const ReportView: React.FC<ReportViewProps> = ({
                     type="button"
                     onClick={handleRemindPartner}
                     disabled={reminded}
-                    className={`mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
+                    className={`mt-2 min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] ${
                       reminded
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
-                        : 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/25'
+                        ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)]'
+                        : 'bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white'
                     }`}
                   >
                     {reminded ? (
@@ -301,7 +301,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
             <>
               {!analysis.isCoupleReportReady ? (
                 <div className="p-8 text-center rounded-3xl bg-[var(--surface)] border border-[var(--divider)] space-y-3 shadow-2xs animate-fadeIn">
-                  <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-500/10 flex items-center justify-center text-rose-500 mx-auto text-xl shadow-2xs">
+                  <div className="w-12 h-12 rounded-full bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] flex items-center justify-center text-[var(--accent)] mx-auto text-xl">
                     ⏳
                   </div>
                   <h4 className="text-base font-semibold text-[var(--text)]">Динамика отношений формируется</h4>
@@ -312,10 +312,10 @@ export const ReportView: React.FC<ReportViewProps> = ({
                     type="button"
                     onClick={handleRemindPartner}
                     disabled={reminded}
-                    className={`mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
+                    className={`mt-2 min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] ${
                       reminded
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
-                        : 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/25'
+                        ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)]'
+                        : 'bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white'
                     }`}
                   >
                     {reminded ? (
@@ -341,7 +341,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
             <div className="space-y-3 animate-fadeIn">
               {!analysis.isCoupleReportReady ? (
                 <div className="p-8 text-center rounded-3xl bg-[var(--surface)] border border-[var(--divider)] space-y-3 shadow-2xs animate-fadeIn">
-                  <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-500/10 flex items-center justify-center text-rose-500 mx-auto text-xl shadow-2xs">
+                  <div className="w-12 h-12 rounded-full bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] flex items-center justify-center text-[var(--accent)] mx-auto text-xl">
                     ⏳
                   </div>
                   <h4 className="text-base font-semibold text-[var(--text)]">Суперсилы формируются</h4>
@@ -352,10 +352,10 @@ export const ReportView: React.FC<ReportViewProps> = ({
                     type="button"
                     onClick={handleRemindPartner}
                     disabled={reminded}
-                    className={`mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
+                    className={`mt-2 min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] ${
                       reminded
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
-                        : 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/25'
+                        ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)]'
+                        : 'bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white'
                     }`}
                   >
                     {reminded ? (
@@ -400,8 +400,8 @@ export const ReportView: React.FC<ReportViewProps> = ({
                   ))}
 
                   {/* Bonus Couple Trivia Card */}
-                  <div className="p-4 sm:p-5 rounded-3xl bg-linear-to-r from-amber-500/10 via-rose-500/10 to-transparent border border-amber-500/20 space-y-1.5 text-left">
-                    <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-400">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] space-y-1.5 text-left">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[var(--taupe)]">
                       <span>💡</span>
                       <span>Секрет гармонии вашей пары:</span>
                     </div>

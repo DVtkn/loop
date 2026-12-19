@@ -49,8 +49,8 @@ const DATE_COLLECTIONS = [
     title: 'Гастро-романтика',
     subtitle: 'Уютный столик при свечах, дегустации и неспешный ужин',
     emoji: '🍷',
-    bgGradient: 'bg-[var(--surface-solid)] hover:bg-[var(--surface-2)]/60',
-    border: 'border-[var(--divider)]',
+    cardClass: 'bg-[var(--taupe-tint)] border-[var(--taupe-border)]',
+    iconClass: 'bg-[var(--surface-solid)] border border-[var(--taupe-border)]',
     presetText: 'Приглашаю тебя на романтический ужин при свечах в красивом ресторане',
   },
   {
@@ -58,8 +58,8 @@ const DATE_COLLECTIONS = [
     title: 'Огни ночного города',
     subtitle: 'Крыша на закате, тихие улочки и прогулка под фонарями',
     emoji: '🏙',
-    bgGradient: 'bg-[var(--surface-solid)] hover:bg-[var(--surface-2)]/60',
-    border: 'border-[var(--divider)]',
+    cardClass: 'bg-[var(--sage-tint)] border-[var(--sage-border)]',
+    iconClass: 'bg-[var(--surface-solid)] border border-[var(--sage-border)]',
     presetText: 'Хочу встретить с тобой закат на панорамной крыше или погулять по ночному городу',
   },
   {
@@ -67,8 +67,8 @@ const DATE_COLLECTIONS = [
     title: 'Домашний уют',
     subtitle: 'Кино под теплым пледом, кулинарный батл или вечер СПА',
     emoji: '🛋',
-    bgGradient: 'bg-[var(--surface-solid)] hover:bg-[var(--surface-2)]/60',
-    border: 'border-[var(--divider)]',
+    cardClass: 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)]',
+    iconClass: 'bg-[var(--surface-solid)] border border-[var(--surface-blush-border)]',
     presetText: 'Предлагаю устроить уютный вечер дома: приготовим что-то вкусное и посмотрим кино под пледом',
   },
   {
@@ -76,8 +76,8 @@ const DATE_COLLECTIONS = [
     title: 'Новый опыт',
     subtitle: 'Гончарный круг, мастер-класс или спонтанный квест для двоих',
     emoji: '🎨',
-    bgGradient: 'bg-[var(--surface-solid)] hover:bg-[var(--surface-2)]/60',
-    border: 'border-[var(--divider)]',
+    cardClass: 'bg-[var(--stone-tint)] border-[var(--stone-border)]',
+    iconClass: 'bg-[var(--surface-solid)] border border-[var(--stone-border)]',
     presetText: 'Давай сходим на необычный творческий мастер-класс и создадим что-то вместе!',
   },
 ];
@@ -271,7 +271,7 @@ export const DatesView: React.FC = () => {
     <nav
       role="tablist"
       aria-label="Разделы свиданий"
-      className="flex items-center p-1 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] gap-1 shadow-2xs"
+      className="flex items-center p-1 rounded-[14px] bg-[var(--stone-tint)] border border-[var(--stone-border)] gap-1"
     >
       <button
         type="button"
@@ -281,13 +281,13 @@ export const DatesView: React.FC = () => {
           triggerHaptic('selection');
           setSubTab('ideas');
         }}
-        className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+        className={`flex-1 min-h-[38px] py-2 px-2 rounded-[10px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
           subTab === 'ideas'
-            ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
-            : 'text-[var(--text-2)] hover:text-[var(--text)]'
+            ? 'bg-[var(--surface-solid)] text-[var(--accent)] border border-[var(--divider)]'
+            : 'text-[var(--text-2)] hover:text-[var(--text)] border border-transparent'
         }`}
       >
-        <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
+        <Sparkles className={`w-3.5 h-3.5 ${subTab === 'ideas' ? 'text-[var(--accent)]' : 'text-[var(--text-3)]'}`} />
         <span>Идеи</span>
       </button>
 
@@ -299,16 +299,16 @@ export const DatesView: React.FC = () => {
           triggerHaptic('selection');
           setSubTab('invites');
         }}
-        className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer relative ${
+        className={`flex-1 min-h-[38px] py-2 px-2 rounded-[10px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer relative ${
           subTab === 'invites'
-            ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
-            : 'text-[var(--text-2)] hover:text-[var(--text)]'
+            ? 'bg-[var(--surface-solid)] text-[var(--accent)] border border-[var(--divider)]'
+            : 'text-[var(--text-2)] hover:text-[var(--text)] border border-transparent'
         }`}
       >
-        <Heart className="w-3.5 h-3.5 text-rose-500" />
+        <Heart className={`w-3.5 h-3.5 ${subTab === 'invites' ? 'text-[var(--accent)]' : 'text-[var(--text-3)]'}`} />
         <span>Билеты</span>
         {pendingInvitesCount > 0 && (
-          <span className="w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">
+          <span className="w-4 h-4 rounded-full bg-[var(--accent)] text-white text-[10px] font-semibold flex items-center justify-center">
             {pendingInvitesCount}
           </span>
         )}
@@ -322,16 +322,16 @@ export const DatesView: React.FC = () => {
           triggerHaptic('selection');
           setSubTab('places');
         }}
-        className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+        className={`flex-1 min-h-[38px] py-2 px-2 rounded-[10px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
           subTab === 'places'
-            ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
-            : 'text-[var(--text-2)] hover:text-[var(--text)]'
+            ? 'bg-[var(--surface-solid)] text-[var(--accent)] border border-[var(--divider)]'
+            : 'text-[var(--text-2)] hover:text-[var(--text)] border border-transparent'
         }`}
       >
-        <MapPin className="w-3.5 h-3.5 text-emerald-500" />
+        <MapPin className={`w-3.5 h-3.5 ${subTab === 'places' ? 'text-[var(--accent)]' : 'text-[var(--text-3)]'}`} />
         <span>Места</span>
         {venues.length > 0 && (
-          <span className="text-[10px] font-semibold opacity-70">
+          <span className="text-[10px] font-semibold opacity-70 tabular-nums">
             ({venues.length})
           </span>
         )}
@@ -345,13 +345,13 @@ export const DatesView: React.FC = () => {
           triggerHaptic('selection');
           setSubTab('games');
         }}
-        className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+        className={`flex-1 min-h-[38px] py-2 px-2 rounded-[10px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
           subTab === 'games'
-            ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
-            : 'text-[var(--text-2)] hover:text-[var(--text)]'
+            ? 'bg-[var(--surface-solid)] text-[var(--accent)] border border-[var(--divider)]'
+            : 'text-[var(--text-2)] hover:text-[var(--text)] border border-transparent'
         }`}
       >
-        <Gamepad2 className="w-3.5 h-3.5 text-purple-500" />
+        <Gamepad2 className={`w-3.5 h-3.5 ${subTab === 'games' ? 'text-[var(--accent)]' : 'text-[var(--text-3)]'}`} />
         <span>Игры</span>
       </button>
     </nav>
@@ -462,10 +462,10 @@ export const DatesView: React.FC = () => {
                     </div>
                   </div>
                   <span
-                    className={`text-[12px] font-medium shrink-0 ${
+                    className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border shrink-0 ${
                       activeInvite.status === 'CONFIRMED'
-                        ? 'text-[#16A34A] dark:text-[#4CC38A]'
-                        : 'text-[var(--text-3)]'
+                        ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border-[var(--sage-border)]'
+                        : 'bg-[var(--taupe-tint)] text-[var(--taupe)] border-[var(--taupe-border)]'
                     }`}
                   >
                     {activeInvite.status === 'CONFIRMED' ? 'Подтверждено' : 'Ожидает ответа'}
@@ -617,10 +617,10 @@ export const DatesView: React.FC = () => {
                 </div>
 
                 {/* Couple Psychology Insight */}
-                <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
+                <div className="p-3 rounded-2xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] text-xs text-[var(--text)] flex items-start gap-2">
                   <span className="text-sm shrink-0">💡</span>
-                  <p className="text-[11px] sm:text-xs leading-relaxed">
-                    <strong className="font-bold">Эффект сближения: </strong>
+                  <p className="text-[11px] sm:text-xs leading-relaxed text-[var(--text-2)]">
+                    <strong className="font-semibold text-[var(--taupe)]">Эффект сближения: </strong>
                     {currentSparkIdea.psychTip}
                   </p>
                 </div>
@@ -634,7 +634,7 @@ export const DatesView: React.FC = () => {
                       setInviteNote(currentSparkIdea.inviteText);
                       setShowInviteModal(true);
                     }}
-                    className="flex-1 py-3 px-4 rounded-2xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-bold shadow-md shadow-[var(--accent)]/20 flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 transition-all"
+                    className="flex-1 min-h-[44px] py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition-colors"
                   >
                     <Heart className="w-3.5 h-3.5 fill-white" />
                     <span>Пригласить с этой идеей</span>
@@ -643,11 +643,11 @@ export const DatesView: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleShuffleSpark}
-                    className="py-3 px-3.5 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--text)] text-xs font-bold border border-[var(--divider)] flex items-center gap-1.5 cursor-pointer active:scale-98 transition-all"
+                    className="min-h-[44px] py-3 px-3.5 rounded-xl bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer active:scale-[0.98] transition-colors"
                     title="Найти другую идею"
                   >
                     <Shuffle className="w-3.5 h-3.5" />
-                    <span>Другая искра</span>
+                    <span>Случайная идея</span>
                   </button>
 
                   <button
@@ -656,15 +656,15 @@ export const DatesView: React.FC = () => {
                       triggerHaptic('selection');
                       setIsWheelExpanded((prev) => !prev);
                     }}
-                    className={`py-3 px-3.5 rounded-2xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 active:scale-98 ${
+                    className={`min-h-[44px] py-3 px-3.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer flex items-center gap-1.5 active:scale-[0.98] ${
                       isWheelExpanded
-                        ? 'bg-[var(--surface-blush)] text-[var(--accent)] border-[var(--accent)]/40'
-                        : 'bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--text-2)] border-[var(--divider)]'
+                        ? 'bg-[var(--surface-blush)] text-[var(--accent)] border-[var(--surface-blush-border)]'
+                        : 'bg-[var(--stone-tint)] hover:bg-[var(--surface-hover)] text-[var(--text-2)] border-[var(--stone-border)]'
                     }`}
                     title="Колесо фортуны"
                   >
                     <span>🎡</span>
-                    <span className="hidden sm:inline">Рулетка</span>
+                    <span className="hidden sm:inline">Колесо</span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform ${
                         isWheelExpanded ? 'rotate-180' : ''
@@ -702,13 +702,13 @@ export const DatesView: React.FC = () => {
                       setInviteNote(c.presetText);
                       setShowInviteModal(true);
                     }}
-                    className={`p-4 sm:p-5 rounded-[20px] ${c.bgGradient} border ${c.border} shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all cursor-pointer group flex flex-col justify-between space-y-2.5`}
+                    className={`p-4 sm:p-5 rounded-[20px] ${c.cardClass} border transition-colors cursor-pointer group flex flex-col justify-between space-y-2.5 active:scale-[0.99]`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="w-10 h-10 rounded-[12px] bg-[var(--surface-2)] flex items-center justify-center text-lg">
+                      <span className={`w-10 h-10 rounded-[12px] ${c.iconClass} flex items-center justify-center text-lg`}>
                         {c.emoji}
                       </span>
-                      <span className="text-[12px] font-medium text-[var(--text-3)] group-hover:text-[var(--accent)] transition-colors flex items-center gap-0.5">
+                      <span className="text-[12px] font-medium text-[var(--text-2)] group-hover:text-[var(--accent)] transition-colors flex items-center gap-0.5">
                         <span>Выбрать</span>
                         <ChevronRight className="w-3.5 h-3.5 stroke-[1.75]" />
                       </span>
@@ -738,16 +738,16 @@ export const DatesView: React.FC = () => {
                     setSelectedGame('household_roulette');
                     setSubTab('games');
                   }}
-                  className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all cursor-pointer group flex items-center justify-between gap-3"
+                  className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)]/50 transition-colors cursor-pointer group flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0 text-xl group-hover:scale-105 transition-transform">
-                      <Dices className="w-5 h-5 text-amber-500" />
+                    <div className="w-11 h-11 rounded-xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] text-[var(--taupe)] flex items-center justify-center shrink-0 text-xl">
+                      <Dices className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h4 className="text-sm font-bold text-[var(--text)] truncate">Рулетка быта</h4>
-                        <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
+                        <h4 className="text-sm font-semibold text-[var(--text)] truncate">Рулетка быта</h4>
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--taupe-tint)] text-[var(--taupe)] border border-[var(--taupe-border)] shrink-0">
                           Без споров
                         </span>
                       </div>
@@ -763,16 +763,16 @@ export const DatesView: React.FC = () => {
                     setSelectedGame(null);
                     setSubTab('games');
                   }}
-                  className="p-4 rounded-[24px] bg-[var(--surface-solid)] border border-[var(--card-border)] shadow-xs hover:border-[var(--accent)]/40 transition-all cursor-pointer group flex items-center justify-between gap-3"
+                  className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-hover)]/50 transition-colors cursor-pointer group flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-500 flex items-center justify-center shrink-0 text-xl group-hover:scale-105 transition-transform">
-                      <Gamepad2 className="w-5 h-5 text-purple-500" />
+                    <div className="w-11 h-11 rounded-xl bg-[var(--burgundy-tint)] border border-[var(--burgundy-border)] text-[var(--burgundy)] dark:text-[var(--coral)] flex items-center justify-center shrink-0 text-xl">
+                      <Gamepad2 className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h4 className="text-sm font-bold text-[var(--text)] truncate">Игры для двоих</h4>
-                        <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-400 shrink-0">
+                        <h4 className="text-sm font-semibold text-[var(--text)] truncate">Игры для двоих</h4>
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--burgundy-tint)] text-[var(--burgundy)] dark:text-[var(--coral)] border border-[var(--burgundy-border)] shrink-0">
                           5 форматов
                         </span>
                       </div>

@@ -171,6 +171,7 @@ interface PartnerStatusCardProps {
   onGoToProfile: () => void;
   onSetStartDate?: () => void;
   onOpenMyStatus?: () => void;
+  footer?: React.ReactNode;
 }
 
 export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
@@ -185,16 +186,17 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
   onGoToProfile,
   onSetStartDate,
   onOpenMyStatus,
+  footer,
 }) => {
   if (!isPaired) {
     return (
       <section
         id="block-1-partner-status-empty"
         onClick={onGoToProfile}
-        className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-dashed border-[var(--divider)] shadow-[var(--card-shadow)] flex items-center justify-between gap-3 transition-all hover:border-[var(--accent)]/50 hover:shadow-[var(--card-shadow-hover)] cursor-pointer group select-none"
+        className="p-4 sm:p-5 rounded-[22px] bg-[var(--surface-blush)] border border-dashed border-[var(--surface-blush-border)] flex items-center justify-between gap-3 transition-colors hover:border-[var(--accent)]/60 cursor-pointer group select-none"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-12 h-12 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-full bg-[var(--surface-solid)] text-[var(--accent)] flex items-center justify-center shrink-0 border border-[var(--surface-blush-border)]">
             <UserPlus className="w-6 h-6" />
           </div>
           <div className="min-w-0 flex-1 space-y-0.5">
@@ -243,14 +245,13 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
     <section
       id="block-1-partner-status"
       onClick={onOpenDetails}
-      className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-3 transition-all cursor-pointer group select-none relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-[22px] bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] flex flex-col gap-3.5 transition-colors cursor-pointer group select-none relative"
     >
-      {/* Row 1: Header with Avatars, Names, Online Status and Chevron */}
+      {/* Row 1: Header with Avatars, Names, Online Status, Streak & Battery */}
       <div className="flex items-center justify-between gap-3 w-full z-10">
         <div className="flex items-center gap-3 min-w-0">
-          {/* Couple Joy: Twin Connected Avatars with Pulse Link */}
+          {/* Couple Joy: Twin Connected Avatars */}
           <div className="flex items-center shrink-0 relative">
-            {/* My Avatar (clickable to set my status) */}
             <div
               className="relative z-10 cursor-pointer active:scale-95 transition-transform"
               onClick={(e) => {
@@ -264,42 +265,39 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
               <ColoredAvatar avatar={myPartner?.avatar || 'heart'} name={myName} size="md" />
               {myBatteryTier && (
                 <span
-                  className={`absolute -top-1 -left-1 px-1.5 py-0.5 rounded-full text-[9px] font-black border ring-1 ring-[var(--surface-solid)] shadow-2xs ${myBatteryTier.badgeClass}`}
+                  className={`absolute -top-1 -left-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold border ring-1 ring-[var(--surface-solid)] ${myBatteryTier.badgeClass}`}
                 >
                   {myBatteryTier.icon}
                 </span>
               )}
             </div>
 
-            {/* Connected Love Bridge Icon */}
-            <div className="relative -mx-2 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--accent)] shadow-xs">
+            <div className="relative -mx-2 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--accent)]">
               <Heart className="w-3.5 h-3.5 fill-[var(--accent)]" aria-hidden="true" />
             </div>
 
-            {/* Partner Avatar with Online Indicator */}
             <div className="relative z-10">
               <ColoredAvatar avatar={safeOtherPartner.avatar || 'heart'} name={partnerName} size="md" />
               <span
-                className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full ring-2 ring-[var(--surface-solid)] ${
-                  partnerStatusInfo.isOnline ? 'bg-emerald-500' : 'bg-zinc-400'
+                className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full ring-2 ring-[var(--surface-blush)] ${
+                  partnerStatusInfo.isOnline ? 'bg-[var(--sage)]' : 'bg-[var(--text-3)]'
                 }`}
               />
             </div>
           </div>
 
-          {/* Partner Name & Online Indicator */}
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-base sm:text-lg text-[var(--text)] tracking-tight truncate">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-semibold text-base sm:text-lg text-[var(--text)] tracking-tight truncate">
                 {partnerName}
               </span>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold shrink-0">
+              <span className="inline-flex items-center gap-1 text-xs font-medium shrink-0">
                 <span
-                  className={`w-2 h-2 rounded-full shrink-0 ${
-                    partnerStatusInfo.isOnline ? 'bg-emerald-500' : 'bg-zinc-400'
+                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                    partnerStatusInfo.isOnline ? 'bg-[var(--sage)]' : 'bg-[var(--text-3)]'
                   }`}
                 />
-                <span className={partnerStatusInfo.isOnline ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-[var(--text-3)]'}>
+                <span className={partnerStatusInfo.isOnline ? 'text-[var(--sage-text)] font-medium' : 'text-[var(--text-3)]'}>
                   {partnerStatusInfo.statusText}
                 </span>
               </span>
@@ -316,7 +314,7 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
                   e.stopPropagation();
                   onSetStartDate?.();
                 }}
-                className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:underline font-bold cursor-pointer mt-0.5"
+                className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:underline font-semibold cursor-pointer mt-0.5"
               >
                 <CalendarHeart className="w-3 h-3" />
                 <span>Указать дату союза</span>
@@ -325,84 +323,89 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
           </div>
         </div>
 
-        {/* Right Action: Chevron and Streak */}
-        <div className="flex items-center gap-2 shrink-0 z-10">
+        {/* Right Status Pills: Streak (blush-burgundy) + Battery (cool sage) + Details Chevron */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 z-10">
           {streakDaysCount > 0 && (
-            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--text)] font-semibold text-[12px] tabular-nums border border-[var(--divider)]">
+            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--burgundy-tint)] text-[var(--accent)] font-semibold text-[12px] tabular-nums border border-[var(--surface-blush-border)]">
               <Flame className="w-3.5 h-3.5 text-[var(--accent)] stroke-[2]" aria-hidden="true" />
               <span>{streakDaysCount} дн.</span>
             </div>
           )}
-          <div className="w-8 h-8 rounded-full bg-[var(--surface-2)] text-[var(--text-3)] group-hover:text-[var(--text)] group-hover:bg-[var(--surface-hover)] flex items-center justify-center transition-colors">
+
+          {onOpenMyStatus && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenMyStatus();
+              }}
+              className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--sage-text)] bg-[var(--sage-tint)] hover:opacity-90 px-2.5 py-1 rounded-full border border-[var(--sage-border)] transition-opacity cursor-pointer active:scale-[0.98]"
+              title="Указать мой заряд и настроение"
+            >
+              <Battery className="w-3.5 h-3.5 text-[var(--sage)] stroke-[2]" aria-hidden="true" />
+              <span className="tabular-nums">
+                {myEnergy !== undefined ? `${myEnergy}%` : 'Указать мой заряд'}
+              </span>
+            </button>
+          )}
+
+          <div className="w-8 h-8 rounded-full bg-[var(--surface-solid)] text-[var(--text-3)] group-hover:text-[var(--text)] border border-[var(--surface-blush-border)] flex items-center justify-center transition-colors">
             <ChevronRight className="w-4 h-4 stroke-[1.75]" />
           </div>
         </div>
       </div>
 
-      {/* Row 2: Tactile Status Chips */}
-      <div className="flex items-center gap-2 flex-wrap z-10 pt-0.5">
-        {onOpenMyStatus && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenMyStatus();
-            }}
-            className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--text)] bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] px-3 py-1.5 rounded-[10px] border border-[var(--divider)] transition-colors cursor-pointer active:scale-[0.98]"
-            title="Указать мой заряд и настроение"
-          >
-            <Battery className="w-3.5 h-3.5 text-[var(--text-2)] stroke-[1.75]" aria-hidden="true" />
-            <span className="tabular-nums">{myEnergy !== undefined ? `Мой заряд: ${myEnergy}%` : 'Указать мой заряд'}</span>
-          </button>
-        )}
+      {/* Optional Partner Energy / Mood Row */}
+      {(partnerBatteryTier || partnerCarePreset || isPartnerMoodSet) && (
+        <div className="flex items-center gap-2 flex-wrap z-10">
+          {partnerBatteryTier && partnerEnergy !== undefined && (
+            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)]">
+              <span>{partnerBatteryTier.icon}</span>
+              <span className="tabular-nums">{partnerEnergy}%</span>
+              <span className="opacity-85 font-medium">{partnerBatteryTier.label}</span>
+            </span>
+          )}
 
-        {partnerBatteryTier && partnerEnergy !== undefined && (
-          <span
-            className={`inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full border shadow-2xs ${partnerBatteryTier.badgeClass}`}
-          >
-            <span>{partnerBatteryTier.icon}</span>
-            <span>{partnerEnergy}%</span>
-            <span className="opacity-80 font-medium">{partnerBatteryTier.label}</span>
-          </span>
-        )}
+          {partnerCarePreset && (
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-2)] bg-[var(--surface-solid)] px-2.5 py-1 rounded-full border border-[var(--surface-blush-border)]">
+              <span>{partnerCarePreset.icon}</span>
+              <span>{partnerCarePreset.label}</span>
+            </span>
+          )}
 
-        {partnerCarePreset && (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-2)] bg-[var(--surface-2)] px-2.5 py-1.5 rounded-full border border-[var(--divider)]">
-            <span>{partnerCarePreset.icon}</span>
-            <span>{partnerCarePreset.label}</span>
-          </span>
-        )}
-
-        {isPartnerMoodSet && (
-          <span className="inline-flex items-center gap-1 text-xs text-[var(--text)] font-medium bg-[var(--surface-2)] px-2.5 py-1.5 rounded-full border border-[var(--divider)]">
-            <span>{safeOtherPartner.currentMood.emoji || '✨'}</span>
-            <span className="text-[var(--accent)] font-semibold">{safeOtherPartner.currentMood.label}</span>
-          </span>
-        )}
-      </div>
+          {isPartnerMoodSet && (
+            <span className="inline-flex items-center gap-1 text-xs text-[var(--text)] font-medium bg-[var(--surface-solid)] px-2.5 py-1 rounded-full border border-[var(--surface-blush-border)]">
+              <span>{safeOtherPartner.currentMood.emoji || '✨'}</span>
+              <span className="text-[var(--accent)] font-semibold">{safeOtherPartner.currentMood.label}</span>
+            </span>
+          )}
+        </div>
+      )}
 
       {/* Contextual Care Advice Banner */}
       {careSuggestion && (
-        <div
-          className={`w-full p-2.5 sm:p-3 rounded-2xl flex items-center justify-between gap-2.5 text-xs border transition-all z-10 ${
-            careSuggestion.tier === 'rose'
-              ? 'bg-rose-500/10 border-rose-500/25 text-rose-800 dark:text-rose-200'
-              : careSuggestion.tier === 'amber'
-              ? 'bg-amber-500/10 border-amber-500/25 text-amber-800 dark:text-amber-200'
-              : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-800 dark:text-emerald-200'
-          }`}
-        >
+        <div className="w-full p-2.5 sm:p-3 rounded-2xl flex items-center justify-between gap-2.5 text-xs bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--text)] z-10">
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-base shrink-0">{careSuggestion.actionIcon}</span>
             <div className="min-w-0">
-              <span className="font-bold mr-1.5">Совет заботы: {careSuggestion.headline}.</span>
-              <span className="opacity-90">{careSuggestion.advice}</span>
+              <span className="font-semibold mr-1.5">Совет заботы: {careSuggestion.headline}.</span>
+              <span className="text-[var(--text-2)]">{careSuggestion.advice}</span>
             </div>
           </div>
-          <span className="text-xs font-bold shrink-0 opacity-90 hidden sm:inline-flex items-center gap-1">
+          <span className="text-xs font-semibold text-[var(--accent)] shrink-0 hidden sm:inline-flex items-center gap-1">
             <span>{careSuggestion.actionLabel}</span>
             <span>→</span>
           </span>
+        </div>
+      )}
+
+      {/* Integrated Primary Action CTA Slot (Bright Cherry Red Hug Button) */}
+      {footer && (
+        <div
+          className="pt-0.5 z-20"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {footer}
         </div>
       )}
     </section>

@@ -72,15 +72,22 @@ export const ColoredIcon: React.FC<ColoredIconProps> = ({
     );
   }
 
+  if (variant === 'solid') {
+    return (
+      <div
+        className={`inline-flex items-center justify-center flex-shrink-0 transition-transform ${sizeCfg.box} text-white ${className}`}
+        style={{ backgroundColor: pal.solid }}
+      >
+        <IconComponent className={`${sizeCfg.icon} text-white ${iconClassName}`} />
+      </div>
+    );
+  }
+
   return (
     <div
-      className={`inline-flex items-center justify-center flex-shrink-0 transition-transform ${sizeCfg.box} text-white shadow-xs ${className}`}
-      style={{
-        background: `linear-gradient(135deg, ${pal.from}, ${pal.to})`,
-        boxShadow: `inset 0 1px 1.5px rgba(255,255,255,0.45), 0 3px 10px ${pal.glow}`,
-      }}
+      className={`inline-flex items-center justify-center flex-shrink-0 border transition-transform ${sizeCfg.box} ${pal.bg} ${pal.text} ${pal.ring} ${className}`}
     >
-      <IconComponent className={`${sizeCfg.icon} text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)] ${iconClassName}`} />
+      <IconComponent className={`${sizeCfg.icon} ${iconClassName}`} />
     </div>
   );
 };
@@ -142,6 +149,7 @@ export const ColoredAvatar: React.FC<{
   size?: 'sm' | 'md' | 'lg' | 'xl';
   className?: string;
 }> = ({ avatar, name = '', size = 'md', className = '' }) => {
+  const [imgError, setImgError] = React.useState(false);
   const meta = getAvatarProfileMeta(avatar);
   const Icon = meta.icon;
   const pal = COLOR_CLASSES[meta.color];
@@ -164,12 +172,13 @@ export const ColoredAvatar: React.FC<{
       ? 'w-7 h-7'
       : 'w-11 h-11';
 
-  if (avatar && (avatar.startsWith('http') || avatar.startsWith('/'))) {
+  if (avatar && !imgError && (avatar.startsWith('http') || avatar.startsWith('/'))) {
     return (
       <img
         src={avatar}
         alt={name}
-        className={`${sizeBox} object-cover border border-[var(--divider)] shadow-xs ${className}`}
+        onError={() => setImgError(true)}
+        className={`${sizeBox} object-cover border border-[var(--divider)] ${className}`}
         referrerPolicy="no-referrer"
       />
     );
@@ -177,7 +186,7 @@ export const ColoredAvatar: React.FC<{
 
   return (
     <div
-      className={`inline-flex items-center justify-center flex-shrink-0 border transition-transform shadow-xs ${sizeBox} ${pal.bg} ${pal.text} ${pal.ring} ${className}`}
+      className={`inline-flex items-center justify-center flex-shrink-0 border transition-transform ${sizeBox} ${pal.bg} ${pal.text} ${pal.ring} ${className}`}
     >
       <Icon className={iconSize} />
     </div>

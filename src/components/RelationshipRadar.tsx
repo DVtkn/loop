@@ -168,24 +168,23 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
   return (
     <div className={`space-y-5 ${className}`}>
       {/* 1. Radar Card Container with Header and Tab Switcher */}
-      <div className="p-5 sm:p-6 rounded-[28px] bg-[var(--surface)] border border-[var(--divider)] shadow-2xs space-y-4 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-36 h-36 bg-[var(--accent)]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="p-5 sm:p-6 rounded-[22px] bg-[var(--surface-solid)] border border-[var(--divider)] space-y-4 relative overflow-hidden">
 
         {/* Card Header */}
         <div className="flex items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <span className="text-[11px] font-bold text-[var(--accent)]">Аналитика союза • 6 сфер</span>
-            <h3 className="text-lg font-bold text-[var(--text)] tracking-tight">Радар гармонии союза</h3>
+            <span className="text-[11px] font-semibold text-[var(--accent)]">Аналитика союза • 6 сфер</span>
+            <h3 className="text-lg font-semibold text-[var(--text)] tracking-tight">Радар гармонии союза</h3>
           </div>
 
           {viewMode === 'both' && isBothCompleted && (
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] text-xs font-bold border border-[var(--accent)]/20 shadow-2xs">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--sage-tint)] text-[var(--sage-text)] text-xs font-semibold border border-[var(--sage-border)] tabular-nums">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{overallScore}% {getStatusLabel(overallScore)}</span>
             </div>
           )}
           {viewMode === 'both' && !isBothCompleted && hasAnyData && (
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-semibold border border-amber-500/20 shadow-2xs">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--taupe-tint)] text-[var(--taupe)] text-xs font-semibold border border-[var(--taupe-border)]">
               <span>Калибровка</span>
             </div>
           )}
@@ -263,10 +262,10 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
                     type="button"
                     onClick={handleRemindPartner}
                     disabled={reminded}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] ${
                       reminded
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
-                        : 'bg-[var(--surface-blush)] text-[var(--accent)] hover:opacity-90'
+                        ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)]'
+                        : 'bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white'
                     }`}
                   >
                     {reminded ? (
@@ -342,10 +341,10 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
                     type="button"
                     onClick={handleRemindPartner}
                     disabled={reminded}
-                    className={`mt-2 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
+                    className={`mt-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] ${
                       reminded
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
-                        : 'bg-[var(--surface-blush)] text-[var(--accent)] hover:opacity-90'
+                        ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)]'
+                        : 'bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white'
                     }`}
                   >
                     {reminded ? 'Напоминание отправлено' : 'Напомнить партнёру'}
@@ -397,10 +396,10 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
                     type="button"
                     onClick={handleRemindPartner}
                     disabled={reminded}
-                    className={`mt-2 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
+                    className={`mt-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] ${
                       reminded
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
-                        : 'bg-[var(--surface-blush)] text-[var(--accent)] hover:opacity-90'
+                        ? 'bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)]'
+                        : 'bg-[var(--burgundy)] hover:bg-[var(--burgundy-hover)] text-white'
                     }`}
                   >
                     {reminded ? 'Напоминание отправлено' : 'Напомнить партнёру'}

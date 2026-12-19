@@ -88,7 +88,7 @@ export const InviteBuilderModal: React.FC<InviteBuilderModalProps> = ({
 
         {inviteSentSuccess ? (
           <div className="py-8 text-center space-y-3">
-            <div className="w-16 h-16 mx-auto rounded-3xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-[var(--sage-tint)] border border-[var(--sage-border)] text-[var(--sage-text)] flex items-center justify-center">
               <CheckCircle2 className="w-9 h-9" />
             </div>
             <h4 className="text-lg font-bold text-[var(--text)]">

@@ -49,12 +49,12 @@ export const ReviewDateModal: React.FC<ReviewDateModalProps> = ({
           >
             <Star
               className={`w-5 h-5 ${
-                star <= reviewRating ? 'fill-amber-400 text-amber-400' : 'text-gray-300'
+                star <= reviewRating ? 'fill-[var(--coral)] text-[var(--coral)]' : 'text-[var(--divider)]'
               }`}
             />
           </button>
         ))}
-        <span className="text-xs font-bold text-amber-500 ml-1">
+        <span className="text-xs font-semibold text-[var(--accent)] ml-1">
           {reviewRating === 5
             ? 'Превосходно! (+200 XP)'
             : reviewRating === 4

@@ -64,46 +64,46 @@ export const HugButtonWithMenu: React.FC<HugButtonWithMenuProps> = ({
     };
   }, [showLongPressHint]);
 
-  // Emotional signals for long-press contextual menu
+  // Emotional signals for long-press contextual menu — Editorial Cherry / Burgundy / Sage palette
   const EMOTIONAL_SIGNALS = [
     {
       id: 'hug',
       label: 'Обнять',
       icon: Heart,
-      bg: 'bg-rose-500/15 dark:bg-rose-500/25',
-      color: 'text-rose-500 dark:text-rose-400',
+      bg: 'bg-[var(--surface-blush)]',
+      color: 'text-[var(--accent)]',
       action: () => onSendHug(),
     },
     {
       id: 'thinking',
       label: 'Думаю о тебе',
       icon: Sparkles,
-      bg: 'bg-amber-500/15 dark:bg-amber-500/25',
-      color: 'text-amber-500 dark:text-amber-400',
+      bg: 'bg-[var(--taupe-tint)]',
+      color: 'text-[var(--taupe)]',
       action: () => onSendSpecificTap('thinking', 'Думаю о тебе прямо сейчас ✨', 'Думаю о тебе'),
     },
     {
       id: 'miss',
       label: 'Скучаю',
       icon: Mail,
-      bg: 'bg-pink-500/15 dark:bg-pink-500/25',
-      color: 'text-pink-500 dark:text-pink-400',
+      bg: 'bg-[var(--burgundy-tint)]',
+      color: 'text-[var(--burgundy)] dark:text-[var(--coral)]',
       action: () => onSendSpecificTap('miss', 'Очень скучаю по тебе 💌', 'Скучаю'),
     },
     {
       id: 'kiss',
       label: 'Поцелуй',
       icon: Flame,
-      bg: 'bg-red-500/15 dark:bg-red-500/25',
-      color: 'text-red-500 dark:text-red-400',
+      bg: 'bg-[var(--surface-blush)]',
+      color: 'text-[var(--accent)]',
       action: () => onSendSpecificTap('kiss', 'Отправлен нежный поцелуй 💋', 'Поцелуй'),
     },
     {
       id: 'grateful',
       label: 'Ценю тебя',
       icon: ThumbsUp,
-      bg: 'bg-emerald-500/15 dark:bg-emerald-500/25',
-      color: 'text-emerald-600 dark:text-emerald-400',
+      bg: 'bg-[var(--sage-tint)]',
+      color: 'text-[var(--sage-text)]',
       action: () => onSendSpecificTap('grateful', 'Спасибо тебе за то, что ты есть! ❤️', 'Ценю тебя'),
     },
   ];
@@ -247,7 +247,7 @@ export const HugButtonWithMenu: React.FC<HugButtonWithMenuProps> = ({
           triggerHaptic('light');
         }}
         className={`w-full py-3.5 sm:py-4 px-5 rounded-[18px] flex items-center justify-between gap-4 cursor-pointer relative overflow-hidden transition-all duration-200 select-none ${
-          quickHugSent ? 'bg-emerald-600 text-white shadow-sm' : 'hug-btn-primary'
+          quickHugSent ? 'bg-[var(--sage)] text-white' : 'hug-btn-primary'
         }`}
         title="Тап — обнять. Удержание или меню справа — выбор знака внимания"
       >

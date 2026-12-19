@@ -119,14 +119,14 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
         onDragStart={() => setIsSwiping(true)}
         onDragEnd={handleDragEnd}
         style={{ x, rotate }}
-        className="w-full bg-linear-to-b from-[var(--surface-solid)] to-[var(--surface-2)]/30 border border-[var(--card-border)] rounded-[32px] p-6 sm:p-8 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] relative overflow-hidden flex flex-col justify-between min-h-[380px] transition-shadow duration-300"
+        className="w-full bg-[var(--surface-solid)] border border-[var(--divider)] rounded-[22px] p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between min-h-[380px] transition-colors duration-300"
       >
         {/* Swipe Visual Badges (Right / Left) */}
         {isBinaryOrTernary && (
           <>
             <motion.div
               style={{ opacity: opacityRight }}
-              className="absolute top-6 right-6 z-20 pointer-events-none px-4 py-1.5 rounded-2xl bg-emerald-500 text-white font-black text-sm tracking-wide uppercase border-2 border-white shadow-lg rotate-12 flex items-center gap-1.5"
+              className="absolute top-6 right-6 z-20 pointer-events-none px-4 py-1.5 rounded-2xl bg-[var(--sage)] text-white font-semibold text-sm tracking-wide uppercase border-2 border-white rotate-12 flex items-center gap-1.5"
             >
               <Heart className="w-4 h-4 fill-white" />
               <span>ТОЧНО ДА</span>
@@ -134,7 +134,7 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
 
             <motion.div
               style={{ opacity: opacityLeft }}
-              className="absolute top-6 left-6 z-20 pointer-events-none px-4 py-1.5 rounded-2xl bg-rose-500 text-white font-black text-sm tracking-wide uppercase border-2 border-white shadow-lg -rotate-12 flex items-center gap-1.5"
+              className="absolute top-6 left-6 z-20 pointer-events-none px-4 py-1.5 rounded-2xl bg-[var(--accent)] text-white font-semibold text-sm tracking-wide uppercase border-2 border-white -rotate-12 flex items-center gap-1.5"
             >
               <X className="w-4 h-4 stroke-[3]" />
               <span>СКОРЕЕ НЕТ</span>
@@ -146,7 +146,7 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center text-xs font-black">
+              <span className="w-7 h-7 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center text-xs font-semibold">
                 {currentIndex + 1}
               </span>
               <span className="text-xs font-semibold text-[var(--text-3)]">
@@ -155,14 +155,14 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
             </div>
 
             {q.type === 'ipsative' && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold border border-indigo-500/20">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[var(--burgundy-tint)] text-[var(--burgundy)] dark:text-[var(--coral)] text-[11px] font-semibold border border-[var(--burgundy-border)]">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Оба варианта важны</span>
               </span>
             )}
 
             {q.type === 'forced_vulnerability' && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[11px] font-bold border border-rose-500/20">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[var(--surface-blush)] text-[var(--accent)] text-[11px] font-semibold border border-[var(--surface-blush-border)]">
                 <HeartHandshake className="w-3.5 h-3.5" />
                 <span>Честность</span>
               </span>
@@ -221,10 +221,10 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
                     type="button"
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleSelectOption(opt.value)}
-                    className={`w-full p-3.5 sm:p-4 rounded-2xl border text-left transition-all flex items-center justify-between cursor-pointer group ${
+                    className={`w-full min-h-[48px] p-3.5 sm:p-4 rounded-2xl border text-left transition-colors flex items-center justify-between cursor-pointer group ${
                       isSelected
-                        ? 'border-[var(--accent)] bg-linear-to-r from-[var(--surface-blush)] to-[var(--surface-2)] font-bold text-[var(--text)] shadow-md ring-2 ring-[var(--accent)]/25'
-                        : 'border-[var(--divider)] bg-[var(--surface-2)]/60 hover:bg-[var(--surface-2)] hover:border-[var(--text-3)] text-[var(--text-2)] hover:text-[var(--text)]'
+                        ? 'border-[var(--accent)] bg-[var(--surface-blush)] font-semibold text-[var(--text)]'
+                        : 'border-[var(--stone-border)] bg-[var(--stone-tint)] hover:bg-[var(--surface-hover)] text-[var(--text-2)] hover:text-[var(--text)]'
                     }`}
                   >
                     <div className="flex items-center gap-3 pr-2">
@@ -268,10 +268,10 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
                     type="button"
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleSelectOption(opt.value)}
-                    className={`w-full p-4 sm:p-4.5 rounded-[22px] border text-left transition-all flex items-start gap-3.5 cursor-pointer group ${
+                    className={`w-full min-h-[48px] p-4 sm:p-4.5 rounded-2xl border text-left transition-colors flex items-start gap-3.5 cursor-pointer group ${
                       isSelected
-                        ? 'border-[var(--accent)] bg-linear-to-r from-[var(--surface-blush)] to-[var(--surface-solid)] font-bold text-[var(--text)] shadow-md ring-2 ring-[var(--accent)]/25'
-                        : 'border-[var(--card-border)] bg-[var(--surface-solid)] hover:bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] shadow-2xs'
+                        ? 'border-[var(--accent)] bg-[var(--surface-blush)] font-semibold text-[var(--text)]'
+                        : 'border-[var(--divider)] bg-[var(--surface-solid)] hover:bg-[var(--surface-hover)] text-[var(--text-2)] hover:text-[var(--text)]'
                     }`}
                   >
                     <div
@@ -302,7 +302,7 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
             <button
               type="button"
               onClick={() => handleSelectOption(q.options[0].value)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-rose-500 font-bold"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-[var(--surface-blush)] transition-colors cursor-pointer text-[var(--accent)] font-semibold"
             >
               <ThumbsDown className="w-3.5 h-3.5" />
               <span>{q.options[0].label}</span>
@@ -311,7 +311,7 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
             <button
               type="button"
               onClick={() => handleSelectOption(q.options[1].value)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-emerald-500 font-bold"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-[var(--sage-tint)] transition-colors cursor-pointer text-[var(--sage-text)] font-semibold"
             >
               <ThumbsUp className="w-3.5 h-3.5" />
               <span>{q.options[1].label}</span>
@@ -321,13 +321,13 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
 
         {/* Partner Prediction Mini-Quest (Gamification) */}
         {partnerAnswer !== undefined && partnerAnswer !== null && (
-          <div className="mt-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex flex-col gap-2">
+          <div className="mt-4 p-3.5 rounded-2xl bg-[var(--taupe-tint)] border border-[var(--taupe-border)] flex flex-col gap-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span className="font-semibold text-[var(--taupe)] flex items-center gap-1">
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Мини-игра: Угадай выбор {partnerName}</span>
               </span>
-              <span className="text-[11px] font-black px-1.5 py-0.5 rounded-md bg-amber-500 text-white">
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--burgundy)] text-white">
                 +50 XP
               </span>
             </div>
@@ -339,7 +339,7 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
                     key={`predict-${opt.label}`}
                     type="button"
                     onClick={() => handlePredictPartner(opt.value)}
-                    className="px-2.5 py-1 text-xs rounded-lg border border-amber-400/40 bg-[var(--surface-solid)] hover:bg-amber-100 dark:hover:bg-amber-950/40 text-[var(--text)] transition-colors cursor-pointer"
+                    className="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--taupe-border)] bg-[var(--surface-solid)] hover:bg-[var(--surface-hover)] text-[var(--text)] transition-colors cursor-pointer"
                   >
                     {opt.label.slice(0, 22)}...
                   </button>
@@ -352,13 +352,13 @@ export const GamifiedQuestionCard: React.FC<GamifiedQuestionCardProps> = ({
                 className="text-xs pt-1 font-semibold flex items-center gap-2"
               >
                 {String(predictedPartnerVal) === String(partnerAnswer) ? (
-                  <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                    <Flame className="w-4 h-4 text-orange-500 animate-bounce" />
-                    Бинго! Вы идеально чувствуете друг друга (+50 XP) 🎉
+                  <span className="text-[var(--sage-text)] flex items-center gap-1">
+                    <Flame className="w-4 h-4 text-[var(--accent)]" />
+                    Бинго! Вы идеально чувствуете друг друга (+50 XP)
                   </span>
                 ) : (
-                  <span className="text-amber-600 dark:text-amber-400">
-                    💡 Интересно! {partnerName} выбрал(а) другой ответ. Будет что обсудить вечером!
+                  <span className="text-[var(--taupe)]">
+                    Интересно! {partnerName} выбрал(а) другой ответ. Будет что обсудить вечером!
                   </span>
                 )}
               </motion.div>

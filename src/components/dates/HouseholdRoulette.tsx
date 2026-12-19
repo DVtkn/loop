@@ -239,7 +239,7 @@ export const HouseholdRoulette: React.FC<HouseholdRouletteProps> = ({
       <div className="p-4 sm:p-6 rounded-3xl bg-[var(--surface)] border border-[var(--divider)] shadow-xs relative flex flex-col items-center justify-center">
         {/* Banner Header */}
         <div className="w-full text-center mb-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 text-xs font-bold mb-1.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--taupe-tint)] text-[var(--taupe)] border border-[var(--taupe-border)] text-xs font-semibold mb-1.5">
             <Dices className="w-3.5 h-3.5" />
             Честный жребий
           </div>
@@ -263,7 +263,7 @@ export const HouseholdRoulette: React.FC<HouseholdRouletteProps> = ({
               transition: needleTwitch ? 'transform 0.04s ease-out' : 'transform 0.14s ease-out',
             }}
           >
-            <div className="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[22px] border-t-rose-500 drop-shadow-sm filter" />
+            <div className="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[22px] border-t-[var(--accent)]" />
           </div>
 
           {/* Rotating Wheel Body */}
@@ -344,16 +344,16 @@ export const HouseholdRoulette: React.FC<HouseholdRouletteProps> = ({
               className={`w-full h-full rounded-full bg-[var(--surface)] text-[var(--text)] border-3 border-[var(--divider)] shadow-lg flex flex-col items-center justify-center gap-0.5 cursor-pointer active:scale-95 transition-all min-h-[44px] min-w-[44px] ${
                 isSpinning
                   ? 'opacity-80 cursor-not-allowed scale-95'
-                  : 'hover:border-indigo-500 hover:scale-105'
+                  : 'hover:border-[var(--accent)] hover:scale-105'
               }`}
               aria-label="Крутить рулетку"
             >
               <RotateCw
-                className={`w-5 h-5 text-indigo-500 dark:text-indigo-400 ${
+                className={`w-5 h-5 text-[var(--accent)] ${
                   isSpinning ? 'animate-spin' : ''
                 }`}
               />
-              <span className="text-[10px] sm:text-xs font-bold leading-tight uppercase tracking-wider">
+              <span className="text-[10px] sm:text-xs font-semibold leading-tight uppercase tracking-wider">
                 {isSpinning ? '...' : 'Крутить'}
               </span>
             </button>
@@ -366,7 +366,7 @@ export const HouseholdRoulette: React.FC<HouseholdRouletteProps> = ({
             type="button"
             onClick={handleSpin}
             disabled={isSpinning}
-            className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-transform active:scale-98 disabled:opacity-50 min-h-[44px]"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.98] disabled:opacity-50 min-h-[44px] cursor-pointer"
           >
             <RotateCw className={`w-4 h-4 ${isSpinning ? 'animate-spin' : ''}`} />
             <span>{isSpinning ? 'Рулетка крутится...' : 'Испытать жребий'}</span>
@@ -375,34 +375,35 @@ export const HouseholdRoulette: React.FC<HouseholdRouletteProps> = ({
 
         {/* Gamification Tip */}
         <div className="mt-3 flex items-center gap-1.5 text-xs text-[var(--text-2)]">
-          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+          <Sparkles className="w-3.5 h-3.5 text-[var(--taupe)]" />
           <span>Каждый принятый жребий приносит <strong>+15 XP</strong> в баланс пары</span>
         </div>
       </div>
 
       {/* Celebration Modal / Victory Announcement */}
       {showCelebration && selectedItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-[var(--surface)] border border-[var(--divider)] rounded-3xl p-5 sm:p-6 max-w-sm w-full shadow-2xl text-center space-y-4 animate-scaleUp">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-3xl shadow-xs">
+        <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-[var(--surface-solid)] border border-[var(--divider)] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-6 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] max-w-sm w-full text-center space-y-4 animate-slideUp">
+            <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden shrink-0" />
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center text-3xl">
               <Trophy className="w-7 h-7" />
             </div>
 
             <div>
-              <span className="px-3 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-full text-xs font-bold">
+              <span className="px-3 py-1 bg-[var(--burgundy-tint)] text-[var(--burgundy)] dark:text-[var(--coral)] border border-[var(--burgundy-border)] rounded-full text-xs font-semibold">
                 Жребий брошен!
               </span>
-              <h3 className="text-xl font-extrabold text-[var(--text)] mt-2">
+              <h3 className="text-xl font-semibold text-[var(--text)] mt-2">
                 {selectedItem.title}
               </h3>
             </div>
 
             {/* Assignee Card */}
-            <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] text-center space-y-1">
+            <div className="p-3.5 rounded-2xl bg-[var(--stone-tint)] border border-[var(--stone-border)] text-center space-y-1">
               <p className="text-xs text-[var(--text-2)] font-medium">
                 Сегодня это делает:
               </p>
-              <p className="text-lg font-bold text-indigo-600 dark:text-indigo-400">
+              <p className="text-lg font-semibold text-[var(--accent)]">
                 {selectedItem.emoji} {assignee}
               </p>
               <p className="text-[11px] text-[var(--text-2)] italic mt-1">
@@ -418,7 +419,7 @@ export const HouseholdRoulette: React.FC<HouseholdRouletteProps> = ({
                 type="button"
                 onClick={handleClaimXP}
                 disabled={xpClaimed}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm shadow-md hover:brightness-105 active:scale-98 transition-all flex items-center justify-center gap-2 min-h-[44px]"
+                className="w-full py-3 px-4 rounded-xl bg-[var(--sage)] hover:opacity-90 text-white font-semibold text-sm active:scale-[0.98] transition-colors flex items-center justify-center gap-2 min-h-[44px] cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>{xpClaimed ? 'Жребий принят! (+15 XP)' : 'Принять жребий (+15 XP)'}</span>
@@ -512,12 +513,12 @@ export const HouseholdRoulette: React.FC<HouseholdRouletteProps> = ({
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
                     placeholder="Например: Заправить кровать 🛏️"
-                    className="flex-1 px-3 py-2 text-base rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-[var(--text)] placeholder-[var(--text-2)] focus:outline-hidden focus:border-indigo-500 min-h-[44px]"
+                    className="flex-1 px-3 py-2 text-base rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)] text-[var(--text)] placeholder-[var(--text-2)] focus:outline-hidden focus:border-[var(--accent)] min-h-[44px]"
                   />
                   <button
                     type="submit"
                     disabled={!newTitle.trim()}
-                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-xs disabled:opacity-40 min-h-[44px] flex items-center justify-center gap-1 shrink-0"
+                    className="px-4 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-xs disabled:opacity-40 min-h-[44px] flex items-center justify-center gap-1 shrink-0 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Добавить</span>
@@ -530,14 +531,14 @@ export const HouseholdRoulette: React.FC<HouseholdRouletteProps> = ({
                 <span className="text-[11px] font-medium text-[var(--text-2)] mb-1 block">
                   Иконка задания:
                 </span>
-                <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto p-1 bg-[var(--surface-2)] rounded-xl border border-[var(--divider)]">
+                <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto p-1 bg-[var(--stone-tint)] rounded-xl border border-[var(--stone-border)]">
                   {ROULETTE_EMOJI_SUGGESTIONS.map((em) => (
                     <button
                       key={em}
                       type="button"
                       onClick={() => setNewEmoji(em)}
                       className={`w-7 h-7 rounded-lg text-sm flex items-center justify-center transition-transform min-h-[32px] min-w-[32px] ${
-                        newEmoji === em ? 'bg-indigo-500/20 scale-110 ring-2 ring-indigo-500' : 'hover:bg-[var(--surface)]'
+                        newEmoji === em ? 'bg-[var(--surface-blush)] scale-110 ring-2 ring-[var(--accent)]' : 'hover:bg-[var(--surface-solid)]'
                       }`}
                     >
                       {em}
@@ -558,7 +559,7 @@ export const HouseholdRoulette: React.FC<HouseholdRouletteProps> = ({
                       type="button"
                       onClick={() => setNewColor(col)}
                       className={`w-6 h-6 rounded-full shrink-0 transition-transform min-h-[32px] min-w-[32px] ${
-                        newColor === col ? 'ring-2 ring-offset-2 ring-indigo-500 scale-110' : ''
+                        newColor === col ? 'ring-2 ring-offset-2 ring-[var(--accent)] scale-110' : ''
                       }`}
                       style={{ backgroundColor: col }}
                       aria-label={`Выбрать цвет ${col}`}

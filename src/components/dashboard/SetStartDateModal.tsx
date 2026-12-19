@@ -42,23 +42,25 @@ export const SetStartDateModal: React.FC<SetStartDateModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-fade-in">
-      <div className="w-full max-w-sm bg-[var(--surface-solid)] border border-[var(--divider)] rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4 relative animate-scale-up">
+    <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center sm:p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
+      <div className="w-full max-w-sm bg-[var(--surface-solid)] border border-[var(--divider)] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-6 pb-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+1rem))] flex flex-col gap-4 relative animate-slideUp">
+        <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto sm:hidden shrink-0" />
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-[var(--divider)]">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center shrink-0">
               <CalendarHeart className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-[var(--text)] leading-tight">Дата начала отношений</h3>
+              <h3 className="text-base font-semibold text-[var(--text)] leading-tight">Дата начала отношений</h3>
               <p className="text-[11px] text-[var(--text-2)] mt-0.5">Для точного отсчёта дней вместе</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
+            aria-label="Закрыть"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center active:scale-95 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -72,7 +74,7 @@ export const SetStartDateModal: React.FC<SetStartDateModalProps> = ({
             max={todayStr}
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
-            className="w-full px-3.5 py-3 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] text-[var(--text)] font-medium text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 transition-all cursor-pointer"
+            className="w-full min-h-[44px] px-3.5 py-3 rounded-xl bg-[var(--stone-tint)] border border-[var(--stone-border)] text-[var(--text)] font-medium text-sm focus:outline-none focus:border-[var(--accent)] transition-colors cursor-pointer"
           />
         </div>
 
@@ -83,21 +85,21 @@ export const SetStartDateModal: React.FC<SetStartDateModalProps> = ({
             <button
               type="button"
               onClick={() => setPreset(1)}
-              className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--divider)] text-xs text-[var(--text)] transition-all cursor-pointer"
+              className="px-3 py-2 min-h-[36px] rounded-lg bg-[var(--stone-tint)] hover:bg-[var(--surface-hover)] border border-[var(--stone-border)] text-xs text-[var(--text)] transition-colors cursor-pointer"
             >
               1 год назад
             </button>
             <button
               type="button"
               onClick={() => setPreset(2)}
-              className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--divider)] text-xs text-[var(--text)] transition-all cursor-pointer"
+              className="px-3 py-2 min-h-[36px] rounded-lg bg-[var(--stone-tint)] hover:bg-[var(--surface-hover)] border border-[var(--stone-border)] text-xs text-[var(--text)] transition-colors cursor-pointer"
             >
               2 года назад
             </button>
             <button
               type="button"
               onClick={() => setPreset(3)}
-              className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--divider)] text-xs text-[var(--text)] transition-all cursor-pointer"
+              className="px-3 py-2 min-h-[36px] rounded-lg bg-[var(--stone-tint)] hover:bg-[var(--surface-hover)] border border-[var(--stone-border)] text-xs text-[var(--text)] transition-colors cursor-pointer"
             >
               3 года назад
             </button>
@@ -107,7 +109,7 @@ export const SetStartDateModal: React.FC<SetStartDateModalProps> = ({
                 setSelectedDate(todayStr);
                 triggerHaptic('light');
               }}
-              className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--divider)] text-xs text-[var(--text)] transition-all cursor-pointer"
+              className="px-3 py-2 min-h-[36px] rounded-lg bg-[var(--stone-tint)] hover:bg-[var(--surface-hover)] border border-[var(--stone-border)] text-xs text-[var(--text)] transition-colors cursor-pointer"
             >
               Сегодня
             </button>
@@ -120,7 +122,7 @@ export const SetStartDateModal: React.FC<SetStartDateModalProps> = ({
             type="button"
             onClick={handleSave}
             disabled={!selectedDate}
-            className="flex-1 py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-50 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
+            className="flex-1 min-h-[44px] py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-50 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer"
           >
             <Check className="w-4 h-4" />
             <span>Сохранить дату</span>
@@ -128,7 +130,7 @@ export const SetStartDateModal: React.FC<SetStartDateModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--text-2)] font-semibold text-sm transition-all active:scale-98 cursor-pointer"
+            className="px-4 min-h-[44px] py-3 rounded-xl bg-[var(--stone-tint)] hover:bg-[var(--surface-hover)] text-[var(--text-2)] font-semibold text-sm transition-colors active:scale-[0.98] cursor-pointer"
           >
             Отмена
           </button>

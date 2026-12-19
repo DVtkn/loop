@@ -297,8 +297,8 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
           }}
           className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
             filterType === 'all'
-              ? 'bg-rose-500 text-white shadow-2xs'
-              : 'bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] border border-[var(--divider)]'
+              ? 'bg-[var(--accent)] text-white'
+              : 'bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] border border-[var(--stone-border)]'
           }`}
         >
           <span>Все сферы ({dimensionsData.length})</span>
@@ -310,10 +310,10 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
             triggerHaptic('selection');
             setFilterType('growth');
           }}
-          className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 ${
             filterType === 'growth'
-              ? 'bg-rose-500 text-white shadow-2xs'
-              : 'bg-[var(--surface-2)] text-amber-600 dark:text-amber-400 hover:text-[var(--text)] border border-[var(--divider)]'
+              ? 'bg-[var(--accent)] text-white'
+              : 'bg-[var(--taupe-tint)] text-[var(--taupe)] hover:text-[var(--text)] border border-[var(--taupe-border)]'
           }`}
         >
           <AlertTriangle className="w-3.5 h-3.5" />
@@ -326,10 +326,10 @@ export const AnalyticsBreakdown: React.FC<AnalyticsBreakdownProps> = ({
             triggerHaptic('selection');
             setFilterType('strength');
           }}
-          className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 ${
             filterType === 'strength'
-              ? 'bg-rose-500 text-white shadow-2xs'
-              : 'bg-[var(--surface-2)] text-emerald-600 dark:text-emerald-400 hover:text-[var(--text)] border border-[var(--divider)]'
+              ? 'bg-[var(--accent)] text-white'
+              : 'bg-[var(--sage-tint)] text-[var(--sage-text)] hover:text-[var(--text)] border border-[var(--sage-border)]'
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5" />

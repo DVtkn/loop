@@ -107,10 +107,10 @@ export const DeepTalkView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                   setSelectedCategory(cat.key);
                   setCurrentIndex(0);
                 }}
-                className={`px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer shrink-0 shadow-2xs ${
+                className={`px-3.5 py-2 min-h-[38px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 ${
                   isActive
-                    ? 'bg-gradient-to-r from-[var(--accent)] to-pink-500 text-white shadow-xs scale-102'
-                    : 'bg-[var(--surface-solid)] text-[var(--text-2)] hover:text-[var(--text)] border border-[var(--divider)]'
+                    ? 'bg-[var(--accent)] text-white'
+                    : 'bg-[var(--stone-tint)] text-[var(--text-2)] hover:text-[var(--text)] border border-[var(--stone-border)]'
                 }`}
               >
                 <span className="text-[11px] opacity-90">{cat.icon}</span>
@@ -169,53 +169,51 @@ export const DeepTalkView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -14, scale: 0.98 }}
                 transition={{ duration: 0.22 }}
-                className="relative rounded-[32px] p-6 sm:p-8 bg-gradient-to-br from-[var(--surface-solid)] via-[var(--surface-blush)]/25 to-amber-500/8 border border-[var(--card-border)] shadow-[var(--card-shadow)] overflow-hidden space-y-4"
+                className="relative rounded-[22px] p-6 sm:p-8 bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] overflow-hidden space-y-4"
               >
-                {/* Background soft glow and giant quote watermark */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[var(--accent)]/15 via-pink-400/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-                <Quote className="absolute -bottom-4 -right-4 w-32 h-32 text-[var(--text-3)]/8 pointer-events-none" />
+                <Quote className="absolute -bottom-4 -right-4 w-32 h-32 text-[var(--accent)]/10 pointer-events-none" />
 
                 <div className="flex items-center justify-between relative z-10">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-rose-500/12 text-rose-600 dark:text-rose-400 border border-rose-500/20 shadow-2xs">
-                    <Heart className="w-3.5 h-3.5 fill-rose-500" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--surface-solid)] text-[var(--accent)] border border-[var(--surface-blush-border)]">
+                    <Heart className="w-3.5 h-3.5 fill-current" />
                     <span>{currentCard.categoryLabel}</span>
                   </span>
-                  <span className="text-xs font-bold text-[var(--text-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--divider)]">
+                  <span className="text-xs font-semibold text-[var(--text-3)] bg-[var(--surface-solid)] px-2.5 py-1 rounded-full border border-[var(--surface-blush-border)] tabular-nums">
                     {((currentIndex % filteredCards.length) + 1)} из {filteredCards.length}
                   </span>
                 </div>
 
                 <div className="relative z-10 py-3">
-                  <h3 className="text-xl sm:text-2xl font-black text-[var(--text)] leading-snug tracking-tight">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-[var(--text)] leading-snug tracking-tight">
                     «{currentCard.question}»
                   </h3>
                 </div>
 
                 {currentCard.tip && (
-                  <div className="relative z-10 p-4 rounded-2xl bg-[var(--surface-2)]/80 border border-[var(--divider)] flex items-start gap-3 text-xs text-[var(--text-2)] leading-relaxed shadow-2xs">
-                    <Lightbulb className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                  <div className="relative z-10 p-4 rounded-2xl bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] flex items-start gap-3 text-xs text-[var(--text-2)] leading-relaxed">
+                    <Lightbulb className="w-4 h-4 text-[var(--taupe)] shrink-0 mt-0.5" />
                     <p className="font-medium text-[var(--text-2)]">
-                      <strong className="text-[var(--text)] font-bold block mb-0.5">Совет для диалога:</strong>
+                      <strong className="text-[var(--text)] font-semibold block mb-0.5">Совет для диалога:</strong>
                       {currentCard.tip}
                     </p>
                   </div>
                 )}
 
                 {/* Quick actions */}
-                <div className="relative z-10 pt-4 border-t border-[var(--divider)] flex items-center justify-between gap-2.5 flex-wrap">
+                <div className="relative z-10 pt-4 border-t border-[var(--surface-blush-border)] flex items-center justify-between gap-2.5 flex-wrap">
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-xs font-bold text-[var(--text)] transition-all active:scale-95 cursor-pointer shadow-2xs"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[var(--surface-solid)] hover:bg-[var(--surface-hover)] border border-[var(--surface-blush-border)] text-xs font-semibold text-[var(--text)] transition-colors active:scale-[0.98] cursor-pointer"
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-2)]" />}
+                    {copied ? <Check className="w-3.5 h-3.5 text-[var(--sage-text)]" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-2)]" />}
                     <span>{copied ? 'Скопировано' : 'Скопировать'}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleSendToChat}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--accent)] to-pink-500 text-white text-xs font-black transition-all active:scale-95 shadow-xs cursor-pointer hover:opacity-95"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition-colors active:scale-[0.98] cursor-pointer"
                   >
                     {sentToChat ? <Check className="w-3.5 h-3.5" /> : <Send className="w-3.5 h-3.5" />}
                     <span>{sentToChat ? 'Отправлено в чат' : 'Спросить в чате'}</span>

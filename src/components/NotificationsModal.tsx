@@ -46,19 +46,19 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
       case 'heart':
       case 'hug':
       case 'touch':
-        return <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />;
+        return <Heart className="w-4 h-4 fill-[var(--accent)] text-[var(--accent)]" />;
       case 'photo':
-        return <Camera className="w-4 h-4 text-amber-500" />;
+        return <Camera className="w-4 h-4 text-[var(--taupe)]" />;
       case 'achievement':
       case 'xp':
-        return <Award className="w-4 h-4 text-amber-500" />;
+        return <Award className="w-4 h-4 text-[var(--burgundy)] dark:text-[var(--coral)]" />;
       case 'date':
-        return <Calendar className="w-4 h-4 text-purple-500" />;
+        return <Calendar className="w-4 h-4 text-[var(--coral)]" />;
       case 'mood':
-        return <Smile className="w-4 h-4 text-emerald-500" />;
+        return <Smile className="w-4 h-4 text-[var(--sage-text)]" />;
       case 'quiz':
       case 'test':
-        return <Sparkles className="w-4 h-4 text-indigo-500" />;
+        return <Sparkles className="w-4 h-4 text-[var(--burgundy)] dark:text-[var(--coral)]" />;
       default:
         return <Bell className="w-4 h-4 text-[var(--accent)]" />;
     }
@@ -69,21 +69,21 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
       case 'heart':
       case 'hug':
       case 'touch':
-        return 'bg-rose-500/15 border-rose-500/20';
+        return 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)]';
       case 'photo':
-        return 'bg-amber-500/15 border-amber-500/20';
+        return 'bg-[var(--taupe-tint)] border-[var(--taupe-border)]';
       case 'achievement':
       case 'xp':
-        return 'bg-amber-500/15 border-amber-500/20';
+        return 'bg-[var(--burgundy-tint)] border-[var(--burgundy-border)]';
       case 'date':
-        return 'bg-purple-500/15 border-purple-500/20';
+        return 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)]';
       case 'mood':
-        return 'bg-emerald-500/15 border-emerald-500/20';
+        return 'bg-[var(--sage-tint)] border-[var(--sage-border)]';
       case 'quiz':
       case 'test':
-        return 'bg-indigo-500/15 border-indigo-500/20';
+        return 'bg-[var(--burgundy-tint)] border-[var(--burgundy-border)]';
       default:
-        return 'bg-rose-500/15 border-rose-500/20';
+        return 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)]';
     }
   };
 
@@ -107,24 +107,24 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 30, scale: 0.98 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full sm:max-w-lg max-h-[85vh] sm:max-h-[75vh] bg-[var(--surface-solid)] rounded-t-[32px] sm:rounded-[32px] border border-[var(--card-border)] shadow-2xl flex flex-col overflow-hidden pb-[max(1rem,calc(env(safe-area-inset-bottom,0px)+1rem))]"
+        className="relative z-10 w-full sm:max-w-lg max-h-[85vh] sm:max-h-[75vh] bg-[var(--surface-solid)] rounded-t-[28px] sm:rounded-3xl border border-[var(--divider)] flex flex-col overflow-hidden pb-[max(1rem,calc(env(safe-area-inset-bottom,0px)+1rem))]"
       >
         {/* Mobile Pull Handle */}
-        <div className="w-12 h-1.5 rounded-full bg-[var(--divider)] mx-auto mt-3 mb-1 shrink-0 sm:hidden opacity-80" />
+        <div className="w-10 h-1 rounded-full bg-[var(--divider)] mx-auto mt-3 mb-1 shrink-0 sm:hidden" />
 
         {/* Modal Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--divider)] shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0 border border-rose-500/20 shadow-2xs">
+            <div className="w-9 h-9 rounded-xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center shrink-0 border border-[var(--surface-blush-border)]">
               <Bell className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-black text-[var(--text)] tracking-tight">
+                <h3 className="text-base font-semibold text-[var(--text)] tracking-tight">
                   Уведомления
                 </h3>
                 {feedItems.length > 0 && (
-                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-2xs">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent)] text-white tabular-nums">
                     {feedItems.length}
                   </span>
                 )}
@@ -224,7 +224,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
               triggerHaptic('light');
               onClose();
             }}
-            className="w-full py-3 rounded-2xl bg-gradient-to-r from-[var(--accent)] to-pink-500 text-white font-black text-sm shadow-xs hover:opacity-95 active:scale-98 transition-all cursor-pointer"
+            className="w-full min-h-[44px] py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm active:scale-[0.98] transition-colors cursor-pointer"
           >
             Закрыть
           </button>

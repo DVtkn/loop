@@ -20,18 +20,18 @@ export const PartnerTouchToast: React.FC<PartnerTouchToastProps> = ({
   const renderIcon = () => {
     switch (touch?.actionType) {
       case 'hug':
-        return <Heart className="w-5 h-5 fill-rose-500 text-rose-500" />;
+        return <Heart className="w-5 h-5 fill-[var(--accent)] text-[var(--accent)]" />;
       case 'thinking':
-        return <Sparkles className="w-5 h-5 text-amber-500" />;
+        return <Sparkles className="w-5 h-5 text-[var(--taupe)]" />;
       case 'miss':
-        return <Heart className="w-5 h-5 fill-pink-500 text-pink-500" />;
+        return <Heart className="w-5 h-5 fill-[var(--coral)] text-[var(--coral)]" />;
       case 'kiss':
-        return <Flame className="w-5 h-5 fill-red-500 text-red-500" />;
+        return <Flame className="w-5 h-5 fill-[var(--accent)] text-[var(--accent)]" />;
       case 'appreciated':
       case 'grateful':
-        return <ThumbsUp className="w-5 h-5 text-emerald-500" />;
+        return <ThumbsUp className="w-5 h-5 text-[var(--sage-text)]" />;
       case 'talk':
-        return <MessageCircle className="w-5 h-5 text-indigo-500" />;
+        return <MessageCircle className="w-5 h-5 text-[var(--burgundy)] dark:text-[var(--coral)]" />;
       default:
         return <Sparkles className="w-5 h-5 text-[var(--accent)]" />;
     }
@@ -40,18 +40,18 @@ export const PartnerTouchToast: React.FC<PartnerTouchToastProps> = ({
   const getBgColor = () => {
     switch (touch?.actionType) {
       case 'hug':
-        return 'bg-rose-500/15 border-rose-500/30';
-      case 'thinking':
-        return 'bg-amber-500/15 border-amber-500/30';
       case 'miss':
-        return 'bg-pink-500/15 border-pink-500/30';
       case 'kiss':
-        return 'bg-red-500/15 border-red-500/30';
+        return 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)]';
+      case 'thinking':
+        return 'bg-[var(--taupe-tint)] border-[var(--taupe-border)]';
       case 'appreciated':
       case 'grateful':
-        return 'bg-emerald-500/15 border-emerald-500/30';
+        return 'bg-[var(--sage-tint)] border-[var(--sage-border)]';
+      case 'talk':
+        return 'bg-[var(--burgundy-tint)] border-[var(--burgundy-border)]';
       default:
-        return 'bg-[var(--surface-blush)] border-[var(--accent)]/30';
+        return 'bg-[var(--surface-blush)] border-[var(--surface-blush-border)]';
     }
   };
 

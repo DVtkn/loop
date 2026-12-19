@@ -25,7 +25,7 @@ export const OfflineIndicator: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="shrink-0 z-40 w-full bg-amber-500/15 border-b border-amber-500/30 text-amber-800 dark:text-amber-200 px-3 py-2 text-xs font-medium flex items-center justify-center gap-2 backdrop-blur-md"
+      className="shrink-0 z-40 w-full bg-[var(--taupe-tint)] border-b border-[var(--taupe-border)] text-[var(--taupe)] px-3 py-2 text-xs font-medium flex items-center justify-center gap-2"
     >
       <WifiOff className="w-3.5 h-3.5 shrink-0" />
       <span>Нет подключения к интернету — данные синхронизируются автоматически при возвращении связи</span>

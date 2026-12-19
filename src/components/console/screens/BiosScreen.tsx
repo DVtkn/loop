@@ -42,13 +42,13 @@ export const BiosScreen: React.FC<BiosScreenProps> = ({ pet, onButtonA }) => {
         <div className="text-center pt-2">
           <button
             onClick={onButtonA}
-            className="inline-block px-4 py-2 rounded-lg bg-[#064E3B]/80 border border-[#34D399]/70 shadow-[0_0_15px_rgba(16,185,129,0.3)] animate-pulse hover:bg-[#064E3B] cursor-pointer"
+            className="inline-block px-4 py-2 rounded-lg bg-[#4D7C6F] border border-[#5EA693] hover:bg-[#3B6257] transition-colors cursor-pointer"
           >
-            <span className="font-pixel text-[10.5px] text-[#A7F3D0] tracking-wider font-bold">
+            <span className="font-pixel text-[10.5px] text-white tracking-wider font-bold">
               [ НАЖМИТЕ КНОПКУ (A) ]
             </span>
           </button>
-          <p className="text-[8.5px] text-[#6EE7B7]/60 mt-2 font-pixel">✨ 8-BIT BOOT CHIME &amp; HAPTIC ENGAGED</p>
+          <p className="text-[8.5px] text-[#5EA693] mt-2 font-pixel">✨ 8-BIT BOOT CHIME &amp; HAPTIC ENGAGED</p>
         </div>
       </div>
 

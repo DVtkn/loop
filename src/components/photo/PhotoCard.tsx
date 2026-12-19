@@ -86,7 +86,7 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({ photo, onClick, partnerNam
       )}
 
       {/* Hover & Overlay details */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2.5 text-white">
+      <div className="absolute inset-0 bg-black/45 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2.5 text-white">
         <div className="flex justify-end">
           <span className="p-1 rounded-full bg-black/40 backdrop-blur-xs text-white/80">
             <Maximize2 className="w-3.5 h-3.5" />

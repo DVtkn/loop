@@ -223,7 +223,7 @@ export const TestRunnerModal: React.FC<TestRunnerModalProps> = ({
                   onNextQuestion();
                 }}
                 disabled={!isAnswered}
-                className="px-6 py-3 rounded-2xl text-xs sm:text-sm font-black text-white bg-linear-to-r from-[var(--accent)] to-rose-500 hover:brightness-105 disabled:opacity-30 disabled:cursor-not-allowed shadow-md flex items-center gap-2 cursor-pointer transition-all"
+                className="min-h-[44px] px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <span>
                   {currentQuestionIndex === activeTest.questions.length - 1

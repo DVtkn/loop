@@ -24,7 +24,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Романтический ужин',
     emoji: '🍷',
     category: 'Ресторан',
-    color: '#F43F5E',
+    color: '#C81D3A',
     description: 'Уютный столик при свечах в любимом заведении или новом атмосферном месте.',
     inviteText: 'Приглашаю тебя на романтический ужин при свечах в красивом ресторане',
     vibe: 'dinner',
@@ -36,7 +36,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Крыша на закате',
     emoji: '🌅',
     category: 'Панорама',
-    color: '#F59E0B',
+    color: '#7C5C68',
     description: 'Встретить золотой час с видом на город, взяв с собой горячий чай и тёплый плед.',
     inviteText: 'Хочу встретить с тобой закат на панорамной крыше с чаем и пледом',
     vibe: 'city',
@@ -48,7 +48,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Кино под пледом',
     emoji: '🎬',
     category: 'Кино',
-    color: '#8B5CF6',
+    color: '#6B1329',
     description: 'Любимый фильм, попкорн или камерный зал на последних рядах только для вас.',
     inviteText: 'Давай выберем классный фильм и проведём вечер в кино под тёплым пледом',
     vibe: 'home',
@@ -60,7 +60,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Прогулка с кофе',
     emoji: '☕',
     category: 'Кофейня',
-    color: '#10B981',
+    color: '#4D7C6F',
     description: 'Неспешный разговор по тихим улочкам с любимым ароматным напитком в руках.',
     inviteText: 'Пойдём гулять по вечернему городу с горячим кофе и неспешными разговорами',
     vibe: 'city',
@@ -72,7 +72,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Кулинарный батл',
     emoji: '🍕',
     category: 'Дома',
-    color: '#EC4899',
+    color: '#F26B7A',
     description: 'Приготовить вместе домашнюю пасту, пиццу с необычными топингами или десерт.',
     inviteText: 'Предлагаю устроить уютный вечер дома: приготовим вместе что-нибудь вкусное!',
     vibe: 'home',
@@ -84,7 +84,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'СПА & Релакс',
     emoji: '🫧',
     category: 'Релакс',
-    color: '#06B6D4',
+    color: '#5A6577',
     description: 'Бассейн, аромасауна, массаж и полная чувственная перезагрузка вдвоём.',
     inviteText: 'Предлагаю устроить расслабляющий день в СПА только для нас двоих',
     vibe: 'relax',
@@ -96,7 +96,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Мастер-класс',
     emoji: '🎨',
     category: 'Впечатления',
-    color: '#6366F1',
+    color: '#8C1D38',
     description: 'Гончарный круг, рисование вином, кулинарный воркшоп или роспись керамики.',
     inviteText: 'Давай сходим на необычный творческий мастер-класс и создадим что-то вместе!',
     vibe: 'fun',
@@ -108,7 +108,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Свидание-сюрприз',
     emoji: '✨',
     category: 'Секрет',
-    color: '#E11D48',
+    color: '#E63956',
     description: 'Один партнёр держит маршрут в тайне, а второй наслаждается интригой до самого финала.',
     inviteText: 'Я подготовил(а) для тебя свидание-сюрприз. Локация останется тайной до самого начала!',
     vibe: 'romantic',
@@ -120,7 +120,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Ванна при свечах',
     emoji: '🛁',
     category: 'Релакс',
-    color: '#14B8A6',
+    color: '#5EA693',
     description: 'Теплая пенная ванна, расслабляющий плейлист, свечи и массаж после тяжелой недели.',
     inviteText: 'Давай устроим расслабляющий вечер дома: ванна при свечах, музыка и массаж только для нас.',
     vibe: 'relax',
@@ -132,7 +132,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Огни ночного города',
     emoji: '🚗',
     category: 'Город',
-    color: '#3B82F6',
+    color: '#5A6577',
     description: 'Любимый плейлист, пустые ночные мосты и откровенный разговор без посторонних.',
     inviteText: 'Поедем кататься по ночному городу под наш любимый трек-лист и огни фонарей?',
     vibe: 'city',
@@ -144,7 +144,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Пикник на траве',
     emoji: '🧺',
     category: 'Природа',
-    color: '#10B981',
+    color: '#4D7C6F',
     description: 'Плед, свежие ягоды, любимый сыр и теплый ветерок в уютном парке или у озера.',
     inviteText: 'Приглашаю тебя на уютный пикник: возьмём плед, фрукты и просто отдохнём на природе вдвоём.',
     vibe: 'romantic',
@@ -156,7 +156,7 @@ export const DATE_IDEAS: DateIdea[] = [
     title: 'Дегустация вкусов',
     emoji: '🧀',
     category: 'Ресторан',
-    color: '#F59E0B',
+    color: '#7C5C68',
     description: 'Сырная, винная или шоколадная дегустация, новые гастрономические открытия.',
     inviteText: 'Предлагаю устроить вечер дегустации: откроем новые вкусы и отлично проведём вечер!',
     vibe: 'dinner',
@@ -235,7 +235,7 @@ export const DateWheel: React.FC<DateWheelProps> = ({ onSelectIdea, compact = fa
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
@@ -254,7 +254,7 @@ export const DateWheel: React.FC<DateWheelProps> = ({ onSelectIdea, compact = fa
         <div className="relative w-64 h-64 sm:w-72 sm:h-72">
           {/* Pointer Marker at the top */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 z-20 pointer-events-none drop-shadow-md">
-            <div className="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-rose-500" />
+            <div className="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-[var(--accent)]" />
           </div>
 
           {/* Rotating SVG Wheel */}

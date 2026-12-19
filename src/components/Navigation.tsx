@@ -232,9 +232,11 @@ export const Navigation: React.FC<NavigationProps> = ({
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-[var(--text)] leading-tight truncate">
-                  {partner1.name} & {partner2.name}
+                  {currentUser?.partnerLogin ? `${partner1.name} и ${partner2.name}` : (currentUser?.name || partner1.name)}
                 </p>
-                <p className="text-xs text-[var(--text-2)] tabular-nums truncate">{formattedTimeTogether} вместе</p>
+                <p className="text-xs text-[var(--text-2)] tabular-nums truncate">
+                  {currentUser?.partnerLogin ? `${formattedTimeTogether} вместе` : 'Партнёр пока не подключён'}
+                </p>
               </div>
             </div>
           </div>

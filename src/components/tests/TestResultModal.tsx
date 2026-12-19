@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, Sparkles, Flame, RotateCcw, Share2, Check, ArrowRight } from 'lucide-react';
 import { TestCategory, UserPartner } from '../../types.ts';
 import { getTestMeta } from './testMeta.ts';
+import { ColoredAvatar } from '../ColoredIcon.tsx';
 import { computePersonalTestInsight, computePairTestComparison } from '../../utils/testInsights.ts';
 import { triggerHaptic } from '../../utils/haptics.ts';
 
@@ -143,11 +144,7 @@ export const TestResultModal: React.FC<TestResultModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] space-y-2">
                     <div className="flex items-center gap-2.5">
-                      <img
-                        src={me.avatar}
-                        alt={me.name}
-                        className="w-9 h-9 rounded-full object-cover border border-[var(--divider)] shadow-2xs"
-                      />
+                      <ColoredAvatar avatar={me.avatar || 'sparkles'} name={me.name} size="sm" />
                       <div>
                         <span className="text-[11px] font-bold text-[var(--accent)]">Ты</span>
                         <h5 className="text-sm font-bold text-[var(--text)] leading-tight">{me.name}</h5>
@@ -165,11 +162,7 @@ export const TestResultModal: React.FC<TestResultModalProps> = ({
                   {otherInsight && (
                     <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] space-y-2">
                       <div className="flex items-center gap-2.5">
-                        <img
-                          src={other.avatar}
-                          alt={other.name}
-                          className="w-9 h-9 rounded-full object-cover border border-[var(--divider)] shadow-2xs"
-                        />
+                        <ColoredAvatar avatar={other.avatar || 'heart'} name={other.name} size="sm" />
                         <div>
                           <span className="text-[11px] font-bold text-[var(--accent)]">Партнёр</span>
                           <h5 className="text-sm font-bold text-[var(--text)] leading-tight">{other.name}</h5>

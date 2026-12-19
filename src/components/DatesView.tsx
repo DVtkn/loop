@@ -453,11 +453,13 @@ export const DatesView: React.FC = () => {
                       🎟
                     </span>
                     <div className="min-w-0">
-                      <span className="text-[10px] uppercase tracking-wider font-extrabold text-[var(--text-3)] block truncate">
-                        Любовный посадочный талон
+                      <span className="text-[10px] uppercase tracking-wider font-semibold text-[var(--text-3)] block truncate">
+                        Приглашение на свидание
                       </span>
                       <p className="text-xs font-bold text-[var(--text)] truncate">
-                        Свидание для {otherPartner.name}
+                        {activeInvite.senderId === currentPartnerId
+                          ? `Для ${otherPartner.name}`
+                          : `От ${otherPartner.name}`}
                       </p>
                     </div>
                   </div>

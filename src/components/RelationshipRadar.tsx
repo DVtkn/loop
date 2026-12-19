@@ -25,6 +25,7 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
   activeTab,
 }) => {
   const {
+    currentPartnerId,
     coupleProfile,
     pulseHistory,
     tests,
@@ -36,6 +37,9 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
     dailyQuiz,
     sendTouchAction,
   } = useCouple();
+
+  const resolvedMyId: 'partner1' | 'partner2' = currentPartnerId === 'partner2' ? 'partner2' : 'partner1';
+  const otherPartnerId: 'partner1' | 'partner2' = resolvedMyId === 'partner1' ? 'partner2' : 'partner1';
 
   const getResolvedMode = (): 'both' | 'partner1' | 'partner2' => {
     const raw = activeTab || initialViewMode;
@@ -63,6 +67,7 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
   const p2 = coupleProfile.partner2;
   const p1Label = p1.name || 'Партнёр 1';
   const p2Label = p2.name || 'Партнёр 2';
+  const otherPartnerLabel = currentPartnerId === 'partner1' ? p2Label : p1Label;
 
   const metricsData = useMemo(() => {
     return calculateRadarMetrics({
@@ -80,6 +85,8 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
 
   const p1HasData = useMemo(() => metricsData.some((m) => m.p1Score > 0), [metricsData]);
   const p2HasData = useMemo(() => metricsData.some((m) => m.p2Score > 0), [metricsData]);
+  const myHasData = currentPartnerId === 'partner1' ? p1HasData : p2HasData;
+  const partnerHasData = currentPartnerId === 'partner1' ? p2HasData : p1HasData;
   const isBothCompleted = p1HasData && p2HasData;
   const hasAnyData = p1HasData || p2HasData;
 
@@ -234,40 +241,61 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
         {viewMode === 'both' && (
           <>
             {!isBothCompleted ? (
-              <div className="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-[var(--surface)] rounded-3xl border border-neutral-100 dark:border-[var(--divider)] shadow-2xs space-y-3 animate-fadeIn mt-2">
-                <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-500/10 flex items-center justify-center text-rose-500 text-xl shadow-2xs">
-                  ⏳
-                </div>
+              <div className="flex flex-col items-center justify-center p-8 text-center bg-[var(--surface-solid)] rounded-3xl border border-[var(--divider)] shadow-2xs space-y-3 animate-fadeIn mt-2">
                 <div className="space-y-1">
-                  <h3 className="text-base font-semibold text-neutral-800 dark:text-[var(--text)]">
-                    Ожидаем ответы партнёра ⏳
+                  <h3 className="text-base font-semibold text-[var(--text)]">
+                    {!myHasData && !partnerHasData
+                      ? 'Пройдите первый тест'
+                      : myHasData
+                      ? `Ждём ответы ${otherPartnerLabel}`
+                      : 'Теперь ваша очередь'}
                   </h3>
-                  <p className="text-xs text-neutral-400 dark:text-[var(--text-3)] max-w-xs mx-auto leading-relaxed">
-                    Вы уже заполнили свои ответы. Как только {p2Label} пройдёт исследования, здесь появится ваша общая карта гармонии союза и разбор 6 сфер.
+                  <p className="text-xs text-[var(--text-2)] max-w-xs mx-auto leading-relaxed">
+                    {!myHasData && !partnerHasData
+                      ? 'Пройдите хотя бы один тест, чтобы увидеть карту 6 сфер вашей пары.'
+                      : myHasData
+                      ? `Ваши ответы уже сохранены. Как только ${otherPartnerLabel} пройдёт тест, здесь появится общая карта.`
+                      : `${otherPartnerLabel} уже прошёл(ла) тест. Пройдите его и вы, чтобы открыть общее сравнение.`}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleRemindPartner}
-                  disabled={reminded}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
-                    reminded
-                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
-                      : 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/25'
-                  }`}
-                >
-                  {reminded ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Напоминание отправлено!</span>
-                    </>
-                  ) : (
-                    <>
-                      <BellRing className="w-3.5 h-3.5" />
-                      <span>Напомнить партнёру</span>
-                    </>
-                  )}
-                </button>
+                {myHasData && !partnerHasData ? (
+                  <button
+                    type="button"
+                    onClick={handleRemindPartner}
+                    disabled={reminded}
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
+                      reminded
+                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                        : 'bg-[var(--surface-blush)] text-[var(--accent)] hover:opacity-90'
+                    }`}
+                  >
+                    {reminded ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Напоминание отправлено</span>
+                      </>
+                    ) : (
+                      <>
+                        <BellRing className="w-3.5 h-3.5" />
+                        <span>Напомнить партнёру</span>
+                      </>
+                    )}
+                  </button>
+                ) : (
+                  onStartTest && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic('selection');
+                        onStartTest('TEST-S1');
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white rounded-xl text-xs font-semibold cursor-pointer"
+                    >
+                      <span>Пройти тест</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )
+                )}
               </div>
             ) : (
               <RadarChartCanvas
@@ -282,31 +310,45 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
           </>
         )}
 
-        {/* TAB 2: PARTNER 1 (DMITRY) */}
+        {/* TAB 2: PARTNER 1 */}
         {viewMode === 'partner1' && (
           <>
             {!p1HasData ? (
-              <div className="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-[var(--surface)] rounded-3xl border border-neutral-100 dark:border-[var(--divider)] shadow-2xs space-y-3 animate-fadeIn mt-2">
-                <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-500/10 flex items-center justify-center text-rose-500 text-xl shadow-2xs">
-                  ⏳
-                </div>
-                <h3 className="text-base font-semibold text-neutral-800 dark:text-[var(--text)]">
+              <div className="flex flex-col items-center justify-center p-8 text-center bg-[var(--surface-solid)] rounded-3xl border border-[var(--divider)] shadow-2xs space-y-3 animate-fadeIn mt-2">
+                <h3 className="text-base font-semibold text-[var(--text)]">
                   Нет данных
                 </h3>
-                <p className="text-xs text-neutral-400 dark:text-[var(--text-3)] max-w-xs mx-auto leading-relaxed">
-                  Исследования ещё не пройдены. {p1Label} ещё не заполнил(а) психологические опросники.
+                <p className="text-xs text-[var(--text-2)] max-w-xs mx-auto leading-relaxed">
+                  {currentPartnerId === 'partner1'
+                    ? 'Вы ещё не проходили тесты. Пройдите первый, чтобы увидеть свой профиль.'
+                    : `${p1Label} ещё не заполнил(а) тесты. Как только ответы появятся, здесь отобразится профиль.`}
                 </p>
-                {onStartTest && (
+                {currentPartnerId === 'partner1' ? (
+                  onStartTest && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic('selection');
+                        onStartTest('TEST-S1');
+                      }}
+                      className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white rounded-xl text-xs font-semibold cursor-pointer"
+                    >
+                      <span>Пройти первый тест</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )
+                ) : (
                   <button
                     type="button"
-                    onClick={() => {
-                      triggerHaptic('selection');
-                      onStartTest('TEST-S1');
-                    }}
-                    className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 rounded-xl text-xs font-medium cursor-pointer"
+                    onClick={handleRemindPartner}
+                    disabled={reminded}
+                    className={`mt-2 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
+                      reminded
+                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                        : 'bg-[var(--surface-blush)] text-[var(--accent)] hover:opacity-90'
+                    }`}
                   >
-                    <span>Пройти первое исследование</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    {reminded ? 'Напоминание отправлено' : 'Напомнить партнёру'}
                   </button>
                 )}
               </div>
@@ -323,32 +365,47 @@ export const RelationshipRadar: React.FC<RelationshipRadarProps> = ({
           </>
         )}
 
-        {/* TAB 3: PARTNER 2 (ANNA) */}
+        {/* TAB 3: PARTNER 2 */}
         {viewMode === 'partner2' && (
           <>
             {!p2HasData ? (
-              <div className="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-[var(--surface)] rounded-3xl border border-neutral-100 dark:border-[var(--divider)] mt-2 shadow-2xs animate-fadeIn">
-                <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-500/10 flex items-center justify-center text-rose-500 mb-3 text-xl">
-                  ⏳
-                </div>
-                <h3 className="text-base font-semibold text-neutral-800 dark:text-[var(--text)]">
+              <div className="flex flex-col items-center justify-center p-8 text-center bg-[var(--surface-solid)] rounded-3xl border border-[var(--divider)] mt-2 shadow-2xs animate-fadeIn space-y-3">
+                <h3 className="text-base font-semibold text-[var(--text)]">
                   Нет данных
                 </h3>
-                <p className="text-xs text-neutral-400 dark:text-[var(--text-3)] mt-1 max-w-xs leading-relaxed">
-                  Исследования ещё не пройдены. {p2Label} ещё не заполнил(а) психологические опросники. Как только партнёр пройдёт их, здесь появится его персональный профиль.
+                <p className="text-xs text-[var(--text-2)] max-w-xs leading-relaxed">
+                  {currentPartnerId === 'partner2'
+                    ? 'Вы ещё не проходили тесты. Пройдите первый, чтобы увидеть свой профиль.'
+                    : `${p2Label} ещё не заполнил(а) тесты. Как только ответы появятся, здесь отобразится профиль.`}
                 </p>
-                <button
-                  type="button"
-                  onClick={handleRemindPartner}
-                  disabled={reminded}
-                  className={`mt-4 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
-                    reminded
-                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
-                      : 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/25'
-                  }`}
-                >
-                  {reminded ? 'Напоминание отправлено!' : 'Напомнить партнёру'}
-                </button>
+                {currentPartnerId === 'partner2' ? (
+                  onStartTest && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic('selection');
+                        onStartTest('TEST-S1');
+                      }}
+                      className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white rounded-xl text-xs font-semibold cursor-pointer"
+                    >
+                      <span>Пройти первый тест</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleRemindPartner}
+                    disabled={reminded}
+                    className={`mt-2 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer shadow-2xs ${
+                      reminded
+                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                        : 'bg-[var(--surface-blush)] text-[var(--accent)] hover:opacity-90'
+                    }`}
+                  >
+                    {reminded ? 'Напоминание отправлено' : 'Напомнить партнёру'}
+                  </button>
+                )}
               </div>
             ) : (
               <RadarChartCanvas

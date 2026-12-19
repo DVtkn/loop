@@ -139,40 +139,51 @@ export function useCoupleProfile({
       lastActiveAt: userInDb.lastActiveAt || currentUser.lastActiveAt,
     });
 
-    const buildOther = (prevSlot: CoupleProfile['partner2'], slotId: PartnerId) =>
-      partnerInDb
+    const buildOther = (prevSlot: CoupleProfile['partner2'], slotId: PartnerId) => {
+      const prevBelongsToMe =
+        (prevSlot?.login || '').toLowerCase().trim().replace(/^@/, '') === cleanLogin;
+      const safePrev = prevBelongsToMe ? ({} as Partial<CoupleProfile['partner2']>) : prevSlot;
+      return partnerInDb
         ? {
-            ...prevSlot,
+            ...safePrev,
             id: slotId,
             name: partnerInDb.name,
             login: partnerInDb.login,
             gender: partnerInDb.gender,
             avatar: partnerInDb.avatarEmoji || 'sparkles',
-            loveLanguage: partnerInDb.loveLanguage || prevSlot.loveLanguage || 'Пройдите тест',
-            attachmentStyle: partnerInDb.attachmentStyle || prevSlot.attachmentStyle || 'Пройдите тест',
-            currentMood: partnerInDb.currentMood || prevSlot.currentMood,
+            email: safePrev.email || '',
+            loveLanguage: partnerInDb.loveLanguage || safePrev.loveLanguage || 'Пройдите тест',
+            attachmentStyle: partnerInDb.attachmentStyle || safePrev.attachmentStyle || 'Пройдите тест',
+            currentMood: partnerInDb.currentMood || safePrev.currentMood,
             lastActiveAt: partnerInDb.lastActiveAt,
           }
         : partnerLogin
         ? {
-            ...prevSlot,
+            ...safePrev,
             id: slotId,
-            name: prevSlot.login?.toLowerCase() === partnerLogin && prevSlot.name ? prevSlot.name : partnerLogin,
+            name:
+              (safePrev.login || '').toLowerCase() === partnerLogin &&
+              safePrev.name &&
+              safePrev.name !== currentUser.name
+                ? safePrev.name
+                : partnerLogin,
             login: partnerLogin,
-            gender: prevSlot.gender,
-            avatar: prevSlot.avatar || 'sparkles',
-            loveLanguage: prevSlot.loveLanguage || 'Пройдите тест',
-            attachmentStyle: prevSlot.attachmentStyle || 'Пройдите тест',
+            email: safePrev.email || '',
+            gender: safePrev.gender,
+            avatar: safePrev.avatar || 'sparkles',
+            loveLanguage: safePrev.loveLanguage || 'Пройдите тест',
+            attachmentStyle: safePrev.attachmentStyle || 'Пройдите тест',
           }
         : {
-            ...prevSlot,
             id: slotId,
-            name: 'Партнёр не подключён',
+            name: 'Партнёр',
             login: '',
+            email: '',
             avatar: 'user',
             loveLanguage: 'Ожидание',
             attachmentStyle: 'Ожидание',
           };
+    };
 
     setCoupleProfile((prev) => ({
       ...prev,

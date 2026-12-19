@@ -47,6 +47,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
     coupleProfile: contextCoupleProfile,
     pulseHistory,
     tests,
+    currentPartnerId,
     triggerConfetti,
     setActiveTab,
     sendTouchAction,
@@ -307,7 +308,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
                   </div>
                   <h4 className="text-base font-semibold text-[var(--text)]">Динамика отношений формируется</h4>
                   <p className="text-xs text-[var(--text-3)] max-w-xs mx-auto leading-relaxed">
-                    Динамика парных метрик формируется после совместного прохождения исследований. Ждём завершения тестов от {analysis.waitingFor || coupleProfile.partner2.name || 'партнёра'}.
+                    Динамика парных метрик появится после совместного прохождения тестов. Ждём ответы от {analysis.waitingFor || (currentPartnerId === 'partner1' ? coupleProfile.partner2.name : coupleProfile.partner1.name) || 'партнёра'}.
                   </p>
                   <button
                     type="button"
@@ -347,7 +348,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
                   </div>
                   <h4 className="text-base font-semibold text-[var(--text)]">Суперсилы формируются</h4>
                   <p className="text-xs text-[var(--text-3)] max-w-xs mx-auto leading-relaxed">
-                    Суперсилы и точки синергии пары рассчитываются на основе совместных ответов. Ждём завершения тестов от {analysis.waitingFor || coupleProfile.partner2.name || 'партнёра'}.
+                    Суперсилы и точки синергии пары рассчитываются на основе совместных ответов. Ждём завершения тестов от {analysis.waitingFor || (currentPartnerId === 'partner1' ? coupleProfile.partner2.name : coupleProfile.partner1.name) || 'партнёра'}.
                   </p>
                   <button
                     type="button"

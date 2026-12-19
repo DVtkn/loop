@@ -204,8 +204,30 @@ export function useCoupleSync(params: UseCoupleSyncParams) {
         if (data && typeof data === 'object') {
           if (data.coupleProfile) {
             setCoupleProfile((prev) => {
-              if (JSON.stringify(prev) === JSON.stringify(data.coupleProfile)) return prev;
-              return { ...prev, ...data.coupleProfile };
+              const incoming = data.coupleProfile as CoupleProfile;
+              let p1 = incoming.partner1 || prev.partner1;
+              let p2 = incoming.partner2 || prev.partner2;
+
+              // Canonicalize partner1/partner2 slots by sorted login so stale DB snapshots never put currentUser into otherPartner
+              if (partner) {
+                const sorted = [cleanLogin, partner].sort();
+                const p1Login = (p1?.login || '').toLowerCase().trim().replace(/^@/, '');
+                const p2Login = (p2?.login || '').toLowerCase().trim().replace(/^@/, '');
+                if (p1Login === sorted[1] || p2Login === sorted[0]) {
+                  [p1, p2] = [p2, p1];
+                }
+                p1 = { ...p1, id: 'partner1', login: p1?.login || sorted[0] };
+                p2 = { ...p2, id: 'partner2', login: p2?.login || sorted[1] };
+              }
+
+              const normalized: CoupleProfile = {
+                ...prev,
+                ...incoming,
+                partner1: p1,
+                partner2: p2,
+              };
+              if (JSON.stringify(prev) === JSON.stringify(normalized)) return prev;
+              return normalized;
             });
           }
           if (Array.isArray(data.pulseHistory)) {

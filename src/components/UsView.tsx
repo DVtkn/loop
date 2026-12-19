@@ -356,17 +356,8 @@ export const UsView: React.FC = () => {
               </div>
             </div>
 
-            {/* 3. Partner Care Cheat-Sheet (Психологическая памятка союза) */}
-            <PartnerCareCheatSheet
-              currentPartnerId={currentPartnerId}
-              coupleProfile={coupleProfile}
-              analysis={analysis}
-              tests={tests}
-            />
-
-            {/* 4. Cards Grid: Книга заботы & Deep Talk карточки */}
+            {/* 3. Bento Hub: Главные пространства пары сразу на виду */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              
               {/* Card A: Книга заботы */}
               <button
                 type="button"
@@ -374,10 +365,9 @@ export const UsView: React.FC = () => {
                   triggerHaptic('selection');
                   setActiveTab('care');
                 }}
-                className="p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-md relative overflow-hidden"
+                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-md relative overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/8 rounded-full blur-2xl pointer-events-none" />
-
                 <div className="flex items-start justify-between gap-3 w-full relative z-10">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
@@ -388,20 +378,18 @@ export const UsView: React.FC = () => {
                         Книга заботы
                       </div>
                       <div className="text-xs text-[var(--text-2)] mt-0.5 font-medium">
-                        Вкусы, цветы, вишлист и радости
+                        Цветы, хотелки и вишлист
                       </div>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 shrink-0" />
                 </div>
-
-                {/* Rich preview pill */}
                 <div className="w-full pt-2 border-t border-[var(--divider)] flex items-center justify-between text-xs text-[var(--text-2)] relative z-10">
-                  <span className="font-semibold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-lg text-[11px]">
+                  <span className="font-semibold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-lg text-[11px] truncate max-w-[140px]">
                     {partnerFlowers.length > 0 ? `🌸 ${partnerFlowers[0]}` : '💐 Цветы партнёра'}
                   </span>
-                  <span className="text-[11px] font-bold text-[var(--text-3)]">
-                    {smallCravings.length} хотелок • {wishlist.length} желаний
+                  <span className="text-[11px] font-bold text-[var(--text-3)] shrink-0">
+                    {smallCravings.length} • {wishlist.length}
                   </span>
                 </div>
               </button>
@@ -413,10 +401,9 @@ export const UsView: React.FC = () => {
                   triggerHaptic('selection');
                   setActiveTab('deeptalk');
                 }}
-                className="p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-md relative overflow-hidden"
+                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-md relative overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/8 rounded-full blur-2xl pointer-events-none" />
-
                 <div className="flex items-start justify-between gap-3 w-full relative z-10">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-10 h-10 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
@@ -427,14 +414,12 @@ export const UsView: React.FC = () => {
                         Deep Talk карточки
                       </div>
                       <div className="text-xs text-[var(--text-2)] mt-0.5 font-medium">
-                        Библиотека глубоких вопросов для двоих
+                        Глубокие вопросы для вечера
                       </div>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 shrink-0" />
                 </div>
-
-                {/* Rich preview question snippet */}
                 <div className="w-full pt-2 border-t border-[var(--divider)] relative z-10">
                   <p className="text-[11px] text-[var(--text-2)] italic line-clamp-1">
                     {deepTalkTeaser ? `«${deepTalkTeaser.question}»` : '15+ тем для сближения вечерами'}
@@ -442,7 +427,80 @@ export const UsView: React.FC = () => {
                 </div>
               </button>
 
+              {/* Card C: Капсулы времени и Фотоархив */}
+              <button
+                type="button"
+                onClick={() => {
+                  triggerHaptic('selection');
+                  handleSegmentChange('moments');
+                }}
+                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-md relative overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-rose-500/8 rounded-full blur-2xl pointer-events-none" />
+                <div className="flex items-start justify-between gap-3 w-full relative z-10">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+                      <Camera className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-black text-[var(--text)] leading-tight">
+                        Капсулы и Фото
+                      </div>
+                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-medium">
+                        Письма в будущее и архив пары
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 shrink-0" />
+                </div>
+                <div className="w-full pt-2 border-t border-[var(--divider)] flex items-center justify-between text-[11px] text-[var(--text-2)] relative z-10">
+                  <span className="font-semibold">Письма до важной даты</span>
+                  <span className="font-bold text-[var(--accent)]">Открыть →</span>
+                </div>
+              </button>
+
+              {/* Card D: Испытания недели */}
+              <button
+                type="button"
+                onClick={() => {
+                  triggerHaptic('selection');
+                  handleSegmentChange('challenges');
+                }}
+                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-md relative overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/8 rounded-full blur-2xl pointer-events-none" />
+                <div className="flex items-start justify-between gap-3 w-full relative z-10">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+                      <Sparkles className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-black text-[var(--text)] leading-tight">
+                        Испытания пары
+                      </div>
+                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-medium">
+                        Совместные ритуалы и челленджи
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 shrink-0" />
+                </div>
+                <div className="w-full pt-2 border-t border-[var(--divider)] flex items-center justify-between text-[11px] text-[var(--text-2)] relative z-10">
+                  <span className="font-semibold">Прогресс недели</span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                    {myCompletedChallenges}/{challenges.length} выполнено
+                  </span>
+                </div>
+              </button>
             </div>
+
+            {/* 4. Partner Care Cheat-Sheet (Психологическая памятка союза) */}
+            <PartnerCareCheatSheet
+              currentPartnerId={currentPartnerId}
+              coupleProfile={coupleProfile}
+              analysis={analysis}
+              tests={tests}
+            />
 
           </div>
         )}

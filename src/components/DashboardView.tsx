@@ -12,6 +12,7 @@ import { DailyQuestionTeaser } from './dashboard/DailyQuestionTeaser.tsx';
 import { PartnerDetailModal } from './dashboard/PartnerDetailModal.tsx';
 import { SetStartDateModal } from './dashboard/SetStartDateModal.tsx';
 import { DailyHabitTracker } from './dashboard/DailyHabitTracker.tsx';
+import { DiscoveryCard } from './dashboard/DiscoveryCard.tsx';
 import { HugButtonWithMenu } from './dashboard/HugButtonWithMenu.tsx';
 import { WeeklyFeaturedTestCard } from './dashboard/WeeklyFeaturedTestCard.tsx';
 import { PetCard } from './PetCard.tsx';
@@ -37,6 +38,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
     scheduleEvents,
     setUsSubTab,
     setDatesSubTab,
+    setOwlMode,
     currentUser,
     sendTouchAction,
     triggerConfetti,
@@ -458,7 +460,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
           </div>
         </div>
 
-        {/* 3. Bento Grid: Психологический Тест Недели и Совместимость */}
+        {/* 3. Bento Grid: Тест Недели и Умное Открытие Дня */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
           <WeeklyFeaturedTestCard
             tests={tests || []}
@@ -472,16 +474,25 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
             }}
           />
 
-          <CompatibilityAndStreak
-            hasCompatibilityData={hasCompatibilityData}
-            compatibilityPercent={compatibilityPercent}
-            compatibilityStatus={compatibilityStatus}
-            streakDaysCount={streakDaysCount}
-            onOpenPassport={() => {
-              setUsSubTab('passport');
-              setActiveTab('us');
+          <DiscoveryCard
+            onAction={(action) => {
+              if (action === 'care') {
+                setActiveTab('care');
+              } else if (action === 'capsules') {
+                setUsSubTab('moments');
+                setActiveTab('us');
+              } else if (action === 'deeptalk') {
+                setActiveTab('deeptalk');
+              } else if (action === 'roulette') {
+                setDatesSubTab?.('games');
+                setActiveTab('dates');
+              } else if (action === 'owl_together') {
+                setOwlMode?.('together');
+                setActiveTab('chat');
+              } else if (action === 'schedule') {
+                setShowScheduleModal(true);
+              }
             }}
-            onOpenTests={() => setActiveTab('tests')}
           />
         </div>
 

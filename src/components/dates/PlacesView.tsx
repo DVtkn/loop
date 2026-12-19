@@ -39,6 +39,7 @@ interface PlacesViewProps {
   setInviteTime: (time: string) => void;
   inviteSentSuccess: boolean;
   onSendInviteSubmit: (e: React.FormEvent) => void;
+  tabsBar?: React.ReactNode;
 }
 
 export const PlacesView: React.FC<PlacesViewProps> = ({
@@ -66,6 +67,7 @@ export const PlacesView: React.FC<PlacesViewProps> = ({
   setInviteTime,
   inviteSentSuccess,
   onSendInviteSubmit,
+  tabsBar,
 }) => {
   const [placesCategoryFilter, setPlacesCategoryFilter] = useState<string>('all');
 
@@ -81,6 +83,7 @@ export const PlacesView: React.FC<PlacesViewProps> = ({
       onBack={onBack}
     >
       <div className="space-y-4 pb-8 animate-fadeIn">
+        {tabsBar}
         {/* Top Actions: Counter & Add Button */}
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-[var(--text-2)]">

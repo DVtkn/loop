@@ -69,7 +69,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
     return myLogin || coupleProfile.id;
   }, [currentUser?.login, currentUser?.partnerLogin, coupleProfile.partner1.login, coupleProfile.partner2.login, coupleProfile.id]);
 
-  const defaultSegment = initialSegment || (activeTab ? 'radar' : 'breakdown');
+  const defaultSegment = initialSegment || 'radar';
   const [activeSegment, setActiveSegment] = useState<'breakdown' | 'radar' | 'strengths' | 'dynamics' | 'rating'>(defaultSegment);
   const [isGeneratingAI, setIsGeneratingAI] = useState<boolean>(false);
   const [aiReportOverride, setAiReportOverride] = useState<Partial<DeepCoupleAnalysis> | null>(null);

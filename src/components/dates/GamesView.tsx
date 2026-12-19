@@ -14,6 +14,7 @@ interface GamesViewProps {
   onAddCoupleXP: (xp: number, desc: string, type?: any) => void;
   onTriggerConfetti: () => void;
   initialGame?: 'truth_dare' | 'deep_talks' | 'spicy' | 'this_or_that' | 'household_roulette' | null;
+  tabsBar?: React.ReactNode;
 }
 
 export const GamesView: React.FC<GamesViewProps> = ({
@@ -23,6 +24,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
   onAddCoupleXP,
   onTriggerConfetti,
   initialGame = null,
+  tabsBar,
 }) => {
   const [activeGame, setActiveGame] = useState<'truth_dare' | 'deep_talks' | 'spicy' | 'this_or_that' | 'household_roulette' | null>(initialGame);
   const [tdCurrentPlayer, setTdCurrentPlayer] = useState<string>(currentPartnerName);
@@ -89,6 +91,7 @@ export const GamesView: React.FC<GamesViewProps> = ({
           />
         ) : !activeGame ? (
           <div className="space-y-4">
+            {tabsBar}
             <div className="grid grid-cols-2 gap-3">
               <StatTile
                 icon={<Gamepad2 className="w-5 h-5" />}

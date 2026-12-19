@@ -321,11 +321,23 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <span className="text-xs font-bold text-amber-500 flex items-center gap-1 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
               <Sparkles className="w-3 h-3" />
               <span>{hasPet ? petState.experience : 0} XP</span>
             </span>
+            {hasPet && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleOpenConsole();
+                }}
+                className="text-[11px] font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-2.5 py-1 rounded-full shadow-2xs transition-all active:scale-95 cursor-pointer"
+              >
+                🎮 Играть
+              </button>
+            )}
           </div>
         </div>
 

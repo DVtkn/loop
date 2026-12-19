@@ -45,7 +45,7 @@ export const CoupleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [screen, setScreenState] = useState<AppScreen>(() => safeGetStorage('together_screen', 'app'));
   const [activeTab, setActiveTabState] = useState<NavigationTab>(() => safeGetStorage('together_active_tab', 'home'));
   const [usSubTab, setUsSubTab] = useState<UsSubTab>('passport');
-  const [datesSubTab, setDatesSubTab] = useState<DatesSubTab>('wheel');
+  const [datesSubTab, setDatesSubTab] = useState<DatesSubTab>('invite');
   const [owlMode, setOwlModeState] = useState<OwlMode>(() => safeGetStorage('together_owl_mode', 'together'));
 
   const setOwlMode = useCallback((m: OwlMode) => {

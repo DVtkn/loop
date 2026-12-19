@@ -308,34 +308,6 @@ export const HugButtonWithMenu: React.FC<HugButtonWithMenuProps> = ({
         )}
       </motion.button>
 
-      {/* Quick Emotional Touch Pills (1-tap micro gestures for mobile) */}
-      <div className="grid grid-cols-3 gap-2 mt-2 select-none">
-        <button
-          type="button"
-          onClick={() => handleSelectSignal(EMOTIONAL_SIGNALS.find(s => s.id === 'miss') || EMOTIONAL_SIGNALS[2])}
-          className="touch-pill-action py-2.5 px-2 rounded-2xl flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] active:scale-95 transition-all cursor-pointer shadow-2xs"
-        >
-          <Mail className="w-3.5 h-3.5 text-pink-500 shrink-0" />
-          <span className="truncate">Скучаю</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => handleSelectSignal(EMOTIONAL_SIGNALS.find(s => s.id === 'kiss') || EMOTIONAL_SIGNALS[3])}
-          className="touch-pill-action py-2.5 px-2 rounded-2xl flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] active:scale-95 transition-all cursor-pointer shadow-2xs"
-        >
-          <Flame className="w-3.5 h-3.5 text-red-500 shrink-0" />
-          <span className="truncate">Поцелуй</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => handleSelectSignal(EMOTIONAL_SIGNALS.find(s => s.id === 'thinking') || EMOTIONAL_SIGNALS[1])}
-          className="touch-pill-action py-2.5 px-2 rounded-2xl flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] active:scale-95 transition-all cursor-pointer shadow-2xs"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-          <span className="truncate">Думаю</span>
-        </button>
-      </div>
-
       {/* Onboarding hint */}
       <AnimatePresence>
         {showLongPressHint && !showRadialMenu && (

@@ -406,7 +406,7 @@ export const TestsView: React.FC<{ initialMode?: 'catalog' | 'report' }> = ({
                 </h3>
                 <button
                   type="button"
-                  onClick={() => setActiveTab('report')}
+                  onClick={() => setSubMode('report')}
                   className="text-xs font-semibold text-[var(--accent)] hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <span>Аналитика союза</span>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, Award, Star, Moon, Sun, Bell, BellRing, Lock, Download, 
-  RotateCcw, LogOut, Edit2, Heart, UserPlus, Copy, CheckCircle2, ChevronRight, ShieldCheck
+  RotateCcw, LogOut, Edit2, Heart, UserPlus, UserMinus, Copy, CheckCircle2, ChevronRight, ShieldCheck
 } from 'lucide-react';
 import { useCouple } from '../context/CoupleContext';
 import { getPushStatus, requestPushPermission, triggerLocalTestPush } from '../utils/pushManager';
@@ -135,6 +135,9 @@ export const SettingsView: React.FC = () => {
     { id: 'reset', icon: <RotateCcw className="w-5 h-5" />, title: 'Сброс тестов', onClick: () => setShowResetTestsModal(true), color: 'mood' },
     { id: 'privacy', icon: <ShieldCheck className="w-5 h-5" />, title: 'Приватность', onClick: () => setShowPrivacyModal(true), color: 'dialogue' },
     { id: 'demo', icon: <Sparkles className="w-5 h-5" />, title: 'Демо-режим', onClick: () => setShowDemoModal(true), color: 'gamification' },
+    ...(isPaired
+      ? [{ id: 'disconnect', icon: <UserMinus className="w-5 h-5" />, title: 'Разорвать союз', onClick: () => setShowDisconnectModal(true), color: 'danger' as const }]
+      : []),
     { id: 'logout', icon: <LogOut className="w-5 h-5" />, title: 'Выйти', onClick: authLogout, color: 'warmth' }
   ];
 
@@ -174,8 +177,8 @@ export const SettingsView: React.FC = () => {
             <ActionRow 
               icon={<Heart className="w-4 h-4" />}
               title={(otherPartner?.name && otherPartner.name !== 'Партнёр не подключён' && otherPartner.name !== 'Партнёр 1' && otherPartner.name !== 'Партнёр 2') ? otherPartner.name : `@${currentUser?.partnerLogin}`}
-              value="В союзе"
-              onClick={() => setShowDisconnectModal(true)}
+              value="В союзе · Открыть →"
+              onClick={() => setAppActiveTab('us')}
               color="warmth"
             />
           ) : (

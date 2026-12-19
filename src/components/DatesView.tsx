@@ -267,10 +267,101 @@ export const DatesView: React.FC = () => {
     setReviewingInviteId(null);
   };
 
+  const datesTabsNav = (
+    <nav
+      role="tablist"
+      aria-label="Разделы свиданий"
+      className="flex items-center p-1 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] gap-1 shadow-2xs"
+    >
+      <button
+        type="button"
+        role="tab"
+        aria-selected={subTab === 'ideas'}
+        onClick={() => {
+          triggerHaptic('selection');
+          setSubTab('ideas');
+        }}
+        className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+          subTab === 'ideas'
+            ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
+            : 'text-[var(--text-2)] hover:text-[var(--text)]'
+        }`}
+      >
+        <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
+        <span>Идеи</span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        aria-selected={subTab === 'invites'}
+        onClick={() => {
+          triggerHaptic('selection');
+          setSubTab('invites');
+        }}
+        className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer relative ${
+          subTab === 'invites'
+            ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
+            : 'text-[var(--text-2)] hover:text-[var(--text)]'
+        }`}
+      >
+        <Heart className="w-3.5 h-3.5 text-rose-500" />
+        <span>Билеты</span>
+        {pendingInvitesCount > 0 && (
+          <span className="w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">
+            {pendingInvitesCount}
+          </span>
+        )}
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        aria-selected={subTab === 'places'}
+        onClick={() => {
+          triggerHaptic('selection');
+          setSubTab('places');
+        }}
+        className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+          subTab === 'places'
+            ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
+            : 'text-[var(--text-2)] hover:text-[var(--text)]'
+        }`}
+      >
+        <MapPin className="w-3.5 h-3.5 text-emerald-500" />
+        <span>Места</span>
+        {venues.length > 0 && (
+          <span className="text-[10px] font-semibold opacity-70">
+            ({venues.length})
+          </span>
+        )}
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        aria-selected={subTab === 'games'}
+        onClick={() => {
+          triggerHaptic('selection');
+          setSubTab('games');
+        }}
+        className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+          subTab === 'games'
+            ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
+            : 'text-[var(--text-2)] hover:text-[var(--text)]'
+        }`}
+      >
+        <Gamepad2 className="w-3.5 h-3.5 text-purple-500" />
+        <span>Игры</span>
+      </button>
+    </nav>
+  );
+
   // SUBVIEW: ПЛАВНЫЙ ПЕРЕХОД В МЕСТА
   if (subTab === 'places') {
     return (
       <PlacesView
+        tabsBar={datesTabsNav}
         venues={venues}
         categories={categories}
         currentPartnerId={currentPartnerId}
@@ -310,6 +401,7 @@ export const DatesView: React.FC = () => {
   if (subTab === 'games') {
     return (
       <GamesView
+        tabsBar={datesTabsNav}
         currentPartnerName={coupleProfile[currentPartnerId]?.name || 'Я'}
         partnerName={otherPartner.name}
         onBack={() => {
@@ -350,85 +442,7 @@ export const DatesView: React.FC = () => {
         </header>
 
         {/* Segmented Control Pill Navigation */}
-        <nav
-          role="tablist"
-          aria-label="Разделы свиданий"
-          className="flex items-center p-1 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] gap-1 shadow-2xs"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={subTab === 'ideas'}
-            onClick={() => {
-              triggerHaptic('selection');
-              setSubTab('ideas');
-            }}
-            className={`flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-              subTab === 'ideas'
-                ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
-                : 'text-[var(--text-2)] hover:text-[var(--text)]'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
-            <span>Идеи</span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={subTab === 'invites'}
-            onClick={() => {
-              triggerHaptic('selection');
-              setSubTab('invites');
-            }}
-            className={`flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer relative ${
-              subTab === 'invites'
-                ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
-                : 'text-[var(--text-2)] hover:text-[var(--text)]'
-            }`}
-          >
-            <Heart className="w-3.5 h-3.5 text-rose-500" />
-            <span>Билеты</span>
-            {pendingInvitesCount > 0 && (
-              <span className="w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">
-                {pendingInvitesCount}
-              </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={(subTab as DatesSubTab) === 'places'}
-            onClick={() => {
-              triggerHaptic('selection');
-              setSubTab('places');
-            }}
-            className="flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-[var(--text-2)] hover:text-[var(--text)] cursor-pointer"
-          >
-            <MapPin className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Места</span>
-            {venues.length > 0 && (
-              <span className="text-[10px] font-semibold opacity-70">
-                ({venues.length})
-              </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={(subTab as DatesSubTab) === 'games'}
-            onClick={() => {
-              triggerHaptic('selection');
-              setSubTab('games');
-            }}
-            className="flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-[var(--text-2)] hover:text-[var(--text)] cursor-pointer"
-          >
-            <Gamepad2 className="w-3.5 h-3.5 text-purple-500" />
-            <span>Игры</span>
-          </button>
-        </nav>
+        {datesTabsNav}
 
         {/* TAB 1: ИДЕИ & ИСКРА */}
         {subTab === 'ideas' && (

@@ -246,27 +246,32 @@ export const HugButtonWithMenu: React.FC<HugButtonWithMenuProps> = ({
           dismissLongPressHint();
           triggerHaptic('light');
         }}
-        className={`w-full py-3.5 sm:py-4 px-5 rounded-[18px] flex items-center justify-between gap-4 cursor-pointer relative overflow-hidden transition-all duration-200 select-none ${
+        className={`w-full min-h-[48px] py-2.5 sm:py-3.5 px-3.5 sm:px-5 rounded-[14px] sm:rounded-[18px] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer relative overflow-hidden transition-all duration-200 select-none ${
           quickHugSent ? 'bg-[var(--sage)] text-white' : 'hug-btn-primary'
         }`}
         title="Тап — обнять. Удержание или меню справа — выбор знака внимания"
       >
-        <div className="flex items-center gap-3.5 relative z-10 min-w-0">
+        <div className="flex items-center gap-2.5 sm:gap-3.5 relative z-10 min-w-0">
           <div
-            className={`w-10 h-10 rounded-[12px] flex items-center justify-center shrink-0 text-white transition-colors ${
+            className={`w-8 h-8 sm:w-10 sm:h-10 rounded-[10px] sm:rounded-[12px] flex items-center justify-center shrink-0 text-white transition-colors ${
               quickHugSent ? 'bg-white/20' : 'bg-white/18'
             }`}
           >
-            {quickHugSent ? <CheckCircle2 className="w-5 h-5 text-white" /> : <Heart className="w-5 h-5 fill-white text-white" />}
+            {quickHugSent ? <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-white" /> : <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-white text-white" />}
           </div>
           <div className="text-left min-w-0">
-            <div className="text-[15px] sm:text-base font-semibold text-white leading-tight truncate">
+            <div className="text-[14px] sm:text-base font-semibold text-white leading-tight truncate">
               {quickHugSent ? 'Объятие доставлено' : `Обнять ${partnerName}`}
             </div>
-            <div className="text-[12px] font-normal text-white/80 leading-tight mt-0.5 truncate">
+            <div className="text-[11px] sm:text-[12px] font-normal text-white/85 leading-tight mt-0.5 truncate">
               {quickHugSent
                 ? 'Партнёр получил ваше касание'
-                : 'Нажмите для касания · зажмите для выбора знака'}
+                : (
+                  <>
+                    <span className="sm:hidden">Тап — обнять · зажмите для выбора</span>
+                    <span className="hidden sm:inline">Нажмите для касания · зажмите для выбора знака</span>
+                  </>
+                )}
             </div>
           </div>
         </div>

@@ -262,10 +262,10 @@ export const Navigation: React.FC<NavigationProps> = ({
       {variant !== 'sidebar' && (
         <nav
           aria-label="Основная навигация"
-          className="bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 select-none bg-[var(--tabbar-bg)] backdrop-blur-xl border-t border-[var(--divider)] pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]"
+          className="bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 select-none bg-[var(--tabbar-bg)] backdrop-blur-xl border-t border-[var(--divider)] pb-[max(0.25rem,env(safe-area-inset-bottom,0px))]"
         >
-          <div className="max-w-md mx-auto px-3">
-            <div className="grid grid-cols-4 h-[60px] items-center gap-1">
+          <div className="max-w-md mx-auto px-2.5">
+            <div className="grid grid-cols-4 h-[52px] items-center gap-1">
               {navItems.map((item) => {
                 const active = isTabActive(item.id);
                 const Icon = item.icon;
@@ -276,7 +276,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                     id={`mobile-tab-${item.id}`}
                     onClick={() => handleTabClick(item.id)}
                     aria-current={active ? 'page' : undefined}
-                    className={`relative flex flex-col items-center justify-center min-h-[48px] h-full py-1 rounded-2xl transition-colors active:scale-[0.95] cursor-pointer ${
+                    className={`relative flex flex-col items-center justify-center min-h-[44px] h-full py-0.5 rounded-xl transition-colors active:scale-[0.95] cursor-pointer ${
                       active
                         ? 'text-[var(--accent)]'
                         : 'text-[var(--text-3)] hover:text-[var(--text-2)]'

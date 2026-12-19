@@ -80,7 +80,7 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
       <section
         id="block-daily-question"
         onClick={handleOpen}
-        className="p-4 sm:p-5 rounded-[20px] bg-[var(--stone-tint)] border border-[var(--stone-border)] flex flex-col justify-between gap-3.5 transition-colors cursor-pointer group select-none"
+        className="p-3 sm:p-5 rounded-[18px] sm:rounded-[20px] bg-[var(--stone-tint)] border border-[var(--stone-border)] flex flex-col justify-between gap-2 sm:gap-3.5 transition-colors cursor-pointer group select-none"
       >
         {/* Card Header Meta */}
         <div className="flex items-center justify-between gap-2">
@@ -112,18 +112,18 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
         </div>
 
         {/* Question Text */}
-        <div className="space-y-2">
-          <p className="text-base sm:text-lg font-semibold text-[var(--text)] tracking-tight leading-snug">
+        <div className="space-y-1.5 sm:space-y-2">
+          <p className="text-[14px] sm:text-lg font-semibold text-[var(--text)] tracking-tight leading-snug line-clamp-2 sm:line-clamp-none">
             «{currentDailyQuestion}»
           </p>
 
           {bothAnswered ? (
-            <div className="flex items-center gap-2 text-xs font-medium text-[var(--sage-text)] bg-[var(--sage-tint)] border border-[var(--sage-border)] p-3 rounded-2xl">
+            <div className="flex items-center gap-2 text-xs font-medium text-[var(--sage-text)] bg-[var(--sage-tint)] border border-[var(--sage-border)] p-2.5 sm:p-3 rounded-xl sm:rounded-2xl">
               <Unlock className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Ответы открыты — нажмите, чтобы прочитать и обсудить.</span>
             </div>
           ) : hasMyAnswer ? (
-            <div className="text-xs text-[var(--text-2)] bg-[var(--surface-solid)] border border-[var(--divider)] p-3 rounded-2xl space-y-1">
+            <div className="text-xs text-[var(--text-2)] bg-[var(--surface-solid)] border border-[var(--divider)] p-2.5 sm:p-3 rounded-xl sm:rounded-2xl space-y-1">
               <div className="line-clamp-1 italic font-medium">Ваш ответ: «{questionAnswer}»</div>
               <div className="text-[11px] text-[var(--text-3)] flex items-center gap-1.5 font-medium">
                 <Clock className="w-3 h-3 text-[var(--coral)]" aria-hidden="true" />
@@ -131,25 +131,25 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
               </div>
             </div>
           ) : hasPartnerAnswer ? (
-            <div className="p-3 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] space-y-1">
+            <div className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] space-y-0.5 sm:space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
                 <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Ответ {partnerName} ждёт вас</span>
               </div>
-              <p className="text-xs text-[var(--text-2)]">
+              <p className="hidden sm:block text-xs text-[var(--text-2)]">
                 Напишите свой ответ, чтобы открыть ответ партнёра.
               </p>
             </div>
           ) : (
-            <p className="text-xs text-[var(--text-2)]">
+            <p className="hidden sm:block text-xs text-[var(--text-2)]">
               Ответ откроется сразу, как только ответите оба.
             </p>
           )}
         </div>
 
         {/* Bottom CTA Button — Flat Deep Burgundy Secondary Accent */}
-        <div className="pt-0.5">
-          <div className="w-full py-3 px-4 rounded-[14px] bg-[var(--burgundy)] group-hover:bg-[var(--burgundy-hover)] text-white font-semibold text-xs sm:text-sm flex items-center justify-between transition-colors">
+        <div>
+          <div className="w-full min-h-[42px] py-2.5 sm:py-3 px-3.5 sm:px-4 rounded-[12px] sm:rounded-[14px] bg-[var(--burgundy)] group-hover:bg-[var(--burgundy-hover)] text-white font-semibold text-[13px] sm:text-sm flex items-center justify-between transition-colors">
             <span className="flex items-center gap-2">
               <Heart className="w-4 h-4 text-white/90" />
               <span>

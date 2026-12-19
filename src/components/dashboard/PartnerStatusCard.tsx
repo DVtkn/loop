@@ -245,11 +245,11 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
     <section
       id="block-1-partner-status"
       onClick={onOpenDetails}
-      className="p-4 sm:p-5 rounded-[22px] bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] flex flex-col gap-3.5 transition-colors cursor-pointer group select-none relative"
+      className="p-3 sm:p-5 rounded-[18px] sm:rounded-[22px] bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] flex flex-col gap-2.5 sm:gap-3.5 transition-colors cursor-pointer group select-none relative"
     >
-      {/* Row 1: Header with Avatars, Names, Online Status, Streak & Battery */}
-      <div className="flex items-center justify-between gap-3 w-full z-10">
-        <div className="flex items-center gap-3 min-w-0">
+      {/* Row 1: Avatars + Partner Name/Status/Days + Compact Streak & Chevron (never overlaps on mobile) */}
+      <div className="flex items-center justify-between gap-2.5 sm:gap-3 w-full z-10">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           {/* Couple Joy: Twin Connected Avatars */}
           <div className="flex items-center shrink-0 relative">
             <div
@@ -262,24 +262,34 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
               }}
               title="Нажмите, чтобы настроить свой заряд и настроение"
             >
-              <ColoredAvatar avatar={myPartner?.avatar || 'heart'} name={myName} size="md" />
+              <ColoredAvatar
+                avatar={myPartner?.avatar || 'heart'}
+                name={myName}
+                size="md"
+                className="!w-9 !h-9 sm:!w-11 sm:!h-11 !rounded-xl sm:!rounded-2xl"
+              />
               {myBatteryTier && (
                 <span
-                  className={`absolute -top-1 -left-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold border ring-1 ring-[var(--surface-solid)] ${myBatteryTier.badgeClass}`}
+                  className="absolute -top-1 -left-1 px-1 py-0.5 rounded-full text-[8px] font-bold border border-[var(--sage-border)] bg-[var(--sage-tint)] text-[var(--sage-text)] ring-1 ring-[var(--surface-solid)]"
                 >
                   {myBatteryTier.icon}
                 </span>
               )}
             </div>
 
-            <div className="relative -mx-2 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--accent)]">
-              <Heart className="w-3.5 h-3.5 fill-[var(--accent)]" aria-hidden="true" />
+            <div className="relative -mx-1.5 sm:-mx-2 z-20 flex items-center justify-center w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--accent)]">
+              <Heart className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-[var(--accent)]" aria-hidden="true" />
             </div>
 
             <div className="relative z-10">
-              <ColoredAvatar avatar={safeOtherPartner.avatar || 'heart'} name={partnerName} size="md" />
+              <ColoredAvatar
+                avatar={safeOtherPartner.avatar || 'heart'}
+                name={partnerName}
+                size="md"
+                className="!w-9 !h-9 sm:!w-11 sm:!h-11 !rounded-xl sm:!rounded-2xl"
+              />
               <span
-                className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full ring-2 ring-[var(--surface-blush)] ${
+                className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full ring-2 ring-[var(--surface-blush)] ${
                   partnerStatusInfo.isOnline ? 'bg-[var(--sage)]' : 'bg-[var(--text-3)]'
                 }`}
               />
@@ -287,24 +297,24 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-semibold text-base sm:text-lg text-[var(--text)] tracking-tight truncate">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="font-semibold text-[15px] sm:text-lg text-[var(--text)] tracking-tight truncate shrink-0 max-w-[55%]">
                 {partnerName}
               </span>
-              <span className="inline-flex items-center gap-1 text-xs font-medium shrink-0">
+              <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium min-w-0">
                 <span
                   className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                     partnerStatusInfo.isOnline ? 'bg-[var(--sage)]' : 'bg-[var(--text-3)]'
                   }`}
                 />
-                <span className={partnerStatusInfo.isOnline ? 'text-[var(--sage-text)] font-medium' : 'text-[var(--text-3)]'}>
+                <span className={`truncate ${partnerStatusInfo.isOnline ? 'text-[var(--sage-text)] font-medium' : 'text-[var(--text-3)]'}`}>
                   {partnerStatusInfo.statusText}
                 </span>
               </span>
             </div>
 
             {formattedDays ? (
-              <p className="text-xs text-[var(--text-2)] font-medium mt-0.5">
+              <p className="text-[11px] sm:text-xs text-[var(--text-2)] font-medium mt-0.5 truncate">
                 {formattedDays}
               </p>
             ) : (
@@ -314,7 +324,7 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
                   e.stopPropagation();
                   onSetStartDate?.();
                 }}
-                className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:underline font-semibold cursor-pointer mt-0.5"
+                className="inline-flex items-center gap-1 text-[11px] sm:text-xs text-[var(--accent)] hover:underline font-semibold cursor-pointer mt-0.5"
               >
                 <CalendarHeart className="w-3 h-3" />
                 <span>Указать дату союза</span>
@@ -323,15 +333,24 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
           </div>
         </div>
 
-        {/* Right Status Pills: Streak (blush-burgundy) + Battery (cool sage) + Details Chevron */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 z-10">
+        {/* Right Compact Badges: Streak + Details Chevron */}
+        <div className="flex items-center gap-1.5 shrink-0 z-10">
           {streakDaysCount > 0 && (
-            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--burgundy-tint)] text-[var(--accent)] font-semibold text-[12px] tabular-nums border border-[var(--surface-blush-border)]">
-              <Flame className="w-3.5 h-3.5 text-[var(--accent)] stroke-[2]" aria-hidden="true" />
+            <div className="flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[var(--burgundy-tint)] text-[var(--accent)] font-semibold text-[11px] sm:text-[12px] tabular-nums border border-[var(--surface-blush-border)] whitespace-nowrap">
+              <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--accent)] stroke-[2]" aria-hidden="true" />
               <span>{streakDaysCount} дн.</span>
             </div>
           )}
 
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--surface-solid)] text-[var(--text-3)] group-hover:text-[var(--text)] border border-[var(--surface-blush-border)] flex items-center justify-center transition-colors shrink-0">
+            <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.75]" />
+          </div>
+        </div>
+      </div>
+
+      {/* Row 2: Compact Energy / Mood Chips Strip (clean wrapping, never crowds header) */}
+      {(onOpenMyStatus || partnerBatteryTier || partnerCarePreset || isPartnerMoodSet) && (
+        <div className="flex items-center gap-1.5 flex-wrap z-10">
           {onOpenMyStatus && (
             <button
               type="button"
@@ -339,7 +358,7 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
                 e.stopPropagation();
                 onOpenMyStatus();
               }}
-              className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--sage-text)] bg-[var(--sage-tint)] hover:opacity-90 px-2.5 py-1 rounded-full border border-[var(--sage-border)] transition-opacity cursor-pointer active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-semibold text-[var(--sage-text)] bg-[var(--sage-tint)] hover:opacity-90 px-2.5 py-1 rounded-full border border-[var(--sage-border)] transition-opacity cursor-pointer active:scale-[0.98]"
               title="Указать мой заряд и настроение"
             >
               <Battery className="w-3.5 h-3.5 text-[var(--sage)] stroke-[2]" aria-hidden="true" />
@@ -349,17 +368,8 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
             </button>
           )}
 
-          <div className="w-8 h-8 rounded-full bg-[var(--surface-solid)] text-[var(--text-3)] group-hover:text-[var(--text)] border border-[var(--surface-blush-border)] flex items-center justify-center transition-colors">
-            <ChevronRight className="w-4 h-4 stroke-[1.75]" />
-          </div>
-        </div>
-      </div>
-
-      {/* Optional Partner Energy / Mood Row */}
-      {(partnerBatteryTier || partnerCarePreset || isPartnerMoodSet) && (
-        <div className="flex items-center gap-2 flex-wrap z-10">
           {partnerBatteryTier && partnerEnergy !== undefined && (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)]">
+            <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--sage-tint)] text-[var(--sage-text)] border border-[var(--sage-border)]">
               <span>{partnerBatteryTier.icon}</span>
               <span className="tabular-nums">{partnerEnergy}%</span>
               <span className="opacity-85 font-medium">{partnerBatteryTier.label}</span>
@@ -367,14 +377,14 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
           )}
 
           {partnerCarePreset && (
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-2)] bg-[var(--surface-solid)] px-2.5 py-1 rounded-full border border-[var(--surface-blush-border)]">
+            <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium text-[var(--text-2)] bg-[var(--surface-solid)] px-2.5 py-1 rounded-full border border-[var(--surface-blush-border)]">
               <span>{partnerCarePreset.icon}</span>
               <span>{partnerCarePreset.label}</span>
             </span>
           )}
 
           {isPartnerMoodSet && (
-            <span className="inline-flex items-center gap-1 text-xs text-[var(--text)] font-medium bg-[var(--surface-solid)] px-2.5 py-1 rounded-full border border-[var(--surface-blush-border)]">
+            <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs text-[var(--text)] font-medium bg-[var(--surface-solid)] px-2.5 py-1 rounded-full border border-[var(--surface-blush-border)]">
               <span>{safeOtherPartner.currentMood.emoji || '✨'}</span>
               <span className="text-[var(--accent)] font-semibold">{safeOtherPartner.currentMood.label}</span>
             </span>
@@ -384,9 +394,9 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
 
       {/* Contextual Care Advice Banner */}
       {careSuggestion && (
-        <div className="w-full p-2.5 sm:p-3 rounded-2xl flex items-center justify-between gap-2.5 text-xs bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--text)] z-10">
+        <div className="w-full p-2 sm:p-3 rounded-xl sm:rounded-2xl flex items-center justify-between gap-2 text-[11px] sm:text-xs bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--text)] z-10">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-base shrink-0">{careSuggestion.actionIcon}</span>
+            <span className="text-sm sm:text-base shrink-0">{careSuggestion.actionIcon}</span>
             <div className="min-w-0">
               <span className="font-semibold mr-1.5">Совет заботы: {careSuggestion.headline}.</span>
               <span className="text-[var(--text-2)]">{careSuggestion.advice}</span>
@@ -402,7 +412,7 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
       {/* Integrated Primary Action CTA Slot (Bright Cherry Red Hug Button) */}
       {footer && (
         <div
-          className="pt-0.5 z-20"
+          className="z-20"
           onClick={(e) => e.stopPropagation()}
         >
           {footer}

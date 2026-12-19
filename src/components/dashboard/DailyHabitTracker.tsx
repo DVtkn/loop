@@ -53,7 +53,7 @@ export const DailyHabitTracker: React.FC<DailyHabitTrackerProps> = ({
   return (
     <section
       id="block-daily-habit-tracker"
-      className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] flex flex-col gap-3.5 select-none"
+      className="p-3 sm:p-5 rounded-[18px] sm:rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] flex flex-col gap-2 sm:gap-3.5 select-none"
     >
       {/* Top Header: Title & Flat Progress Bar + Streak */}
       <div className="flex items-center justify-between gap-2">
@@ -91,7 +91,7 @@ export const DailyHabitTracker: React.FC<DailyHabitTrackerProps> = ({
       </div>
 
       {/* 3 Interactive Habit Controls — Flat Editorial Tints */}
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
         {habits.map((h) => {
           const Icon = h.icon;
           return (
@@ -102,7 +102,7 @@ export const DailyHabitTracker: React.FC<DailyHabitTrackerProps> = ({
                 triggerHaptic('light');
                 h.action();
               }}
-              className={`h-10 px-3 rounded-[12px] border text-[13px] font-medium flex items-center justify-center gap-1.5 transition-colors active:scale-[0.98] cursor-pointer ${
+              className={`h-9 sm:h-10 px-2 sm:px-3 rounded-[11px] sm:rounded-[12px] border text-[12px] sm:text-[13px] font-medium flex items-center justify-center gap-1 sm:gap-1.5 transition-colors active:scale-[0.98] cursor-pointer ${
                 h.done
                   ? 'bg-[var(--sage-tint)] border-[var(--sage-border)] text-[var(--sage-text)] font-semibold'
                   : 'bg-[var(--stone-tint)] hover:bg-[var(--surface-blush)] border-[var(--stone-border)] hover:border-[var(--surface-blush-border)] text-[var(--text-2)] hover:text-[var(--accent)]'

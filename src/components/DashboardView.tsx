@@ -382,16 +382,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
 
   return (
     <PageLayout hideHeader>
-      <div className="space-y-4 sm:space-y-5 pb-8 sm:pb-12">
-        {/* 0. Crisp Editorial Day Header */}
-        <div className="flex items-end justify-between gap-3 pt-1">
-          <div>
-            <p className="text-[12px] font-medium text-[var(--text-3)] leading-none">
+      <div className="space-y-2.5 sm:space-y-5 pb-6 sm:pb-12">
+        {/* 0. Crisp Editorial Day Header (1 compact row on mobile) */}
+        <div className="flex items-center justify-between gap-2 pt-0.5">
+          <div className="flex items-baseline gap-2 sm:block min-w-0">
+            <p className="hidden sm:block text-[12px] font-medium text-[var(--text-3)] leading-none">
               {todayLabel}
             </p>
-            <h1 className="text-[24px] sm:text-[28px] font-semibold text-[var(--text)] mt-1 leading-tight">
+            <h1 className="text-[20px] sm:text-[28px] font-semibold text-[var(--text)] sm:mt-1 leading-tight shrink-0">
               Сегодня
             </h1>
+            <span className="sm:hidden text-[12px] font-medium text-[var(--text-3)] truncate">
+              · {todayLabel}
+            </span>
           </div>
 
           {hasCompatibilityData && (
@@ -402,11 +405,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
                 setUsSubTab('passport');
                 setActiveTab('us');
               }}
-              className="h-9 px-3.5 rounded-full bg-[var(--surface-solid)] hover:bg-[var(--surface-2)] border border-[var(--divider)] shadow-[var(--card-shadow)] flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+              className="h-7 sm:h-9 px-2.5 sm:px-3.5 rounded-full bg-[var(--surface-solid)] hover:bg-[var(--surface-2)] border border-[var(--divider)] flex items-center gap-1.5 sm:gap-2 transition-colors cursor-pointer shrink-0"
               title="Открыть паспорт совместимости"
             >
               <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-              <span className="text-[13px] font-semibold text-[var(--text)] tabular-nums">
+              <span className="text-[12px] sm:text-[13px] font-semibold text-[var(--text)] tabular-nums">
                 {compatibilityPercent}%
               </span>
               <span className="text-[12px] text-[var(--text-3)] hidden sm:inline">
@@ -472,8 +475,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
         )}
 
         {/* 2. Основная Bento-сетка «Сегодня»: Ритуал + Вопрос дня слева, Бусинка справа */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-5 items-start">
+          <div className="lg:col-span-7 space-y-2.5 sm:space-y-5">
             <DailyHabitTracker
               hasHugSent={hasHugSentToday}
               hasQuestionAnswered={hasQuestionAnsweredToday}
@@ -507,7 +510,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
         </div>
 
         {/* 3. Bento Grid: Тест Недели и Умное Открытие Дня */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-5 items-stretch">
           <WeeklyFeaturedTestCard
             tests={tests || []}
             currentPartnerId={currentPartnerId}

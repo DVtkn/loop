@@ -93,9 +93,9 @@ export const IOSInstallPrompt: React.FC<IOSInstallPromptProps> = ({ forceOpen = 
       {!showFullModal && (
         <aside
           aria-label="Установка приложения"
-          className="w-full bg-[var(--surface-blush)]/85 backdrop-blur-md border-b border-[var(--accent)]/15 px-3 py-1.5 sm:px-4 sm:py-2 z-20"
+          className="w-full bg-[var(--surface-blush)] border-b border-[var(--surface-blush-border)] px-3 py-0.5 sm:px-4 sm:py-1.5 z-20"
         >
-          <div className="max-w-4xl mx-auto flex items-center justify-between gap-2.5">
+          <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => {
@@ -106,13 +106,13 @@ export const IOSInstallPrompt: React.FC<IOSInstallPromptProps> = ({ forceOpen = 
                   setShowFullModal(true);
                 }
               }}
-              className="flex items-center gap-2 min-w-0 flex-1 min-h-[40px] text-left cursor-pointer"
+              className="flex items-center gap-2 min-w-0 flex-1 min-h-[34px] text-left cursor-pointer"
             >
-              <div className="w-7 h-7 rounded-lg bg-rose-500/10 text-[var(--accent)] flex items-center justify-center shrink-0">
-                {canInstallNative ? <Download className="w-3.5 h-3.5" /> : <Smartphone className="w-3.5 h-3.5" />}
+              <div className="w-6 h-6 rounded-lg bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                {canInstallNative ? <Download className="w-3 h-3" /> : <Smartphone className="w-3 h-3" />}
               </div>
               <div className="min-w-0 flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold text-[var(--text)] leading-tight">
+                <span className="text-[11px] sm:text-xs font-semibold text-[var(--text)] leading-tight truncate">
                   {canInstallNative ? 'Установить Loop на устройство' : 'Добавьте на экран «Домой»'}
                 </span>
                 <span className="text-[11px] text-[var(--text-2)] hidden sm:inline">
@@ -121,7 +121,7 @@ export const IOSInstallPrompt: React.FC<IOSInstallPromptProps> = ({ forceOpen = 
               </div>
             </button>
 
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-0.5 shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -132,17 +132,17 @@ export const IOSInstallPrompt: React.FC<IOSInstallPromptProps> = ({ forceOpen = 
                     setShowFullModal(true);
                   }
                 }}
-                className="text-xs font-bold text-[var(--accent)] hover:underline px-2.5 py-1.5 min-h-[40px] whitespace-nowrap flex items-center cursor-pointer"
+                className="text-[11px] sm:text-xs font-semibold text-[var(--accent)] hover:underline px-2 py-1 min-h-[34px] whitespace-nowrap flex items-center cursor-pointer"
               >
                 {canInstallNative ? 'Установить' : 'Инструкция'}
               </button>
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full hover:bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center transition-colors shrink-0 cursor-pointer active:scale-95"
+                className="w-8 h-8 rounded-full hover:bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center transition-colors shrink-0 cursor-pointer active:scale-95"
                 aria-label="Закрыть"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>

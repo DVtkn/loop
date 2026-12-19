@@ -67,7 +67,7 @@ export function PageLayout({
       className={`flex-1 min-h-0 flex flex-col min-w-0 w-full mx-auto ${
       isChatTab
         ? 'max-w-3xl px-0 pb-0 h-full overflow-hidden'
-        : 'max-w-5xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 md:pb-10 overflow-y-auto ios-scroll'
+        : 'max-w-5xl px-3.5 sm:px-6 lg:px-8 pt-2 sm:pt-6 pb-20 md:pb-10 overflow-y-auto ios-scroll'
     } ${className}`}>
       {!hideHeader && !isChatTab && (title || onBack || onHome) && (
         <div className="flex items-center justify-between pb-3 sm:pb-4 gap-3 shrink-0">
@@ -113,7 +113,7 @@ export function PageLayout({
         </div>
       )}
 
-      <div className={isChatTab ? "flex-1 min-h-0 flex flex-col space-y-4" : "w-full space-y-5"}>
+      <div className={isChatTab ? "flex-1 min-h-0 flex flex-col space-y-4" : "w-full space-y-3 sm:space-y-5"}>
         {children}
       </div>
     </main>

@@ -224,8 +224,133 @@ export const SettingsView: React.FC = () => {
           onClick={handleCopyLinkCode}
         />
 
-        {/* Block 4: Carousel Settings */}
-        <CarouselTile items={settingsItems} title="Настройки системы" />
+        {/* Block 4: Vertical Grouped Settings (ПК + Телефон) */}
+        <div className="space-y-4 pt-1">
+          {/* Оформление */}
+          <div className="space-y-2">
+            <h3 className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider px-1">
+              Оформление
+            </h3>
+            <div className="p-3.5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                  {theme === 'night' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+                </div>
+                <div>
+                  <div className="text-sm font-semibold text-[var(--text)]">Тема интерфейса</div>
+                  <div className="text-xs text-[var(--text-3)]">Белая светлая или чёрная OLED</div>
+                </div>
+              </div>
+              <div className="flex items-center p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--divider)] gap-1">
+                <button
+                  type="button"
+                  onClick={() => setTheme('aurora')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    theme !== 'night'
+                      ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs border border-[var(--divider)]'
+                      : 'text-[var(--text-2)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  Светлая
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTheme('night')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    theme === 'night'
+                      ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs border border-[var(--divider)]'
+                      : 'text-[var(--text-2)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  Чёрная
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Уведомления и безопасность */}
+          <div className="space-y-2">
+            <h3 className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider px-1">
+              Уведомления и безопасность
+            </h3>
+            <div className="apple-group">
+              <button type="button" onClick={handleEnablePush} className="apple-row w-full text-left cursor-pointer hover:bg-[var(--surface-hover)]">
+                <div className="flex items-center gap-3">
+                  {pushStatus.permission === 'granted' ? (
+                    <BellRing className="w-4 h-4 text-[var(--accent)]" />
+                  ) : (
+                    <Bell className="w-4 h-4 text-[var(--text-2)]" />
+                  )}
+                  <span className="text-sm font-medium text-[var(--text)]">Уведомления</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-xs text-[var(--text-3)]">
+                  <span>{pushStatus.permission === 'granted' ? 'Включены' : 'Включить'}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </div>
+              </button>
+              <button type="button" onClick={() => setShowPasswordModal(true)} className="apple-row w-full text-left cursor-pointer hover:bg-[var(--surface-hover)]">
+                <div className="flex items-center gap-3">
+                  <Lock className="w-4 h-4 text-[var(--text-2)]" />
+                  <span className="text-sm font-medium text-[var(--text)]">Изменить пароль</span>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)]" />
+              </button>
+              <button type="button" onClick={() => setShowPrivacyModal(true)} className="apple-row w-full text-left cursor-pointer hover:bg-[var(--surface-hover)]">
+                <div className="flex items-center gap-3">
+                  <ShieldCheck className="w-4 h-4 text-[var(--text-2)]" />
+                  <span className="text-sm font-medium text-[var(--text)]">Приватность и защита</span>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)]" />
+              </button>
+            </div>
+          </div>
+
+          {/* Данные и аккаунт */}
+          <div className="space-y-2">
+            <h3 className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider px-1">
+              Данные и аккаунт
+            </h3>
+            <div className="apple-group">
+              <button type="button" onClick={handleExportData} className="apple-row w-full text-left cursor-pointer hover:bg-[var(--surface-hover)]">
+                <div className="flex items-center gap-3">
+                  <Download className="w-4 h-4 text-[var(--text-2)]" />
+                  <span className="text-sm font-medium text-[var(--text)]">Экспорт данных (JSON)</span>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)]" />
+              </button>
+              <button type="button" onClick={() => setShowResetTestsModal(true)} className="apple-row w-full text-left cursor-pointer hover:bg-[var(--surface-hover)]">
+                <div className="flex items-center gap-3">
+                  <RotateCcw className="w-4 h-4 text-[var(--text-2)]" />
+                  <span className="text-sm font-medium text-[var(--text)]">Сбросить тесты</span>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)]" />
+              </button>
+              <button type="button" onClick={() => setShowDemoModal(true)} className="apple-row w-full text-left cursor-pointer hover:bg-[var(--surface-hover)]">
+                <div className="flex items-center gap-3">
+                  <Sparkles className="w-4 h-4 text-[var(--text-2)]" />
+                  <span className="text-sm font-medium text-[var(--text)]">Демо-режим</span>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)]" />
+              </button>
+              {isPaired && (
+                <button type="button" onClick={() => setShowDisconnectModal(true)} className="apple-row w-full text-left cursor-pointer hover:bg-rose-500/10">
+                  <div className="flex items-center gap-3">
+                    <UserMinus className="w-4 h-4 text-[var(--accent)]" />
+                    <span className="text-sm font-medium text-[var(--accent)]">Разорвать союз</span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[var(--accent)]/60" />
+                </button>
+              )}
+              <button type="button" onClick={authLogout} className="apple-row w-full text-left cursor-pointer hover:bg-[var(--surface-hover)]">
+                <div className="flex items-center gap-3">
+                  <LogOut className="w-4 h-4 text-[var(--text-2)]" />
+                  <span className="text-sm font-medium text-[var(--text)]">Выйти из аккаунта</span>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[var(--text-3)]" />
+              </button>
+            </div>
+          </div>
+        </div>
 
       </div>
 

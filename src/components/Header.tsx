@@ -82,19 +82,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAchievements, onOpenSettin
                 </button>
               )}
 
-              {/* User Profile Button (Desktop only; mobile uses bottom navigation) */}
+              {/* User Profile Button (1-tap access on mobile & desktop since bottom bar has 4 tabs) */}
               {currentUser && onOpenSettings && (
                 <button
                   type="button"
                   id="header-profile-btn"
                   onClick={onOpenSettings}
-                  className="hidden sm:flex px-2.5 py-1.5 min-h-[36px] rounded-full bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--divider)] items-center gap-2 whitespace-nowrap transition-colors cursor-pointer"
-                  title="Перейти в личный кабинет"
+                  className="flex px-2.5 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--divider)] items-center gap-1.5 whitespace-nowrap active:scale-95 transition-all cursor-pointer"
+                  title="Профиль и настройки"
+                  aria-label="Открыть профиль и настройки"
                 >
-                  <div className="w-5 h-5 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-[10px] shrink-0">
+                  <div className="w-6 h-6 sm:w-5 sm:h-5 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-[11px] sm:text-[10px] shrink-0">
                     {(currentUser.name || currentUser.login || '?').charAt(0).toUpperCase()}
                   </div>
-                  <span className="text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)]">
+                  <span className="hidden sm:inline text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)]">
                     {currentUser.name || `@${currentUser.login}`}
                   </span>
                   {isPaired && <Heart className="w-3 h-3 text-[var(--accent)] fill-[var(--accent)] shrink-0" />}

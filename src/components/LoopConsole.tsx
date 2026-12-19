@@ -50,10 +50,10 @@ const QUICK_ACTIONS: Array<{
   xp: string;
   color: string;
 }> = [
-  { type: 'feed', emoji: '🍓', label: 'Покормить', xp: '+15 XP 🐟', color: 'text-[#BA0029]' },
-  { type: 'play', emoji: '🎾', label: 'Поиграть', xp: '+20 XP ⚡', color: 'text-[#22C55E]' },
-  { type: 'wash', emoji: '🧼', label: 'Ванна & Мыло', xp: '+15 XP 🫧', color: 'text-[#00BCD4]' },
-  { type: 'sleep', emoji: '🌙', label: 'Уложить спать', xp: '+25 XP 💤', color: 'text-[#725C00]' },
+  { type: 'feed', emoji: '🍓', label: 'Кормить', xp: '+15', color: 'text-[#FF4B55]' },
+  { type: 'play', emoji: '🎾', label: 'Играть', xp: '+20', color: 'text-[#16A34A]' },
+  { type: 'wash', emoji: '🧼', label: 'Помыть', xp: '+15', color: 'text-[#0284C7]' },
+  { type: 'sleep', emoji: '💤', label: 'Спать', xp: '+25', color: 'text-[#6366F1]' },
 ];
 
 export const LoopConsole: React.FC<LoopConsoleProps> = ({
@@ -398,7 +398,7 @@ export const LoopConsole: React.FC<LoopConsoleProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-[395px] h-[calc(100dvh-16px)] max-h-[810px] bg-[#FFBAC8] border-[3.5px] border-[#16192E] rounded-[40px] flex flex-col justify-between p-3 box-border overflow-hidden relative shadow-[0_12px_0_#16192E,0_20px_25px_-5px_rgba(0,0,0,0.3)]">
+      <div className="w-full max-w-[388px] h-[calc(100dvh-20px)] max-h-[760px] bg-[#FF96A7] border-[3.5px] border-[#16192E] rounded-[40px] flex flex-col justify-between p-3.5 box-border overflow-hidden relative shadow-[0_12px_0_#16192E,0_24px_32px_-8px_rgba(0,0,0,0.4)]">
         {/* Top Bezel with Speakers and LED */}
         <ConsoleBezel isNightOrSleepy={isNightOrSleepy} onClose={onClose} />
 

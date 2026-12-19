@@ -335,7 +335,7 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3 py-1.5 rounded-full transition-colors active:scale-95 cursor-pointer"
               >
                 <Gamepad2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Играть</span>
+                <span>LOOP.exe</span>
               </button>
             )}
           </div>
@@ -343,19 +343,19 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
 
         {/* Living Pet Center Area */}
         {hasPet ? (
-          <div className="flex flex-col sm:flex-row items-center gap-5 my-1 z-10">
-            {/* Pet Living Character with Speech Bubble */}
-            <div className="relative flex flex-col items-center">
+          <div className="flex flex-col items-center gap-4 my-1 z-10">
+            {/* Pet Living Character in signature mint LCD stage */}
+            <div className="relative w-full flex flex-col items-center justify-center rounded-2xl bg-[#EEF8E8] dark:bg-[#131F18] border border-[#16192E]/15 dark:border-emerald-400/20 px-4 pt-3 pb-2.5 overflow-hidden">
               {/* Floating Heart / XP Reward Effect */}
               <AnimatePresence>
                 {floatingHeart && (
                   <motion.div
                     key={floatingHeart.id}
                     initial={{ opacity: 0, y: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, y: -36, scale: 1.15 }}
+                    animate={{ opacity: 1, y: -32, scale: 1.1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.8, ease: 'easeOut' }}
-                    className="absolute -top-7 font-black text-xs px-2.5 py-1 rounded-full bg-rose-500 text-white shadow-lg z-30 pointer-events-none whitespace-nowrap"
+                    className="absolute top-3 font-bold text-xs px-2.5 py-1 rounded-full bg-[var(--accent)] text-white shadow-md z-30 pointer-events-none whitespace-nowrap"
                   >
                     {floatingHeart.text}
                   </motion.div>
@@ -365,14 +365,14 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
               {/* Dynamic Speech Bubble */}
               <motion.div
                 key={currentSpeech}
-                initial={{ opacity: 0, scale: 0.9, y: 4 }}
+                initial={{ opacity: 0, scale: 0.94, y: 4 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                className="mb-2 px-3 py-1.5 rounded-2xl bg-[var(--surface-2)] text-[var(--text)] border border-[var(--divider)] shadow-xs text-xs font-semibold max-w-[230px] text-center leading-snug"
+                className="mb-1.5 px-3 py-1 rounded-full bg-white dark:bg-[#1C1C22] text-[#111113] dark:text-[#FAFAFA] border border-[#16192E]/15 dark:border-white/15 shadow-2xs text-xs font-semibold max-w-[260px] text-center leading-snug"
               >
                 {currentSpeech}
               </motion.div>
 
-              {/* Master Living Pet Avatar Component with all dirty/sleepy/hungry overlays */}
+              {/* Master Living Pet Avatar Component */}
               <PetAvatarLiving
                 pet={petState}
                 size="md"
@@ -382,45 +382,39 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
                 interactive={true}
               />
 
-              <div className="text-[10px] text-[var(--text-3)] font-medium mt-1 flex items-center gap-1">
-                <span>👆</span>
-                <span>Нажмите на малыша, чтобы погладить</span>
+              <div className="text-[11px] text-[#16192E]/60 dark:text-emerald-200/70 font-medium mt-1">
+                Нажми, чтобы погладить
               </div>
             </div>
 
-            {/* Right side: Stats & Complete Care Actions */}
-            <div className="flex-1 w-full space-y-3">
-              <div className="space-y-1.5 bg-[var(--surface-2)]/60 p-3 rounded-2xl border border-[var(--divider)]/60">
+            {/* Stats (2x2 clean grid) & Care Actions (2x2 non-overlapping grid) */}
+            <div className="w-full space-y-3">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2 bg-[var(--surface-2)]/70 p-3 rounded-2xl border border-[var(--divider)]">
                 <StatBar label="Сытость" value={petState.hunger} color={getStatColor(petState.hunger)} />
                 <StatBar label="Радость" value={petState.joy} color={getStatColor(petState.joy)} />
                 <StatBar label="Энергия" value={petState.energy} color={getStatColor(petState.energy)} />
                 <StatBar label="Чистота" value={petState.cleanliness} color={getStatColor(petState.cleanliness)} />
               </div>
 
-              {/* Complete 4-Care Action Grid with Smart Urgency Highlighting */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {/* Clean 2x2 Care Action Grid — zero overlap on any viewport */}
+              <div className="grid grid-cols-2 gap-2">
                 {/* 1. Feed */}
                 <button
                   type="button"
                   onClick={(e) => handleQuickAction('feed', e)}
                   disabled={quickActionLoading}
-                  className={`py-2 px-2 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all cursor-pointer border active:scale-95 relative ${
+                  className={`py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 transition-all cursor-pointer border active:scale-[0.97] relative ${
                     visualStatus?.primaryAction === 'feed'
-                      ? 'bg-rose-500/20 text-rose-600 dark:text-rose-300 border-rose-500/50 ring-2 ring-rose-400 ring-offset-1 shadow-sm font-extrabold'
-                      : 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border-rose-500/20'
+                      ? 'bg-[var(--surface-blush)] text-[var(--accent)] border-[var(--accent)] shadow-xs'
+                      : 'bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text)] border-[var(--divider)]'
                   }`}
                   title="Покормить питомца (+15 XP)"
                 >
-                  <div className="flex items-center gap-1">
-                    <Utensils className="w-3.5 h-3.5" />
-                    <span>Кормить</span>
-                  </div>
-                  <span className="text-[9px] text-rose-500/80 font-black">+15 XP 🍓</span>
-                  {visualStatus?.primaryAction === 'feed' && (
-                    <span className="absolute -top-1.5 -right-1 bg-rose-500 text-white text-[7px] font-black px-1.5 py-0.2 rounded-full animate-bounce shadow-xs">
-                      Нужно!
-                    </span>
-                  )}
+                  <span className="flex items-center gap-1.5 min-w-0">
+                    <Utensils className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                    <span className="truncate">Кормить</span>
+                  </span>
+                  <span className="text-[10px] font-semibold text-[var(--text-3)] tabular-nums shrink-0">+15</span>
                 </button>
 
                 {/* 2. Play */}
@@ -428,23 +422,18 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
                   type="button"
                   onClick={(e) => handleQuickAction('play', e)}
                   disabled={quickActionLoading}
-                  className={`py-2 px-2 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all cursor-pointer border active:scale-95 relative ${
+                  className={`py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 transition-all cursor-pointer border active:scale-[0.97] relative ${
                     visualStatus?.primaryAction === 'play'
-                      ? 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/50 ring-2 ring-amber-400 ring-offset-1 shadow-sm font-extrabold'
-                      : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-500/20'
+                      ? 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/50 shadow-xs'
+                      : 'bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text)] border-[var(--divider)]'
                   }`}
                   title="Поиграть с питомцем (+20 XP)"
                 >
-                  <div className="flex items-center gap-1">
-                    <Smile className="w-3.5 h-3.5" />
-                    <span>Играть</span>
-                  </div>
-                  <span className="text-[9px] text-amber-500/80 font-black">+20 XP 🎾</span>
-                  {visualStatus?.primaryAction === 'play' && (
-                    <span className="absolute -top-1.5 -right-1 bg-amber-500 text-white text-[7px] font-black px-1.5 py-0.2 rounded-full animate-bounce shadow-xs">
-                      Нужно!
-                    </span>
-                  )}
+                  <span className="flex items-center gap-1.5 min-w-0">
+                    <Smile className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                    <span className="truncate">Играть</span>
+                  </span>
+                  <span className="text-[10px] font-semibold text-[var(--text-3)] tabular-nums shrink-0">+20</span>
                 </button>
 
                 {/* 3. Wash */}
@@ -452,23 +441,18 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
                   type="button"
                   onClick={(e) => handleQuickAction('wash', e)}
                   disabled={quickActionLoading}
-                  className={`py-2 px-2 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all cursor-pointer border active:scale-95 relative ${
+                  className={`py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 transition-all cursor-pointer border active:scale-[0.97] relative ${
                     visualStatus?.primaryAction === 'wash'
-                      ? 'bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 border-cyan-500/50 ring-2 ring-cyan-400 ring-offset-1 shadow-sm font-extrabold'
-                      : 'bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 border-cyan-500/20'
+                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/50 shadow-xs'
+                      : 'bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text)] border-[var(--divider)]'
                   }`}
-                  title="Помыть питомца в пенной ванне (+15 XP)"
+                  title="Помыть питомца (+15 XP)"
                 >
-                  <div className="flex items-center gap-1">
-                    <Bath className="w-3.5 h-3.5" />
-                    <span>Помыть</span>
-                  </div>
-                  <span className="text-[9px] text-cyan-600/80 dark:text-cyan-400 font-black">+15 XP 🧼</span>
-                  {visualStatus?.primaryAction === 'wash' && (
-                    <span className="absolute -top-1.5 -right-1 bg-cyan-500 text-white text-[7px] font-black px-1.5 py-0.2 rounded-full animate-bounce shadow-xs">
-                      Срочно! 🧼
-                    </span>
-                  )}
+                  <span className="flex items-center gap-1.5 min-w-0">
+                    <Bath className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                    <span className="truncate">Помыть</span>
+                  </span>
+                  <span className="text-[10px] font-semibold text-[var(--text-3)] tabular-nums shrink-0">+15</span>
                 </button>
 
                 {/* 4. Sleep */}
@@ -476,23 +460,18 @@ export const PetCard: React.FC<PetCardProps> = ({ isPaired }) => {
                   type="button"
                   onClick={(e) => handleQuickAction('sleep', e)}
                   disabled={quickActionLoading}
-                  className={`py-2 px-2 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all cursor-pointer border active:scale-95 relative ${
+                  className={`py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 transition-all cursor-pointer border active:scale-[0.97] relative ${
                     visualStatus?.primaryAction === 'sleep'
-                      ? 'bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border-indigo-500/50 ring-2 ring-indigo-400 ring-offset-1 shadow-sm font-extrabold'
-                      : 'bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border-indigo-500/20'
+                      ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border-indigo-500/50 shadow-xs'
+                      : 'bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text)] border-[var(--divider)]'
                   }`}
                   title="Уложить спать (+25 XP)"
                 >
-                  <div className="flex items-center gap-1">
-                    <Moon className="w-3.5 h-3.5" />
-                    <span>Спать</span>
-                  </div>
-                  <span className="text-[9px] text-indigo-500/80 font-black">+25 XP 💤</span>
-                  {visualStatus?.primaryAction === 'sleep' && (
-                    <span className="absolute -top-1.5 -right-1 bg-indigo-500 text-white text-[7px] font-black px-1.5 py-0.2 rounded-full animate-bounce shadow-xs">
-                      Срочно! 💤
-                    </span>
-                  )}
+                  <span className="flex items-center gap-1.5 min-w-0">
+                    <Moon className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                    <span className="truncate">Спать</span>
+                  </span>
+                  <span className="text-[10px] font-semibold text-[var(--text-3)] tabular-nums shrink-0">+25</span>
                 </button>
               </div>
             </div>

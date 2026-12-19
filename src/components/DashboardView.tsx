@@ -7,7 +7,6 @@ import { triggerHaptic } from '../utils/haptics.ts';
 import { dispatchInAppNotification, getPushStatus, requestPushPermission } from '../utils/pushManager.ts';
 import { calculateCoupleAnalysis } from '../utils/psychologyEngine.ts';
 import { PartnerStatusCard, getPartnerStatusDetails } from './dashboard/PartnerStatusCard.tsx';
-import { CompatibilityAndStreak } from './dashboard/CompatibilityAndStreak.tsx';
 import { DailyQuestionTeaser } from './dashboard/DailyQuestionTeaser.tsx';
 import { PartnerDetailModal } from './dashboard/PartnerDetailModal.tsx';
 import { SetStartDateModal } from './dashboard/SetStartDateModal.tsx';
@@ -418,7 +417,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
           </div>
         )}
 
-        {/* Главная большая кнопка быстрого касания / объятия партнёра («Киллер-фича Loop») */}
+        {/* Главная кнопка быстрого касания / объятия партнёра */}
         <HugButtonWithMenu
           partnerName={isPaired ? partnerName : 'половинки'}
           quickHugSent={quickHugSent}
@@ -426,49 +425,37 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
           onSendSpecificTap={handleSendSpecificTap}
         />
 
-        {/* Быстрая сводка: Совместимость + Стрик пары в 1 касание */}
-        <CompatibilityAndStreak
-          hasCompatibilityData={hasCompatibilityData}
-          compatibilityPercent={compatibilityPercent}
-          compatibilityStatus={compatibilityStatus}
-          streakDaysCount={streakDaysCount}
-          onOpenPassport={() => {
-            setUsSubTab('passport');
-            setActiveTab('us');
-          }}
-          onOpenTests={() => setActiveTab('tests')}
-        />
+        {/* 2. Основная Bento-сетка «Сегодня»: Ритуал + Вопрос дня слева, Бусинка справа */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+            <DailyHabitTracker
+              hasHugSent={hasHugSentToday}
+              hasQuestionAnswered={hasQuestionAnsweredToday}
+              hasPetCared={hasPetCaredToday}
+              streakDays={streakDaysCount}
+              onSendHug={handleQuickHug}
+              onOpenQuestion={() => {
+                const el = document.getElementById('block-daily-question');
+                el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el?.click();
+              }}
+              onOpenPet={() => {
+                const el = document.getElementById('block-living-pet');
+                el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }}
+            />
 
-        {/* Интерактивный мини-трекер ритуала пары (3/3 шага) */}
-        <DailyHabitTracker
-          hasHugSent={hasHugSentToday}
-          hasQuestionAnswered={hasQuestionAnsweredToday}
-          hasPetCared={hasPetCaredToday}
-          streakDays={streakDaysCount}
-          onSendHug={handleQuickHug}
-          onOpenQuestion={() => {
-            const el = document.getElementById('block-daily-question');
-            el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el?.click();
-          }}
-          onOpenPet={() => {
-            const el = document.getElementById('block-living-pet');
-            el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }}
-        />
+            <DailyQuestionTeaser
+              currentDailyQuestion={currentDailyQuestion}
+              questionAnswer={questionAnswer}
+              partnerAnswer={partnerDailyAnswer}
+              partnerName={partnerName}
+              onAnswerSubmit={handleAnswerSubmit}
+              onSendReaction={handleDailyQuestionReaction}
+            />
+          </div>
 
-        {/* 2. Bento Grid: Вопрос Дня и Живой Питомец Пары */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
-          <DailyQuestionTeaser
-            currentDailyQuestion={currentDailyQuestion}
-            questionAnswer={questionAnswer}
-            partnerAnswer={partnerDailyAnswer}
-            partnerName={partnerName}
-            onAnswerSubmit={handleAnswerSubmit}
-            onSendReaction={handleDailyQuestionReaction}
-          />
-
-          <div id="block-living-pet" className="flex flex-col">
+          <div id="block-living-pet" className="lg:col-span-5 flex flex-col">
             <PetCard isPaired={isPaired} />
           </div>
         </div>

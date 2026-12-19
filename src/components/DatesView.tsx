@@ -419,9 +419,9 @@ export const DatesView: React.FC = () => {
   // MAIN VIEW: ИДЕИ & ПРИГЛАШЕНИЯ
   return (
     <PageLayout title="Свидания" hideHeader>
-      <div className="max-w-xl mx-auto w-full space-y-4 pb-12 animate-fadeIn">
+      <div className="w-full space-y-5 pb-12 animate-fadeIn">
         {/* Top Header & XP Indicator */}
-        <header className="flex items-end justify-between pt-1">
+        <header className="flex items-end justify-between pt-2">
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">

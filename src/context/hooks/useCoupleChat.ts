@@ -147,15 +147,16 @@ export function useCoupleChat({
     setIsAITyping(true);
 
     try {
+      const otherPartner = currentPartnerId === 'partner1' ? coupleProfile.partner2 : coupleProfile.partner1;
+      const latestPulse = pulseHistory[0] || null;
       const payload = {
         messages: newHistory.slice(-15).map((m) => ({ role: m.role, content: m.content })),
         coupleContext: {
           daysTogether: getDaysTogether(),
           formattedTimeTogether: getFormattedTimeTogether(),
-          compatibilityScore: 89,
-          user1: coupleProfile.partner1,
-          user2: coupleProfile.partner2,
-          pulse: pulseHistory[0] || { closeness: 9, constructiveness: 8 },
+          user1: currentPartner,
+          user2: otherPartner,
+          pulse: latestPulse,
         },
         currentPartner,
         userLogin: currentUser?.login,

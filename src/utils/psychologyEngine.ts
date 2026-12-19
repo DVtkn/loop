@@ -1,6 +1,136 @@
 // Loop Psychology & Couple Analytics Engine (Gottman, Bowlby ECR-R, Chapman, Sternberg, EFT)
 
 import { CoupleProfile, PulseEntry, TestCategory } from '../types';
+import {
+  aggregateCategoryScores,
+  computePairTestComparison,
+  computePersonalTestInsight,
+} from './testInsights';
+
+function clampScore(value: number, min = 30, max = 98): number {
+  return Math.max(min, Math.min(max, Math.round(value)));
+}
+
+function scorePartnerDimension(
+  key: string,
+  test: TestCategory | undefined,
+  answers: Record<string, any> | undefined
+): number | null {
+  if (!test || !answers || Object.keys(answers).length === 0) return null;
+  const scores = aggregateCategoryScores(test, answers);
+  const values = Object.values(scores);
+  const total = values.reduce((acc, v) => acc + Math.max(0, v), 0);
+  if (total <= 0) return 75;
+
+  if (key === 'attachment') {
+    const secure = (scores.security || 0) + (scores.secure || 0);
+    const insecure =
+      (scores.anxiety || 0) +
+      (scores.anxious || 0) +
+      (scores.avoidance || 0) +
+      (scores.avoidant || 0) +
+      (scores.fearful || 0);
+    const ratio = secure / Math.max(1, secure + insecure);
+    return clampScore(40 + ratio * 56);
+  }
+
+  if (key === 'conflicts') {
+    const constructive =
+      (scores.responsibility || 0) +
+      (scores.respect || 0) +
+      (scores.softness || 0) +
+      (scores.antidote || 0) +
+      (scores.repair || 0) +
+      (scores.dialogue || 0) +
+      (scores.empathy || 0) +
+      (scores.soft_start || 0) +
+      (scores.constructive || 0);
+    const destructive =
+      (scores.criticism || 0) +
+      (scores.contempt || 0) +
+      (scores.defensiveness || 0) +
+      (scores.stonewalling || 0) +
+      (scores.avoidance || 0) +
+      (scores.escalation || 0);
+    const denom = constructive + destructive;
+    const ratio = denom > 0 ? constructive / denom : 0.65;
+    return clampScore(34 + ratio * 62);
+  }
+
+  if (key === 'intimacy') {
+    const intimacy = scores.intimacy || 0;
+    const passion = scores.passion || 0;
+    const commitment = scores.commitment || 0;
+    const triTotal = intimacy + passion + commitment;
+    if (triTotal > 0) {
+      const minPillar = Math.min(intimacy, passion, commitment);
+      const maxPillar = Math.max(intimacy, passion, commitment);
+      const balance = maxPillar > 0 ? minPillar / maxPillar : 0.7;
+      return clampScore(54 + balance * 40);
+    }
+    return 78;
+  }
+
+  // love_languages / values: clarity of preferences (all styles are valid; pair alignment is measured via comparison)
+  const sorted = [...values].sort((a, b) => b - a);
+  const topShare = (sorted[0] || 0) / total;
+  return clampScore(70 + Math.min(24, topShare * 42));
+}
+
+function buildPartnerProfileSummary(
+  doneFlag: { attachment: boolean; loveLang: boolean; conflicts: boolean },
+  tests: {
+    attachment?: TestCategory;
+    loveLang?: TestCategory;
+    conflicts?: TestCategory;
+  },
+  slot: 'partner1' | 'partner2'
+) {
+  const getAnswers = (t?: TestCategory) =>
+    slot === 'partner1' ? t?.partner1Answers : t?.partner2Answers;
+
+  const attAnswers = getAnswers(tests.attachment);
+  const loveAnswers = getAnswers(tests.loveLang);
+  const confAnswers = getAnswers(tests.conflicts);
+
+  const attInsight =
+    doneFlag.attachment && tests.attachment && attAnswers && Object.keys(attAnswers).length > 0
+      ? computePersonalTestInsight(tests.attachment, attAnswers)
+      : null;
+  const loveInsight =
+    doneFlag.loveLang && tests.loveLang && loveAnswers && Object.keys(loveAnswers).length > 0
+      ? computePersonalTestInsight(tests.loveLang, loveAnswers)
+      : null;
+  const confInsight =
+    doneFlag.conflicts && tests.conflicts && confAnswers && Object.keys(confAnswers).length > 0
+      ? computePersonalTestInsight(tests.conflicts, confAnswers)
+      : null;
+
+  return {
+    attachmentType: attInsight
+      ? attInsight.archetype
+      : doneFlag.attachment
+      ? 'Надёжная привязанность'
+      : 'Ожидает теста «Стили привязанности»',
+    topLoveLanguage: loveInsight
+      ? loveInsight.archetype
+      : doneFlag.loveLang
+      ? 'Качественное время'
+      : 'Ожидает теста «5 языков любви»',
+    stressPattern: confInsight
+      ? confInsight.archetype
+      : doneFlag.conflicts
+      ? 'Конструктивный диалог'
+      : 'Ожидает теста «Конфликты»',
+    coreNeed:
+      loveInsight?.partnerTip ||
+      attInsight?.partnerTip ||
+      confInsight?.partnerTip ||
+      (doneFlag.attachment || doneFlag.loveLang || doneFlag.conflicts
+        ? 'Эмоциональный отклик и взаимная опора'
+        : 'Ожидает прохождения тестов'),
+  };
+}
 
 export interface CoupleDimensionScore {
   key: string;
@@ -119,7 +249,7 @@ export function calculateCoupleAnalysis(
   const p2Pulses = pulseHistory.filter((p) => p.author === 'partner2');
   const hasPulseData = p1Pulses.length > 0 || p2Pulses.length > 0;
 
-  // Helper to compute a dimension
+  // Helper to compute a dimension using real partner answers (with graceful fallback when answers are omitted)
   const makeDim = (
     key: string,
     label: string,
@@ -131,13 +261,16 @@ export function calculateCoupleAnalysis(
     const p2Done = !!test?.partner2Done;
     const isCompleted = p1Done && p2Done; // Dimension is fully completed only when both did it
 
+    const realP1 = p1Done ? scorePartnerDimension(key, test, test?.partner1Answers) : null;
+    const realP2 = p2Done ? scorePartnerDimension(key, test, test?.partner2Answers) : null;
+
     if (!isCompleted) {
       return {
         key,
         label,
-        p1Score: p1Done ? 86 : 0,
-        p2Score: p2Done ? 88 : 0,
-        averageScore: p1Done && p2Done ? 87 : 0,
+        p1Score: p1Done ? (realP1 ?? 86) : 0,
+        p2Score: p2Done ? (realP2 ?? 88) : 0,
+        averageScore: 0,
         status: 'growth',
         description: p1Done && !p2Done
           ? `Ожидает прохождения от ${p2.name || 'партнёра'}`
@@ -148,9 +281,34 @@ export function calculateCoupleAnalysis(
       };
     }
 
-    const p1Score = 88;
-    const p2Score = 90;
-    const avg = Math.round((p1Score + p2Score) / 2);
+    const p1Score = realP1 ?? 88;
+    const p2Score = realP2 ?? 90;
+
+    let avg = Math.round((p1Score + p2Score) / 2);
+    let dynamicDesc = completedDesc;
+
+    const hasBothAnswers =
+      !!test &&
+      !!test.partner1Answers &&
+      Object.keys(test.partner1Answers).length > 0 &&
+      !!test.partner2Answers &&
+      Object.keys(test.partner2Answers).length > 0;
+
+    if (hasBothAnswers && test) {
+      const pairComparison = computePairTestComparison(
+        test,
+        test.partner1Answers!,
+        test.partner2Answers!,
+        p1.name || 'Партнёр 1',
+        p2.name || 'Партнёр 2'
+      );
+      if (key === 'love_languages' || key === 'values') {
+        avg = clampScore(0.35 * ((p1Score + p2Score) / 2) + 0.65 * pairComparison.synergyScore);
+      } else {
+        avg = clampScore(0.65 * ((p1Score + p2Score) / 2) + 0.35 * pairComparison.synergyScore);
+      }
+      dynamicDesc = pairComparison.synergySummary;
+    }
 
     return {
       key,
@@ -158,8 +316,8 @@ export function calculateCoupleAnalysis(
       p1Score,
       p2Score,
       averageScore: avg,
-      status: avg >= 80 ? 'excellent' : 'good',
-      description: completedDesc,
+      status: avg >= 80 ? 'excellent' : avg >= 60 ? 'good' : 'growth',
+      description: dynamicDesc,
       isCompleted: true,
     };
   };
@@ -245,6 +403,26 @@ export function calculateCoupleAnalysis(
   const completedDimensions = dimensions.filter((d) => d.isCompleted);
   const hasData = completedDimensions.length > 0;
 
+  const partner1Profile = buildPartnerProfileSummary(
+    {
+      attachment: !!testAttachment?.partner1Done,
+      loveLang: !!testLoveLang?.partner1Done,
+      conflicts: !!testConflicts?.partner1Done,
+    },
+    { attachment: testAttachment, loveLang: testLoveLang, conflicts: testConflicts },
+    'partner1'
+  );
+
+  const partner2Profile = buildPartnerProfileSummary(
+    {
+      attachment: !!testAttachment?.partner2Done,
+      loveLang: !!testLoveLang?.partner2Done,
+      conflicts: !!testConflicts?.partner2Done,
+    },
+    { attachment: testAttachment, loveLang: testLoveLang, conflicts: testConflicts },
+    'partner2'
+  );
+
   // If report is not ready (one or both partners have not completed joint tests): return clean pending state
   if (!isCoupleReportReady) {
     const waitingForName = p1CompletedCount > p2CompletedCount ? (p2.name || 'Партнёр 2') : p2CompletedCount > p1CompletedCount ? (p1.name || 'Партнёр 1') : null;
@@ -271,18 +449,8 @@ export function calculateCoupleAnalysis(
       dimensions,
       strengths: [],
       growthZones: [],
-      partner1Profile: {
-        attachmentType: p1CompletedCount > 0 ? 'Надёжный с ценностью автономии' : 'Ожидает теста «Стили привязанности»',
-        topLoveLanguage: p1CompletedCount > 0 ? 'Качественное время' : 'Ожидает теста «5 языков любви»',
-        stressPattern: p1CompletedCount > 0 ? 'Рационализация' : 'Ожидает теста «Конфликты»',
-        coreNeed: p1CompletedCount > 0 ? 'Эмоциональная безопасность' : 'Ожидает прохождения тестов',
-      },
-      partner2Profile: {
-        attachmentType: p2CompletedCount > 0 ? 'Надёжный с высокой эмпатией' : 'Ожидает теста «Стили привязанности»',
-        topLoveLanguage: p2CompletedCount > 0 ? 'Слова поддержки' : 'Ожидает теста «5 языков любви»',
-        stressPattern: p2CompletedCount > 0 ? 'Потребность в диалоге' : 'Ожидает теста «Конфликты»',
-        coreNeed: p2CompletedCount > 0 ? 'Эмоциональный отклик' : 'Ожидает прохождения тестов',
-      },
+      partner1Profile,
+      partner2Profile,
       weeklyActionPlan: DEFAULT_WEEKLY_PLAN,
     };
   }
@@ -313,25 +481,25 @@ export function calculateCoupleAnalysis(
       : 'Все базовые оси отношений откалиброваны и синхронизированы.'
   }`;
 
-  // Dynamic strengths based on completed dimensions
+  // Dynamic strengths based on completed dimensions that actually score well (>= 65)
   const strengths: DeepCoupleAnalysis['strengths'] = [];
-  if (dimAttachment.isCompleted) {
+  if (dimAttachment.isCompleted && dimAttachment.averageScore >= 65) {
     strengths.push({
       title: 'Эмоциональная безопасность и валидация',
-      description: `Оба партнёра умеют принимать уязвимость друг друга. ${p1.name} дает структуру и спокойствие, а ${p2.name} привносит тепло и эмоциональную глубину.`,
+      description: `${p1.name} (${partner1Profile.attachmentType}) и ${p2.name} (${partner2Profile.attachmentType}) формируют устойчивую опору в паре.`,
       icon: 'ShieldHeart',
       metricTag: `${dimAttachment.averageScore}% доверие`,
     });
   }
-  if (dimLoveLanguages.isCompleted) {
+  if (dimLoveLanguages.isCompleted && dimLoveLanguages.averageScore >= 65) {
     strengths.push({
       title: 'Взаимодополняемость языков любви',
-      description: `Вы осознанно наполняете эмоциональные сосуды друг друга заботой и микро-касаниями.`,
+      description: `Ведущие каналы внимания: ${p1.name} — «${partner1Profile.topLoveLanguage}», ${p2.name} — «${partner2Profile.topLoveLanguage}».`,
       icon: 'HeartHandshake',
       metricTag: `${dimLoveLanguages.averageScore}% забота`,
     });
   }
-  if (dimConflicts.isCompleted) {
+  if (dimConflicts.isCompleted && dimConflicts.averageScore >= 65) {
     strengths.push({
       title: 'Управление разногласиями по Готтману',
       description: 'Вы способны слышать аргументы партнёра, вовремя брать паузу и избегать сарказма.',
@@ -339,7 +507,7 @@ export function calculateCoupleAnalysis(
       metricTag: `${dimConflicts.averageScore}% мягкий старт`,
     });
   }
-  if (dimValues.isCompleted) {
+  if (dimValues.isCompleted && dimValues.averageScore >= 65) {
     strengths.push({
       title: 'Синхронизация долгосрочных ценностей',
       description: 'Общее видение семейных планов, распределения ролей и личной автономии.',
@@ -347,41 +515,82 @@ export function calculateCoupleAnalysis(
       metricTag: `${dimValues.averageScore}% ценности`,
     });
   }
-  if (dimIntimacy.isCompleted) {
+  if (dimIntimacy.isCompleted && dimIntimacy.averageScore >= 65) {
     strengths.push({
       title: 'Чувственная близость & Романтическая искра',
-      description: 'Глубокая искренность, доверие телам друг друга и способность сохранять романтический трепет в буднях.',
+      description: 'Глубокая искренность, доверие друг другу и способность сохранять романтический трепет в буднях.',
       icon: 'Sparkles',
       metricTag: `${dimIntimacy.averageScore}% интимность`,
     });
   }
-  if (dimLifestyle.isCompleted) {
+  if (dimLifestyle.isCompleted && dimLifestyle.averageScore >= 65) {
     strengths.push({
-      title: 'Синхронизация биоритмов & Гедонизм',
+      title: 'Синхронизация биоритмов & Баланс «Мы / Я»',
       description: 'Гармоничный баланс между совместными впечатлениями и уважением к личному пространству каждого.',
       icon: 'Sun',
       metricTag: `${dimLifestyle.averageScore}% биоритмы`,
     });
   }
+  if (strengths.length === 0 && completedDimensions.length > 0) {
+    const topDim = [...completedDimensions].sort((a, b) => b.averageScore - a.averageScore)[0];
+    strengths.push({
+      title: `Точка опоры: ${topDim.label}`,
+      description: `Готовность ${p1.name} и ${p2.name} честно исследовать свои реакции — главный ресурс для роста близости.`,
+      icon: 'ShieldHeart',
+      metricTag: `${topDim.averageScore}% база`,
+    });
+  }
 
-  // Dynamic growth zones
+  // Dynamic growth zones driven by actual low dimensions and partner differences
   const growthZones: DeepCoupleAnalysis['growthZones'] = [];
-  if (dimConflicts.isCompleted) {
+  if (dimConflicts.isCompleted && dimConflicts.averageScore < 70) {
     growthZones.push({
-      title: 'Разный темп восстановления после рабочего стресса',
-      description: `Когда накапливается усталость, ${p1.name} может испытывать потребность в автономии, что ${p2.name} может считывать как эмоциональное отдаление.`,
-      risk: 'Эмоциональное недопонимание в первые часы после возвращения домой.',
-      antidote: 'Проговаривать уровень ресурса перед входом: «Я очень рад(а) тебя видеть, мне нужно 20 минут тишины, чтобы перезагрузиться, и я весь(вся) твой(твоя)».',
-      gottmanExercise: '«Ритуал воссоединения Готтмана»: 6-секундный поцелуй и 2 минуты объятий без гаджетов.',
+      title: 'Снижение эскалации в спорах (Антидот Готтмана)',
+      description: `По результатам теста «Конфликты» индекс конструктивности сейчас ${dimConflicts.averageScore}%. В напряжённые моменты могут включаться защитные реакции (${p1.name}: ${partner1Profile.stressPattern}, ${p2.name}: ${partner2Profile.stressPattern}).`,
+      risk: 'Переход от обсуждения конкретной задачи к взаимным упрёкам или эмоциональному закрытию.',
+      antidote: 'Вводите правило «Стоп-слово + 20 минут паузы» с обязательным обещанием вернуться к разговору.',
+      gottmanExercise: '«Мягкий старт»: начинайте с «Я чувствую... по поводу ситуации... мне важно...» без слова «ты всегда».',
     });
-  } else {
+  }
+  if (dimAttachment.isCompleted && dimAttachment.averageScore < 70) {
     growthZones.push({
-      title: 'Калибровка реакции на конфликтные ситуации',
-      description: 'Пройдите опросник «Конфликты & 4 всадника», чтобы узнать привычные сценарии споров каждого партнёра.',
-      risk: 'Накопление скрытых обид вместо своевременного мягкого диалога.',
-      antidote: 'Использовать формулу «Я-сообщений»: «Когда происходит X, я чувствую Y. Давай сделаем Z».',
-      gottmanExercise: '«Мягкий старт беседы»: начинайте обсуждение сложной темы без обвинительного тона.',
+      title: 'Танец дистанции и приближения (ЭФТ)',
+      description: `Индекс эмоциональной безопасности — ${dimAttachment.averageScore}%. Разные стили привязанности (${partner1Profile.attachmentType} и ${partner2Profile.attachmentType}) требуют явных сигналов поддержки в стрессе.`,
+      risk: 'Один партнёр может требовать срочного подтверждения любви, пока другой инстинктивно уходит в тишину.',
+      antidote: 'Называйте цикл вслух: «Кажется, мы снова попали в наш замкнутый круг, а на самом деле мне просто не хватает тебя».',
+      gottmanExercise: '«Ритуал воссоединения»: 6-секундный поцелуй и 2 минуты объятий при встрече после рабочего дня.',
     });
+  }
+  if (
+    dimLoveLanguages.isCompleted &&
+    partner1Profile.topLoveLanguage !== partner2Profile.topLoveLanguage
+  ) {
+    growthZones.push({
+      title: 'Переводчик языков любви',
+      description: `${p1.name} чувствует заботу через «${partner1Profile.topLoveLanguage}», а ${p2.name} — через «${partner2Profile.topLoveLanguage}». Легко стараться на своём языке, пока партнёр ждёт другого сигнала.`,
+      risk: 'Ощущение «я столько делаю, а меня не замечают» при искренней любви с обеих сторон.',
+      antidote: 'Раз в неделю делайте 1 осознанный жест именно на ведущем языке любви партнёра.',
+      gottmanExercise: '«Банк благодарностей»: каждый вечер назовите 1 конкретный поступок партнёра, который вас согрел.',
+    });
+  }
+  if (growthZones.length === 0) {
+    if (dimConflicts.isCompleted) {
+      growthZones.push({
+        title: 'Разный темп восстановления после рабочего стресса',
+        description: `Даже при сильном фундаменте (${compatibilityScore}%), в периоды усталости полезно заранее сверять потребность в тишине и разговоре.`,
+        risk: 'Эмоциональное недопонимание в первые часы после тяжёлого рабочего дня.',
+        antidote: 'Проговаривать уровень ресурса с порога: «Я очень рад(а) тебя видеть, мне нужно 20 минут тишины, и я весь(вся) твой(твоя)».',
+        gottmanExercise: '«Ритуал воссоединения Готтмана»: 6-секундный поцелуй и 2 минуты объятий без гаджетов.',
+      });
+    } else {
+      growthZones.push({
+        title: 'Калибровка реакции на конфликтные ситуации',
+        description: 'Пройдите опросник «Конфликты & 4 всадника», чтобы узнать привычные сценарии споров каждого партнёра.',
+        risk: 'Накопление скрытых обид вместо своевременного мягкого диалога.',
+        antidote: 'Использовать формулу «Я-сообщений»: «Когда происходит X, я чувствую Y. Давай сделаем Z».',
+        gottmanExercise: '«Мягкий старт беседы»: начинайте обсуждение сложной темы без обвинительного тона.',
+      });
+    }
   }
 
   return {
@@ -400,18 +609,8 @@ export function calculateCoupleAnalysis(
     dimensions,
     strengths,
     growthZones,
-    partner1Profile: {
-      attachmentType: dimAttachment.isCompleted ? 'Надёжный с ценностью автономии' : 'Ожидает прохождения теста',
-      topLoveLanguage: dimLoveLanguages.isCompleted ? 'Качественное время' : 'Ожидает прохождения теста',
-      stressPattern: dimConflicts.isCompleted ? 'Рационализация и пауза' : 'Ожидает прохождения теста',
-      coreNeed: 'Принятие личного темпа и эмоциональный отклик',
-    },
-    partner2Profile: {
-      attachmentType: dimAttachment.isCompleted ? 'Надёжный с высокой эмпатией' : 'Ожидает прохождения теста',
-      topLoveLanguage: dimLoveLanguages.isCompleted ? 'Слова поддержки и объятия' : 'Ожидает прохождения теста',
-      stressPattern: dimConflicts.isCompleted ? 'Потребность в диалоге' : 'Ожидает прохождения теста',
-      coreNeed: 'Словесное подтверждение ценности и контакт',
-    },
+    partner1Profile,
+    partner2Profile,
     weeklyActionPlan: DEFAULT_WEEKLY_PLAN,
   };
 }

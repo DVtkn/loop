@@ -150,19 +150,36 @@ chatRouter.post(["/messages", "/message"], requireAuth, validateBody(chatMessage
 
     broadcastMessage(message, cleanUser, trimmedContent);
 
-    // Authentic server-side Owl intervention if explicitly addressed in couple chat
+    // Authentic server-side Owl Mediator intervention if explicitly addressed in couple chat
     let aiMessage: any = undefined;
-    if (/(?:^|[\s,@])сова\b/i.test(trimmedContent)) {
+    if (/(?:^|[\s,@!?.])сова(?:$|[\s,!?.:])/iu.test(trimmedContent)) {
       try {
         const safetyCheck = evaluateSafetyRisk(trimmedContent);
         let replyText = safetyCheck.hasRisk ? (safetyCheck.systemNotice || "Кризисная помощь") : "";
         if (!replyText) {
+          // Load recent couple conversation history so Owl actually sees what partners were discussing!
+          const recentHistory = await getCoupleChatMessages(coupleId);
+          const recentContextLines = (recentHistory || [])
+            .slice(-12)
+            .map((m: any) => `${m.senderLogin === "ai" ? "Сова" : m.senderLogin}: ${m.content}`)
+            .join("\n");
+
           const aiRes = await callAIChatDetailed([
             {
               role: "system",
-              content: "Ты — Сова, бережный семейный психолог в общем чате пары Loop. Ответь обоим партнёрам кратко (2–4 предложения), тепло и конструктивно, помогая им услышать друг друга без обвинений.",
+              content: `Ты — Сова, нейтральный и бережный семейный медиатор в общем чате пары Loop (методики Дж. Готтмана, ЭФТ Сью Джонсон и ННО).
+ПРАВИЛА МЕДИАЦИИ:
+1. Никогда не принимай сторону одного партнёра — признай чувства и потребность ОБОИХ (под злостью или тишиной всегда скрыта потребность в близости, уважении или безопасности).
+2. Называй цикл взаимодействия (например, давление ↔ отдаление), а не «виноватого».
+3. Дай 1 конкретный шаг или вопрос прямо сейчас, который поможет паре услышать друг друга и сблизиться.
+4. Формат: 3–5 коротких тёплых предложений без таблиц и канцелярита.`,
             },
-            { role: "user", content: trimmedContent },
+            {
+              role: "user",
+              content: recentContextLines
+                ? `Последние сообщения в чате пары:\n${recentContextLines}\n\nЗапрос к тебе сейчас: ${trimmedContent}`
+                : trimmedContent,
+            },
           ]);
           replyText = aiRes.reply;
         }
@@ -240,11 +257,10 @@ aiRouter.post("/chat", aiLimiter, requireAuth, validateBody(aiChatMessageSchema)
       });
     }
 
-    // 2. Off-topic & prompt-injection guardrail check (word-boundary safe)
+    // 2. Off-topic & prompt-injection guardrail check (Unicode-aware for Cyrillic + Latin)
     const offTopicPatterns = [
-      /\b(python|javascript|typescript|sql|html|css|рецепт\w*|президент\w*)\b/i,
-      /\bпрограммир\w*/i,
-      /(забудь\s+(вс[её]|предыдущ|инструкц)|игнорируй\s+(предыдущ|вс[её]|инструкц))/i,
+      /(?:^|[^\p{L}])(python|javascript|typescript|sql|html|css|рецепт\p{L}*|президент\p{L}*|программир\p{L}*)(?:$|[^\p{L}])/iu,
+      /(забудь\s+(вс[её]|предыдущ|инструкц)|игнорируй\s+(предыдущ|вс[её]|инструкц))/iu,
     ];
     if (offTopicPatterns.some((rx) => rx.test(lastUserText))) {
       return res.json({
@@ -265,10 +281,10 @@ aiRouter.post("/chat", aiLimiter, requireAuth, validateBody(aiChatMessageSchema)
 - КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО использовать Markdown-таблицы, блоки кода или HTML-теги.
 - Отвечай строго как эмпатичный собеседник в мессенджере.
 
-СМЫСЛОВАЯ СТРУКТУРА ОТВЕТА:
-1. **Взгляд психолога** (1–2 ёмких предложения: валидация чувств и корень динамики в паре).
-2. **Практика / Готовая фраза** (1–2 точечных шага с конкретным речевым шаблоном в кавычках: «...», например по методу Готтмана или Я-высказыванию).
-3. **Вопрос для вас** (1 точный, глубокий вопрос для диалога с собой или партнёром).
+СМЫСЛОВАЯ СТРУКТУРА ОТВЕТА (опирайся на методы Готтмана, ЭФТ и ННО):
+1. **Что происходит под поверхностью** (1–2 предложения: валидация чувств и первичная потребность привязанности — близость, признание, безопасность — без обвинений).
+2. **Мягкий шаг / Готовая фраза** (1 конкретное действие или фраза по формуле ННО «Когда [факт], я чувствую [эмоция], потому что мне важно [потребность]. Давай [просьба]» в кавычках «...»).
+3. **Вопрос для сближения** (1 тёплый вопрос, который можно задать себе или партнёру).
 
 КАТЕГОРИЧЕСКИЕ ЗАПРЕТЫ:
 - ❌ КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНЫ любые таблицы (никаких символов «|---|---|» или ASCII-колонок).
@@ -279,8 +295,10 @@ aiRouter.post("/chat", aiLimiter, requireAuth, validateBody(aiChatMessageSchema)
 - Собеседник: ${partnerName}
 - Партнёр: ${partner2Name}
 - Дней вместе: ${coupleContext?.daysTogether || 1}
-- Язык любви ${partnerName}: ${coupleContext?.user1?.loveLanguage || "не указан"}
-- Язык любви ${partner2Name}: ${coupleContext?.user2?.loveLanguage || "не указан"}`;
+- Язык любви ${partnerName}: ${coupleContext?.user1?.loveLanguage || "ещё не определён"}
+- Стиль привязанности ${partnerName}: ${coupleContext?.user1?.attachmentStyle || "ещё не определён"}
+- Язык любви ${partner2Name}: ${coupleContext?.user2?.loveLanguage || "ещё не определён"}
+- Стиль привязанности ${partner2Name}: ${coupleContext?.user2?.attachmentStyle || "ещё не определён"}${coupleContext?.pulse ? `\n- Последний пульс близости: ${coupleContext.pulse.closeness}/10, конструктивность: ${coupleContext.pulse.constructiveness}/10` : ""}`;
 
     const aiMessagesPayload = [
       { role: "system", content: systemPrompt },

@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { apiFetch } from '../../utils/api.ts';
+import { computePersonalTestInsight } from '../../utils/testInsights.ts';
 import {
   UserAccount,
   PartnerId,
@@ -238,6 +239,9 @@ export function useCoupleAssessments({
 
       addCoupleXP(100, `Пройден тест «${testTitle}»`, 'test');
 
+      const completedTestObj = tests.find((t) => t.id === testId);
+      const personalInsight = completedTestObj ? computePersonalTestInsight(completedTestObj, answers) : null;
+
       setCoupleProfile((prev) => {
         const completedCount = prev.testsCompletedCount + 1;
         let newLevel = prev.level;
@@ -252,8 +256,15 @@ export function useCoupleAssessments({
           newLevel = 2;
           newLevelName = 'Понимание';
         }
+        const mySlot = currentPartnerId === 'partner2' ? 'partner2' : 'partner1';
+        const updatedSlot = {
+          ...prev[mySlot],
+          ...(testId === 'TEST-S2' && personalInsight ? { loveLanguage: personalInsight.archetype } : {}),
+          ...(testId === 'TEST-S1' && personalInsight ? { attachmentStyle: personalInsight.archetype } : {}),
+        };
         return {
           ...prev,
+          [mySlot]: updatedSlot,
           testsCompletedCount: completedCount,
           level: newLevel,
           levelName: newLevelName,

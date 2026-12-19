@@ -550,11 +550,17 @@ export async function getTestsStatusForUser(userLogin: string) {
 
   const userId = u.id;
 
-  // Партнёр — строго через users.partnerLogin (таблица couples не используется)
+  // Если партнёр ещё не привязан — всё равно возвращаем личные завершённые тесты пользователя
   if (!u.partnerLogin) {
+    const soloCompleted = await db
+      .selectDistinct({ testId: testSessions.testId })
+      .from(testSessions)
+      .innerJoin(testAnswers, eq(testAnswers.sessionId, testSessions.id))
+      .where(eq(testAnswers.userId, userId));
+    const soloSet = new Set(soloCompleted.map((r) => r.testId));
     return CATALOG_TEST_IDS.map((testId) => ({
       testId,
-      isCompletedByMe: false,
+      isCompletedByMe: soloSet.has(testId),
       isCompletedByPartner: false,
     }));
   }

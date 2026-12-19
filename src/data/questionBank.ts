@@ -328,6 +328,7 @@ export const initialTests: TestCategory[] = [
           { id: 'time', label: 'Качественное время только вдвоём', scaleId: 'c_closeness' },
           { id: 'acts', label: 'Забота на деле и помощь в быту', scaleId: 'e_safety' },
           { id: 'touch', label: 'Тактильность, объятия и поцелуи', scaleId: 'c_closeness' },
+          { id: 'gifts', label: 'Приятные сюрпризы и знаки внимания', scaleId: 'c_closeness' },
         ],
       },
     ],

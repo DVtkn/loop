@@ -230,6 +230,43 @@ export function useCoupleSync(params: UseCoupleSyncParams) {
               return normalized;
             });
           }
+          if (Array.isArray(data.tests) && data.tests.length > 0) {
+            setTests((prev) => {
+              const remoteById = new Map(data.tests.map((rt: any) => [rt.id, rt]));
+              let changed = false;
+              const merged = prev.map((localTest) => {
+                const remote: any = remoteById.get(localTest.id);
+                if (!remote) return localTest;
+                const nextP1Done = Boolean(localTest.partner1Done || remote.partner1Done);
+                const nextP2Done = Boolean(localTest.partner2Done || remote.partner2Done);
+                const nextP1Ans =
+                  localTest.partner1Answers && Object.keys(localTest.partner1Answers).length > 0
+                    ? localTest.partner1Answers
+                    : remote.partner1Answers;
+                const nextP2Ans =
+                  localTest.partner2Answers && Object.keys(localTest.partner2Answers).length > 0
+                    ? localTest.partner2Answers
+                    : remote.partner2Answers;
+                if (
+                  nextP1Done !== localTest.partner1Done ||
+                  nextP2Done !== localTest.partner2Done ||
+                  JSON.stringify(nextP1Ans) !== JSON.stringify(localTest.partner1Answers) ||
+                  JSON.stringify(nextP2Ans) !== JSON.stringify(localTest.partner2Answers)
+                ) {
+                  changed = true;
+                  return {
+                    ...localTest,
+                    partner1Done: nextP1Done,
+                    partner2Done: nextP2Done,
+                    partner1Answers: nextP1Ans,
+                    partner2Answers: nextP2Ans,
+                  };
+                }
+                return localTest;
+              });
+              return changed ? merged : prev;
+            });
+          }
           if (Array.isArray(data.pulseHistory)) {
             setPulseHistory((prev) => {
               if (JSON.stringify(prev) === JSON.stringify(data.pulseHistory)) return prev;

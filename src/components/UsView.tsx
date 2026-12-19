@@ -179,9 +179,7 @@ export const UsView: React.FC = () => {
           <div className="space-y-5">
             
             {/* 1. Core Editorial Hero: Days together & Couple presence */}
-            <div className="p-6 sm:p-7 rounded-[32px] bg-gradient-to-br from-white via-[#FFE8EE] to-[#FFEAD6] dark:from-[var(--surface-solid)] dark:via-rose-950/35 dark:to-orange-950/25 border border-[var(--surface-blush-border)] relative overflow-hidden space-y-5 shadow-[var(--card-shadow)]">
-              {/* Luminous Ambient Background Glow */}
-              <div className="absolute -top-6 -right-6 w-72 h-72 bg-gradient-to-bl from-[#FF2A66]/28 via-orange-400/22 to-transparent rounded-full blur-3xl pointer-events-none" />
+            <div className="p-6 sm:p-7 rounded-[32px] bg-[#FFE8EE] dark:bg-[#231422] border border-[var(--surface-blush-border)] relative overflow-hidden space-y-5 shadow-[var(--card-shadow)]">
 
               <div className="flex items-start justify-between gap-4 relative z-10">
                 <div className="space-y-1">
@@ -211,7 +209,7 @@ export const UsView: React.FC = () => {
                       <ColoredAvatar avatar={otherPartner.avatar || 'heart'} name={otherPartner.name} size="md" />
                     </div>
                   </div>
-                  <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-tr from-rose-500 to-pink-500 flex items-center justify-center text-white ring-2 ring-[var(--surface-solid)] shadow-xs">
+                  <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[var(--accent)] flex items-center justify-center text-white ring-2 ring-[var(--surface-solid)] shadow-xs">
                     <Heart className="w-3 h-3 fill-white" />
                   </div>
                 </div>
@@ -506,13 +504,12 @@ export const UsView: React.FC = () => {
           <div className="space-y-4">
             
             {/* Week Progress Hero Banner */}
-            <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-[var(--surface-solid)] via-[var(--surface-blush)]/30 to-amber-500/10 border border-[var(--card-border)] space-y-4 shadow-[var(--card-shadow)] relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-amber-500/15 via-rose-500/10 to-transparent rounded-full blur-2xl pointer-events-none" />
+            <div className="p-5 sm:p-6 rounded-3xl bg-[#FFF4DC] dark:bg-[#261C12] border border-amber-300/80 dark:border-amber-500/35 space-y-4 shadow-[var(--card-shadow)] relative overflow-hidden">
 
               <div className="flex items-start justify-between gap-3 relative z-10">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-linear-to-r from-amber-500/15 to-orange-500/10 text-amber-700 dark:text-amber-300 font-bold text-xs border border-amber-500/20 shadow-2xs">
-                    <Flame className="w-3.5 h-3.5 text-amber-500" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500 text-white font-bold text-xs">
+                    <Flame className="w-3.5 h-3.5 text-amber-100" />
                     <span>Испытания недели</span>
                   </div>
                   <h2 className="text-lg sm:text-xl font-black text-[var(--text)] tracking-tight">
@@ -541,9 +538,9 @@ export const UsView: React.FC = () => {
                     {Math.round((myCompletedChallenges / (challenges.length || 1)) * 100)}%
                   </span>
                 </div>
-                <div className="w-full h-2.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
+                <div className="w-full h-2.5 rounded-full bg-[var(--surface-solid)]/80 overflow-hidden border border-amber-300/60 dark:border-amber-500/30">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-[var(--accent)] transition-all duration-500 shadow-2xs"
+                    className="h-full rounded-full bg-orange-500 transition-all duration-500"
                     style={{ width: `${Math.min(100, Math.round((myCompletedChallenges / (challenges.length || 1)) * 100))}%` }}
                   />
                 </div>
@@ -571,15 +568,15 @@ export const UsView: React.FC = () => {
                     }}
                     className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 active:scale-98 ${
                       myDone
-                        ? 'bg-gradient-to-r from-emerald-500/12 via-emerald-500/8 to-teal-500/5 border-emerald-500/30 shadow-2xs'
-                        : 'bg-[var(--surface-solid)] border-[var(--card-border)] hover:border-[var(--accent)]/40 hover:shadow-xs'
+                        ? 'bg-[#E3FCEF] dark:bg-emerald-950/35 border-emerald-400/70 dark:border-emerald-500/35 shadow-2xs'
+                        : 'bg-[var(--surface-solid)] border-[var(--card-border)] hover:border-[var(--accent)]/50 hover:shadow-xs'
                     }`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <div
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform ${
                           myDone
-                            ? 'bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-xs scale-105'
+                            ? 'bg-emerald-600 text-white shadow-xs scale-105'
                             : 'bg-[var(--surface-2)] text-[var(--text-3)] border border-[var(--divider)]'
                         }`}
                       >
@@ -609,8 +606,8 @@ export const UsView: React.FC = () => {
                     <span
                       className={`text-xs font-black px-3 py-1 rounded-full shrink-0 shadow-2xs ${
                         myDone
-                          ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
-                          : 'bg-gradient-to-r from-amber-500/15 to-orange-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25'
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-[#FFF4DC] dark:bg-amber-950/45 text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-amber-500/35'
                       }`}
                     >
                       {myDone ? 'Готово (+50 XP) 🎉' : '+50 XP ⭐'}

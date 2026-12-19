@@ -49,8 +49,8 @@ const DATE_COLLECTIONS = [
     title: 'Гастро-романтика',
     subtitle: 'Уютный столик при свечах, дегустации и неспешный ужин',
     emoji: '🍷',
-    bgGradient: 'from-rose-100/95 via-pink-50/85 to-white dark:from-rose-950/45 dark:via-rose-900/20 dark:to-transparent',
-    border: 'border-rose-300/75 dark:border-rose-500/35',
+    bgGradient: 'bg-[#FFE8EE] dark:bg-[#241320]',
+    border: 'border-rose-300/80 dark:border-rose-500/35',
     presetText: 'Приглашаю тебя на романтический ужин при свечах в красивом ресторане',
   },
   {
@@ -58,8 +58,8 @@ const DATE_COLLECTIONS = [
     title: 'Огни ночного города',
     subtitle: 'Крыша на закате, тихие улочки и прогулка под фонарями',
     emoji: '🏙',
-    bgGradient: 'from-amber-100/95 via-orange-50/85 to-white dark:from-amber-950/45 dark:via-orange-900/20 dark:to-transparent',
-    border: 'border-amber-300/75 dark:border-amber-500/35',
+    bgGradient: 'bg-[#FFF4DC] dark:bg-[#261C12]',
+    border: 'border-amber-300/85 dark:border-amber-500/35',
     presetText: 'Хочу встретить с тобой закат на панорамной крыше или погулять по ночному городу',
   },
   {
@@ -67,8 +67,8 @@ const DATE_COLLECTIONS = [
     title: 'Домашний уют',
     subtitle: 'Кино под теплым пледом, кулинарный батл или вечер СПА',
     emoji: '🛋',
-    bgGradient: 'from-violet-100/95 via-purple-50/85 to-white dark:from-violet-950/45 dark:via-purple-900/20 dark:to-transparent',
-    border: 'border-violet-300/75 dark:border-violet-500/35',
+    bgGradient: 'bg-[#F2EBFF] dark:bg-[#1E1630]',
+    border: 'border-violet-300/80 dark:border-violet-500/35',
     presetText: 'Предлагаю устроить уютный вечер дома: приготовим что-то вкусное и посмотрим кино под пледом',
   },
   {
@@ -76,8 +76,8 @@ const DATE_COLLECTIONS = [
     title: 'Новый опыт',
     subtitle: 'Гончарный круг, мастер-класс или спонтанный квест для двоих',
     emoji: '🎨',
-    bgGradient: 'from-emerald-100/95 via-teal-50/85 to-white dark:from-emerald-950/45 dark:via-teal-900/20 dark:to-transparent',
-    border: 'border-emerald-300/75 dark:border-emerald-500/35',
+    bgGradient: 'bg-[#E3FCEF] dark:bg-[#112620]',
+    border: 'border-emerald-300/80 dark:border-emerald-500/35',
     presetText: 'Давай сходим на необычный творческий мастер-класс и создадим что-то вместе!',
   },
 ];
@@ -446,7 +446,7 @@ export const DatesView: React.FC = () => {
           <div className="space-y-4">
             {/* 1. HERO CARD: Любовный билет или Запланировать свидание */}
             {activeInvite ? (
-              <article className="p-4 sm:p-5 rounded-[26px] bg-gradient-to-br from-[var(--surface-solid)] to-[var(--surface-2)] border border-[var(--card-border)] shadow-md relative overflow-hidden space-y-3">
+              <article className="p-4 sm:p-5 rounded-[26px] bg-[var(--surface-solid)] border border-[var(--card-border)] shadow-md relative overflow-hidden space-y-3">
                 <div className="flex items-center justify-between gap-2 border-b border-dashed border-[var(--divider)] pb-3">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="w-8 h-8 rounded-xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center shrink-0">
@@ -529,8 +529,7 @@ export const DatesView: React.FC = () => {
                 </div>
               </article>
             ) : (
-              <article className="p-4 sm:p-5 rounded-[26px] bg-gradient-to-br from-rose-500/15 via-amber-500/10 to-purple-500/15 border border-[var(--card-border)] shadow-xs relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-36 h-36 bg-[var(--accent)]/15 rounded-full blur-2xl pointer-events-none" />
+              <article className="p-4 sm:p-5 rounded-[26px] bg-[#FFE8EE] dark:bg-[#231422] border border-[var(--surface-blush-border)] shadow-xs relative overflow-hidden">
                 <div className="relative z-10 space-y-2">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--surface-solid)] text-[var(--accent)] text-[11px] font-bold border border-[var(--accent)]/20 shadow-2xs">
                     <Sparkles className="w-3 h-3" />
@@ -706,7 +705,7 @@ export const DatesView: React.FC = () => {
                       setInviteNote(c.presetText);
                       setShowInviteModal(true);
                     }}
-                    className={`p-4 rounded-[24px] bg-[var(--surface-solid)] bg-gradient-to-br ${c.bgGradient} border ${c.border} shadow-2xs hover:shadow-xs transition-all cursor-pointer group flex flex-col justify-between space-y-2`}
+                    className={`p-4 rounded-[24px] ${c.bgGradient} border ${c.border} shadow-2xs hover:shadow-xs transition-all cursor-pointer group flex flex-col justify-between space-y-2`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-2xl p-2 rounded-2xl bg-[var(--surface-solid)] shadow-2xs border border-[var(--divider)]">

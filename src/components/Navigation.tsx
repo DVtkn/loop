@@ -152,7 +152,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                     <div
                       className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all ${
                         active
-                          ? 'bg-gradient-to-br from-[#FF2A66] to-[#FF6238] text-white shadow-sm shadow-[var(--accent-glow)]'
+                          ? 'bg-[var(--accent)] text-white shadow-sm shadow-[var(--accent-glow)]'
                           : 'bg-[var(--surface-2)] text-[var(--text-2)] group-hover:text-[var(--accent)]'
                       }`}
                     >

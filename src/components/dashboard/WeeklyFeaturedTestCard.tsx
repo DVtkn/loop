@@ -70,11 +70,11 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
     <section
       id="block-weekly-featured-test"
       onClick={handleClick}
-      className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-white via-violet-50/85 to-rose-50/80 dark:from-[var(--surface-solid)] dark:via-violet-950/30 dark:to-rose-950/25 border border-violet-300/60 dark:border-violet-500/30 hover:border-violet-500/70 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-3xl bg-[#F4EEFF] dark:bg-[#1E1630] border border-purple-300/80 dark:border-purple-500/35 hover:border-purple-500/80 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
     >
       {/* Header Badge */}
       <div className="flex items-center justify-between z-10">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-bold text-xs shadow-xs shadow-violet-500/25">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-600 text-white font-bold text-xs">
           <HeartHandshake className="w-3.5 h-3.5" />
           <span>Тест недели</span>
         </div>
@@ -162,7 +162,7 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
 
       {/* Bottom CTA Button */}
       <div className="pt-0.5 z-10">
-        <div className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-[#FF2A66] text-white font-bold text-xs sm:text-sm flex items-center justify-between shadow-md shadow-fuchsia-500/25 group-hover:brightness-105 transition-all">
+        <div className="w-full py-3 px-4 rounded-2xl bg-violet-600 group-hover:bg-violet-700 text-white font-bold text-xs sm:text-sm flex items-center justify-between shadow-sm shadow-violet-600/25 transition-all">
           <span className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-200" />
             <span>

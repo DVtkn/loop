@@ -80,7 +80,7 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
       <section
         id="block-daily-question"
         onClick={handleOpen}
-        className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-white via-[#FFF2F5] to-[#FFEFE6] dark:from-[var(--surface-solid)] dark:via-rose-950/25 dark:to-orange-950/20 border border-[var(--surface-blush-border)] hover:border-[var(--accent)]/60 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none"
+        className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] hover:border-[var(--accent)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none"
       >
         {/* Card Header Badge */}
         <div className="flex items-center justify-between gap-2">
@@ -210,7 +210,7 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
 
             {/* PARTNER ANSWER TEASER (IF PARTNER ANSWERED BUT I HAVEN'T) */}
             {!hasMyAnswer && hasPartnerAnswer && (
-              <div className="p-4 rounded-2xl bg-linear-to-br from-rose-500/10 via-purple-500/10 to-transparent border border-rose-500/20 text-center space-y-2">
+              <div className="p-4 rounded-2xl bg-[#FFE8EE] dark:bg-[#241320] border border-rose-300/75 dark:border-rose-500/30 text-center space-y-2">
                 <div className="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center mx-auto">
                   <Lock className="w-5 h-5 animate-bounce" />
                 </div>

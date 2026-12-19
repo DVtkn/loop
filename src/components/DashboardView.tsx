@@ -388,7 +388,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
 
         {/* Мягкий баннер включения системных push-уведомлений для пары */}
         {isPaired && showPushBanner && (
-          <div className="flex items-center justify-between p-3.5 bg-gradient-to-r from-rose-50/90 to-pink-50/90 dark:from-rose-950/30 dark:to-pink-950/20 rounded-2xl border border-rose-200/70 dark:border-rose-900/40 shadow-xs transition-all">
+          <div className="flex items-center justify-between p-3.5 bg-[#FFE8EE] dark:bg-rose-950/35 rounded-2xl border border-rose-300/70 dark:border-rose-800/50 shadow-xs transition-all">
             <div className="flex items-center gap-3 min-w-0 pr-2">
               <div className="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
                 <Bell className="w-4 h-4" />

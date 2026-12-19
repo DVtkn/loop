@@ -34,8 +34,8 @@ export const DailyHabitTracker: React.FC<DailyHabitTrackerProps> = ({
       icon: Heart,
       action: onSendHug,
       color: 'text-rose-500',
-      bgDone: 'bg-gradient-to-r from-rose-500 to-pink-500 border-rose-500 text-white font-bold shadow-sm shadow-rose-500/25',
-      bgIdle: 'bg-rose-50/90 hover:bg-rose-100/90 dark:bg-rose-950/30 dark:hover:bg-rose-950/45 border-rose-200/80 dark:border-rose-500/25 text-rose-700 dark:text-rose-200',
+      bgDone: 'bg-[var(--accent)] border-[var(--accent)] text-white font-bold shadow-xs',
+      bgIdle: 'bg-[#FFE8EE] hover:bg-[#FFD9E3] dark:bg-rose-950/35 dark:hover:bg-rose-950/50 border-rose-300/70 dark:border-rose-500/30 text-rose-700 dark:text-rose-200',
     },
     {
       id: 'question',
@@ -44,8 +44,8 @@ export const DailyHabitTracker: React.FC<DailyHabitTrackerProps> = ({
       icon: MessageCircle,
       action: onOpenQuestion,
       color: 'text-amber-600 dark:text-amber-400',
-      bgDone: 'bg-gradient-to-r from-amber-500 to-orange-500 border-amber-500 text-white font-bold shadow-sm shadow-amber-500/25',
-      bgIdle: 'bg-amber-50/90 hover:bg-amber-100/90 dark:bg-amber-950/30 dark:hover:bg-amber-950/45 border-amber-200/80 dark:border-amber-500/25 text-amber-800 dark:text-amber-200',
+      bgDone: 'bg-orange-500 border-orange-500 text-white font-bold shadow-xs',
+      bgIdle: 'bg-[#FFF4DC] hover:bg-[#FFE8B8] dark:bg-amber-950/35 dark:hover:bg-amber-950/50 border-amber-300/75 dark:border-amber-500/30 text-amber-800 dark:text-amber-200',
     },
     {
       id: 'pet',
@@ -54,8 +54,8 @@ export const DailyHabitTracker: React.FC<DailyHabitTrackerProps> = ({
       icon: Sparkles,
       action: onOpenPet,
       color: 'text-emerald-600 dark:text-emerald-400',
-      bgDone: 'bg-gradient-to-r from-emerald-500 to-teal-500 border-emerald-500 text-white font-bold shadow-sm shadow-emerald-500/25',
-      bgIdle: 'bg-emerald-50/90 hover:bg-emerald-100/90 dark:bg-emerald-950/30 dark:hover:bg-emerald-950/45 border-emerald-200/80 dark:border-emerald-500/25 text-emerald-800 dark:text-emerald-200',
+      bgDone: 'bg-emerald-600 border-emerald-600 text-white font-bold shadow-xs',
+      bgIdle: 'bg-[#E3FCEF] hover:bg-[#C6F6D5] dark:bg-emerald-950/35 dark:hover:bg-emerald-950/50 border-emerald-300/75 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-200',
     },
   ];
 
@@ -67,7 +67,7 @@ export const DailyHabitTracker: React.FC<DailyHabitTrackerProps> = ({
       {/* Top Header: Title & Progress Bar */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#FF2A66] to-[#FF6238] text-white flex items-center justify-center shrink-0 shadow-xs shadow-[var(--accent-glow)]">
+          <div className="w-7 h-7 rounded-xl bg-[var(--accent)] text-white flex items-center justify-center shrink-0">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
           </div>
           <h4 className="text-xs sm:text-sm font-bold text-[var(--text)] leading-tight flex items-center gap-1.5">
@@ -81,14 +81,14 @@ export const DailyHabitTracker: React.FC<DailyHabitTrackerProps> = ({
         {/* Right side: Streak and Progress Bar */}
         <div className="flex items-center gap-2">
           {isAllCompleted ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-[11px] shadow-xs">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[11px]">
               <Check className="w-3 h-3 stroke-[2.8]" aria-hidden="true" />
               <span>Выполнено</span>
             </span>
           ) : (
             <div className="w-16 sm:w-20 h-2.5 rounded-full bg-[var(--surface-2)] overflow-hidden border border-[var(--divider)]">
               <div
-                className="h-full bg-gradient-to-r from-[#FF2A66] via-[#FF6238] to-amber-400 rounded-full transition-all duration-500"
+                className="h-full bg-[var(--accent)] rounded-full transition-all duration-500"
                 style={{ width: `${Math.max(progressPercent, 8)}%` }}
               />
             </div>

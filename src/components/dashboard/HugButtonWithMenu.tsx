@@ -247,7 +247,7 @@ export const HugButtonWithMenu: React.FC<HugButtonWithMenuProps> = ({
           triggerHaptic('light');
         }}
         className={`w-full py-4 sm:py-4.5 px-6 rounded-full flex items-center justify-between gap-4 cursor-pointer relative overflow-hidden transition-all duration-300 select-none ${
-          quickHugSent ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md' : 'hug-btn-primary'
+          quickHugSent ? 'bg-emerald-600 text-white shadow-md' : 'hug-btn-primary'
         }`}
         title="Тап — обнять. Удержание (~380мс) или три точки — выбор знака внимания"
       >

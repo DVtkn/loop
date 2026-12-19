@@ -328,7 +328,7 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
         {/* Right Action: Chevron and Streak */}
         <div className="flex items-center gap-2 shrink-0 z-10">
           {streakDaysCount > 0 && (
-            <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/15 to-orange-500/15 text-amber-600 dark:text-amber-400 font-black text-xs border border-amber-500/30 shadow-2xs">
+            <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFF4DC] dark:bg-amber-950/45 text-amber-700 dark:text-amber-300 font-black text-xs border border-amber-300/80 dark:border-amber-500/35 shadow-2xs">
               <span className="animate-pulse">🔥</span>
               <span>{streakDaysCount} дн.</span>
             </div>

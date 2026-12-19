@@ -64,10 +64,10 @@
   --accent-light: rgba(244, 38, 86, 0.15);
   --accent-blush: #FFDCE6;
   --accent-glow: rgba(244, 38, 86, 0.36);
-  --accent-gradient: linear-gradient(135deg, #FF2A66 0%, #F42656 50%, #FF6238 100%);
-  --accent-gradient-warm: linear-gradient(135deg, #FF2A66 0%, #FF6B3D 100%);
-  --accent-gradient-purple: linear-gradient(135deg, #8B2CF5 0%, #EC4899 100%);
-  --accent-gradient-gold: linear-gradient(135deg, #FFB000 0%, #FF5500 100%);
+  --accent-gradient: #F42656;
+  --accent-gradient-warm: #FF5733;
+  --accent-gradient-purple: #7C3AED;
+  --accent-gradient-gold: #F59E0B;
   --accent-2: #FF6238;
   --accent-3: #00C875;
   --accent-blue: #2563EB;
@@ -106,10 +106,10 @@
   --accent-light: rgba(255, 51, 102, 0.22);
   --accent-blush: rgba(255, 51, 102, 0.24);
   --accent-glow: rgba(255, 51, 102, 0.44);
-  --accent-gradient: linear-gradient(135deg, #FF3366 0%, #FF245B 48%, #FF6B3D 100%);
-  --accent-gradient-warm: linear-gradient(135deg, #FF3366 0%, #FF7849 100%);
-  --accent-gradient-purple: linear-gradient(135deg, #9D4EDD 0%, #F72585 100%);
-  --accent-gradient-gold: linear-gradient(135deg, #FFC300 0%, #FF6D00 100%);
+  --accent-gradient: #FF3366;
+  --accent-gradient-warm: #FF6B42;
+  --accent-gradient-purple: #9333EA;
+  --accent-gradient-gold: #FBBF24;
   --accent-2: #FF7043;
   --accent-3: #00E589;
   --accent-blue: #60A5FA;
@@ -406,22 +406,22 @@ body.in-chat-view .bottom-nav {
   background-color: var(--surface-2);
 }
 
-/* Vibrant Primary Button */
+/* Vibrant Flat Primary Button (UI/UX Pro Max — solid color, zero gradients) */
 .apple-btn-primary {
-  background: var(--accent-gradient);
+  background-color: var(--accent);
   color: #FFFFFF;
   font-weight: 700;
   border-radius: var(--radius-md);
   padding: 12px 24px;
-  box-shadow: 0 6px 20px -2px var(--accent-glow), var(--btn-highlight);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, filter 0.12s ease;
+  box-shadow: 0 4px 14px -2px var(--accent-glow);
+  border: none;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s ease, box-shadow 0.15s ease;
 }
 
 .apple-btn-primary:hover {
-  filter: brightness(1.06);
+  background-color: var(--accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 26px -2px var(--accent-glow), var(--btn-highlight);
+  box-shadow: 0 6px 18px -2px var(--accent-glow);
 }
 
 .apple-btn-primary:active {
@@ -536,24 +536,15 @@ body.in-chat-view .bottom-nav {
 }
 
 .gradient-text-love {
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--accent);
 }
 
 .gradient-text-gold {
-  background: var(--accent-gradient-gold);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #EA580C;
 }
 
 .gradient-text-purple {
-  background: var(--accent-gradient-purple);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #7C3AED;
 }
 
 .glow-accent {

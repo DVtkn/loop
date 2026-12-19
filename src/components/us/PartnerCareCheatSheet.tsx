@@ -68,8 +68,8 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'love',
       icon: Heart,
-      iconStyle: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-sm shadow-rose-500/30',
-      cardBg: 'bg-gradient-to-br from-rose-50/95 to-pink-50/70 dark:from-rose-950/35 dark:to-pink-950/20 border-rose-200/90 dark:border-rose-500/25',
+      iconStyle: 'bg-[#F42656] text-white',
+      cardBg: 'bg-[#FFE8EE] dark:bg-[#241320] border-rose-300/80 dark:border-rose-500/30',
       labelColor: 'text-rose-600 dark:text-rose-300',
       tipBg: 'bg-white/90 dark:bg-rose-950/40 border-rose-200/80 dark:border-rose-500/25',
       label: subjectPsych.topLoveLanguage && !subjectPsych.topLoveLanguage.includes('Ожидает')
@@ -87,8 +87,8 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'stress',
       icon: Shield,
-      iconStyle: 'bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sm shadow-blue-500/30',
-      cardBg: 'bg-gradient-to-br from-sky-50/95 to-blue-50/70 dark:from-sky-950/35 dark:to-blue-950/20 border-sky-200/90 dark:border-sky-500/25',
+      iconStyle: 'bg-blue-600 text-white',
+      cardBg: 'bg-[#E6F4FF] dark:bg-[#121E2E] border-sky-300/80 dark:border-sky-500/30',
       labelColor: 'text-sky-700 dark:text-sky-300',
       tipBg: 'bg-white/90 dark:bg-sky-950/40 border-sky-200/80 dark:border-sky-500/25',
       label: subjectPsych.stressPattern && !subjectPsych.stressPattern.includes('Ожидает')
@@ -106,8 +106,8 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'conflict',
       icon: MessageCircle,
-      iconStyle: 'bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-sm shadow-violet-500/30',
-      cardBg: 'bg-gradient-to-br from-violet-50/95 to-purple-50/70 dark:from-violet-950/35 dark:to-purple-950/20 border-violet-200/90 dark:border-violet-500/25',
+      iconStyle: 'bg-violet-600 text-white',
+      cardBg: 'bg-[#F2EBFF] dark:bg-[#1E1630] border-violet-300/80 dark:border-violet-500/30',
       labelColor: 'text-violet-700 dark:text-violet-300',
       tipBg: 'bg-white/90 dark:bg-violet-950/40 border-violet-200/80 dark:border-violet-500/25',
       label: 'Мягкий старт',
@@ -123,8 +123,8 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'joy',
       icon: Smile,
-      iconStyle: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm shadow-emerald-500/30',
-      cardBg: 'bg-gradient-to-br from-emerald-50/95 to-teal-50/70 dark:from-emerald-950/35 dark:to-teal-950/20 border-emerald-200/90 dark:border-emerald-500/25',
+      iconStyle: 'bg-emerald-600 text-white',
+      cardBg: 'bg-[#E3FCEF] dark:bg-[#112620] border-emerald-300/80 dark:border-emerald-500/30',
       labelColor: 'text-emerald-700 dark:text-emerald-300',
       tipBg: 'bg-white/90 dark:bg-emerald-950/40 border-emerald-200/80 dark:border-emerald-500/25',
       label: 'Маленькие радости',

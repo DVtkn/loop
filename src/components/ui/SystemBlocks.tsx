@@ -50,11 +50,11 @@ export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken
     c === 'var(--accent)'
   ) {
     return {
-      from: '#D9485F',
-      to: '#C23B51',
-      gradient: '#D9485F',
-      glow: 'rgba(217, 72, 95, 0.14)',
-      text: '#D9485F',
+      from: '#E63956',
+      to: '#CE2A47',
+      gradient: 'linear-gradient(180deg, #EE4461 0%, #D92E4C 100%)',
+      glow: 'rgba(230, 57, 86, 0.22)',
+      text: '#E63956',
     };
   }
 
@@ -73,11 +73,11 @@ export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken
     c === '#f97316'
   ) {
     return {
-      from: '#C47D3B',
-      to: '#B06C2D',
-      gradient: '#C47D3B',
-      glow: 'rgba(196, 125, 59, 0.14)',
-      text: '#C47D3B',
+      from: '#F59E0B',
+      to: '#EA580C',
+      gradient: 'linear-gradient(180deg, #F59E0B 0%, #EA580C 100%)',
+      glow: 'rgba(245, 158, 11, 0.22)',
+      text: '#EA580C',
     };
   }
 
@@ -91,11 +91,11 @@ export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken
     c === 'sky'
   ) {
     return {
-      from: '#4A74A8',
-      to: '#3B6293',
-      gradient: '#4A74A8',
-      glow: 'rgba(74, 116, 168, 0.14)',
-      text: '#4A74A8',
+      from: '#2563EB',
+      to: '#1D4ED8',
+      gradient: 'linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)',
+      glow: 'rgba(37, 99, 235, 0.22)',
+      text: '#2563EB',
     };
   }
 
@@ -110,11 +110,11 @@ export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken
     c === 'craving'
   ) {
     return {
-      from: '#358B65',
-      to: '#2A7554',
-      gradient: '#358B65',
-      glow: 'rgba(53, 139, 101, 0.14)',
-      text: '#358B65',
+      from: '#10B981',
+      to: '#059669',
+      gradient: 'linear-gradient(180deg, #10B981 0%, #059669 100%)',
+      glow: 'rgba(16, 185, 129, 0.22)',
+      text: '#059669',
     };
   }
 
@@ -131,11 +131,11 @@ export function getSemanticToken(typeOrColor?: SemanticColorType): SemanticToken
     c === 'rank'
   ) {
     return {
-      from: '#6D6875',
-      to: '#57535E',
-      gradient: '#6D6875',
-      glow: 'rgba(109, 104, 117, 0.14)',
-      text: '#6D6875',
+      from: '#7C3AED',
+      to: '#6D28D9',
+      gradient: 'linear-gradient(180deg, #8B5CF6 0%, #7C3AED 100%)',
+      glow: 'rgba(124, 58, 237, 0.22)',
+      text: '#7C3AED',
     };
   }
 

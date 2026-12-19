@@ -68,6 +68,7 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'love',
       icon: Heart,
+      iconStyle: 'bg-rose-500/14 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400',
       label: subjectPsych.topLoveLanguage && !subjectPsych.topLoveLanguage.includes('Ожидает')
         ? subjectPsych.topLoveLanguage
         : 'Язык любви',
@@ -83,6 +84,7 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'stress',
       icon: Shield,
+      iconStyle: 'bg-blue-500/14 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400',
       label: subjectPsych.stressPattern && !subjectPsych.stressPattern.includes('Ожидает')
         ? subjectPsych.stressPattern
         : 'Поддержка в стрессе',
@@ -98,6 +100,7 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'conflict',
       icon: MessageCircle,
+      iconStyle: 'bg-violet-500/14 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400',
       label: 'Мягкий старт',
       title: 'В моменты разногласий',
       body: isAboutPartner
@@ -111,6 +114,7 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'joy',
       icon: Smile,
+      iconStyle: 'bg-emerald-500/14 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400',
       label: 'Маленькие радости',
       title: isAboutPartner ? 'Чем порадовать без повода' : 'Что поднимает мне настроение',
       body: '',
@@ -224,8 +228,8 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className="w-7 h-7 rounded-xl bg-[var(--surface-solid)] border border-[var(--divider)] flex items-center justify-center text-[var(--accent)] shrink-0">
-                      <Icon className="w-3.5 h-3.5" />
+                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${card.iconStyle}`}>
+                      <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <span className="text-[11px] font-semibold text-[var(--text-2)] leading-tight">
                       {card.label}

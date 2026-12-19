@@ -367,8 +367,8 @@ export const UsView: React.FC = () => {
               >
                 <div className="flex items-start justify-between gap-3 w-full relative z-10">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--text)] flex items-center justify-center shrink-0">
-                      <Gift className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 flex items-center justify-center shrink-0">
+                      <Gift className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-bold text-[var(--text)] leading-tight">
@@ -402,8 +402,8 @@ export const UsView: React.FC = () => {
               >
                 <div className="flex items-start justify-between gap-3 w-full relative z-10">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--text)] flex items-center justify-center shrink-0">
-                      <MessageCircle className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-2xl bg-violet-500/14 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400 flex items-center justify-center shrink-0">
+                      <MessageCircle className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-bold text-[var(--text)] leading-tight">
@@ -434,8 +434,8 @@ export const UsView: React.FC = () => {
               >
                 <div className="flex items-start justify-between gap-3 w-full relative z-10">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--text)] flex items-center justify-center shrink-0">
-                      <Camera className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-2xl bg-rose-500/14 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400 flex items-center justify-center shrink-0">
+                      <Camera className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-bold text-[var(--text)] leading-tight">
@@ -465,8 +465,8 @@ export const UsView: React.FC = () => {
               >
                 <div className="flex items-start justify-between gap-3 w-full relative z-10">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] text-[var(--text)] flex items-center justify-center shrink-0">
-                      <Sparkles className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-2xl bg-emerald-500/14 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                      <Sparkles className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-bold text-[var(--text)] leading-tight">

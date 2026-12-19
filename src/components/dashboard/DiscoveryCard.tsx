@@ -8,7 +8,7 @@ export interface DiscoveryFeature {
   title: string;
   description: string;
   cta: string;
-  gradient: string;
+  iconBg: string;
   accentText: string;
   icon: React.ComponentType<{ className?: string }>;
   action: 'care' | 'capsules' | 'deeptalk' | 'roulette' | 'owl_together' | 'schedule';
@@ -21,7 +21,7 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Книга заботы пары',
     description: 'Сохраните любимые цветы, маленькие хотелки и вишлист — партнёр всегда будет знать, чем вас порадовать.',
     cta: 'Открыть Книгу заботы',
-    gradient: 'from-rose-500/10 via-pink-500/5 to-transparent',
+    iconBg: 'bg-rose-500/14 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400',
     accentText: 'text-rose-600 dark:text-rose-400',
     icon: Flower2,
     action: 'care',
@@ -32,7 +32,7 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Рулетка честного быта',
     description: 'Не можете решить, кто моет посуду или готовит ужин? Крутите рулетку и решайте быт весело.',
     cta: 'Крутить рулетку',
-    gradient: 'from-amber-500/10 via-orange-500/5 to-transparent',
+    iconBg: 'bg-amber-500/15 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400',
     accentText: 'text-amber-600 dark:text-amber-400',
     icon: Dices,
     action: 'roulette',
@@ -43,8 +43,8 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Капсулы времени',
     description: 'Напишите письмо или обещание друг другу, которое откроется только в важную дату.',
     cta: 'Создать капсулу',
-    gradient: 'from-indigo-500/10 via-purple-500/5 to-transparent',
-    accentText: 'text-indigo-600 dark:text-indigo-400',
+    iconBg: 'bg-violet-500/14 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400',
+    accentText: 'text-violet-600 dark:text-violet-400',
     icon: Clock,
     action: 'capsules',
   },
@@ -54,8 +54,8 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Deep Talk карточки',
     description: 'Глубокие вопросы для сближения без телефонов — с подсказкой, как лучше обсудить и отправить в чат.',
     cta: 'Вытянуть карточку',
-    gradient: 'from-violet-500/10 via-fuchsia-500/5 to-transparent',
-    accentText: 'text-violet-600 dark:text-violet-400',
+    iconBg: 'bg-purple-500/14 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400',
+    accentText: 'text-purple-600 dark:text-purple-400',
     icon: MessageCircleHeart,
     action: 'deeptalk',
   },
@@ -65,7 +65,7 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Сова в общем чате',
     description: 'Переключите чат в режим «Вместе» и нажмите «Позвать Сову» — ИИ бережно поможет договориться.',
     cta: 'Открыть чат пары',
-    gradient: 'from-emerald-500/10 via-teal-500/5 to-transparent',
+    iconBg: 'bg-emerald-500/14 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400',
     accentText: 'text-emerald-600 dark:text-emerald-400',
     icon: Bot,
     action: 'owl_together',
@@ -76,8 +76,8 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Поиск общего времени',
     description: 'Добавьте дела на день — Loop сам найдёт свободные окна, когда вы оба можете провести вечер вместе.',
     cta: 'Открыть расписание',
-    gradient: 'from-sky-500/10 via-blue-500/5 to-transparent',
-    accentText: 'text-sky-600 dark:text-sky-400',
+    iconBg: 'bg-blue-500/14 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400',
+    accentText: 'text-blue-600 dark:text-blue-400',
     icon: Calendar,
     action: 'schedule',
   },
@@ -126,8 +126,8 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ onAction }) => {
         </div>
 
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] flex items-center justify-center shrink-0 text-[var(--text)]">
-            <Icon className="w-5 h-5" />
+          <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${feature.iconBg}`}>
+            <Icon className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <h3 className="text-sm sm:text-base font-bold text-[var(--text)] leading-snug">

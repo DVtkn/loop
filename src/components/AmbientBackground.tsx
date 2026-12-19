@@ -2,8 +2,7 @@ import React from 'react';
 import { useCouple } from '../context/CoupleContext';
 
 /**
- * Clean, restrained editorial canvas background.
- * Replaces neon aurora blobs and dot-grids with a calm, warm surface.
+ * Clean, warm editorial canvas with a subtle top warmth wash (no neon aurora blobs or dot grids).
  */
 export const AmbientBackground: React.FC = () => {
   const { theme } = useCouple();
@@ -18,10 +17,10 @@ export const AmbientBackground: React.FC = () => {
       <div
         className="absolute inset-0 transition-colors duration-300"
         style={{
-          backgroundColor: isDark ? '#111113' : '#F8F7F4',
+          backgroundColor: isDark ? '#0E0E11' : '#F7F5F0',
           backgroundImage: isDark
-            ? 'radial-gradient(ellipse 80% 40% at 50% -10%, rgba(224, 92, 113, 0.05) 0%, transparent 70%)'
-            : 'radial-gradient(ellipse 80% 40% at 50% -10%, rgba(217, 72, 95, 0.035) 0%, transparent 70%)',
+            ? 'radial-gradient(ellipse 85% 45% at 50% -12%, rgba(255, 77, 109, 0.08) 0%, transparent 72%)'
+            : 'radial-gradient(ellipse 85% 45% at 50% -12%, rgba(230, 57, 86, 0.065) 0%, transparent 72%)',
         }}
       />
     </div>

@@ -449,8 +449,8 @@ export const DatesView: React.FC = () => {
               <article className="p-4 sm:p-5 rounded-[26px] bg-gradient-to-br from-[var(--surface-solid)] to-[var(--surface-2)] border border-[var(--card-border)] shadow-md relative overflow-hidden space-y-3">
                 <div className="flex items-center justify-between gap-2 border-b border-dashed border-[var(--divider)] pb-3">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-7 h-7 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center text-xs shrink-0">
-                      🎟
+                    <span className="w-8 h-8 rounded-xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                      <Calendar className="w-4 h-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
                       <span className="text-[10px] uppercase tracking-wider font-semibold text-[var(--text-3)] block truncate">
@@ -601,12 +601,13 @@ export const DatesView: React.FC = () => {
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--text)] border border-[var(--divider)]">
                       {currentSparkIdea.emoji} {currentSparkIdea.category}
                     </span>
-                    <span className="text-xs text-[var(--text-2)] font-medium">
-                      ⏱ {currentSparkIdea.duration}
+                    <span className="text-xs text-[var(--text-2)] font-medium inline-flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 text-[var(--text-3)]" aria-hidden="true" />
+                      <span>{currentSparkIdea.duration}</span>
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold text-[var(--accent)] bg-[var(--surface-blush)] px-2.5 py-0.5 rounded-full">
-                    {currentSparkIdea.vibe === 'home' ? '🛋 Дома' : '🏙 Вне дома'}
+                  <span className="text-[11px] font-semibold text-[var(--accent)] bg-[var(--surface-blush)] px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                    {currentSparkIdea.vibe === 'home' ? 'Дома' : 'Вне дома'}
                   </span>
                 </div>
 

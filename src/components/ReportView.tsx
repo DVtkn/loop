@@ -174,13 +174,12 @@ export const ReportView: React.FC<ReportViewProps> = ({
                   triggerHaptic('selection');
                   setActiveSegment(sec.id as any);
                 }}
-                className={`px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs ${
+                className={`px-3.5 py-2 rounded-2xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                   isActive
-                    ? 'bg-gradient-to-r from-[var(--accent)] to-pink-500 text-white shadow-xs scale-102'
-                    : 'bg-[var(--surface-solid)] text-[var(--text-2)] hover:text-[var(--text)] border border-[var(--card-border)]'
+                    ? 'bg-[var(--accent)] text-white shadow-xs'
+                    : 'bg-[var(--surface-solid)] text-[var(--text-2)] hover:text-[var(--text)] border border-[var(--divider)]'
                 }`}
               >
-                <span className="text-[11px] opacity-80">{sec.icon}</span>
                 <span>{sec.label}</span>
               </button>
             );
@@ -189,8 +188,7 @@ export const ReportView: React.FC<ReportViewProps> = ({
 
         {/* 2. Archetype Callout (When BOTH partners completed tests and report is ready) */}
         {analysis.isCoupleReportReady && analysis.archetypeTitle ? (
-          <div className="p-6 sm:p-7 rounded-[32px] bg-gradient-to-br from-[var(--surface-solid)] via-[var(--surface-blush)]/40 to-amber-500/10 border border-[var(--card-border)] space-y-3.5 shadow-[var(--card-shadow)] relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[var(--accent)]/18 via-amber-400/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+          <div className="p-6 sm:p-7 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-3.5 shadow-[var(--card-shadow)] relative overflow-hidden">
 
             <div className="flex items-start justify-between gap-3 relative z-10">
               <div className="space-y-1.5 min-w-0">

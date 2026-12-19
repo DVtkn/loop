@@ -23,25 +23,23 @@ export const CompatibilityAndStreak: React.FC<CompatibilityAndStreakProps> = ({
 }) => {
   const [showStreakModal, setShowStreakModal] = useState<boolean>(false);
 
-  // Dynamic Flame Tier calculation
+  // Dynamic Flame Tier calculation (plain text, zero emoji)
   const getStreakTier = (days: number) => {
-    if (days >= 30) return { label: 'Корона союза 👑', next: 100, color: 'text-amber-500', bg: 'bg-amber-500/15', fill: 'fill-amber-500' };
-    if (days >= 7) return { label: 'Яркое пламя 🔥', next: 30, color: 'text-orange-500', bg: 'bg-orange-500/15', fill: 'fill-orange-500' };
-    if (days >= 3) return { label: 'Тёплый огонёк ✨', next: 7, color: 'text-amber-500', bg: 'bg-amber-500/10', fill: 'fill-amber-500' };
-    if (days >= 1) return { label: 'Первая искра 🌟', next: 3, color: 'text-rose-500', bg: 'bg-rose-500/10', fill: 'fill-rose-500' };
-    return { label: 'Начните сегодня 🌱', next: 1, color: 'text-zinc-400', bg: 'bg-zinc-500/10', fill: 'text-zinc-400' };
+    if (days >= 30) return { label: 'Месяц подряд', next: 100, color: 'text-[var(--text)]', bg: 'bg-[var(--surface-2)]', fill: '' };
+    if (days >= 7) return { label: 'Неделя подряд', next: 30, color: 'text-[var(--text)]', bg: 'bg-[var(--surface-2)]', fill: '' };
+    if (days >= 3) return { label: 'Стабильный ритм', next: 7, color: 'text-[var(--text)]', bg: 'bg-[var(--surface-2)]', fill: '' };
+    if (days >= 1) return { label: 'Серия открыта', next: 3, color: 'text-[var(--text)]', bg: 'bg-[var(--surface-2)]', fill: '' };
+    return { label: 'Начните сегодня', next: 1, color: 'text-[var(--text-3)]', bg: 'bg-[var(--surface-2)]', fill: '' };
   };
 
   const currentTier = getStreakTier(streakDaysCount);
 
   return (
     <>
-      <section id="block-2-compatibility-and-streak" className="grid grid-cols-2 gap-2.5 sm:gap-3">
+      <section id="block-2-compatibility-and-streak" className="grid grid-cols-2 gap-3">
         {/* Превью совместимости */}
-        <motion.button
+        <button
           type="button"
-          whileHover={{ y: -1.5 }}
-          whileTap={{ scale: 0.97 }}
           onClick={() => {
             triggerHaptic('light');
             if (hasCompatibilityData) {
@@ -50,67 +48,59 @@ export const CompatibilityAndStreak: React.FC<CompatibilityAndStreakProps> = ({
               onOpenTests();
             }
           }}
-          className="p-3.5 sm:p-4 rounded-[24px] bg-[#F4EEFF] dark:bg-[#1E1630] border border-purple-300/80 dark:border-purple-500/35 hover:border-purple-500/80 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex items-center justify-between gap-2 transition-all cursor-pointer text-left group select-none relative overflow-hidden"
+          className="p-4 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-2)] flex items-center justify-between gap-2 transition-colors active:scale-[0.98] cursor-pointer text-left select-none"
           title={hasCompatibilityData ? 'Перейти в Паспорт пары' : 'Пройти первый тест для расчёта совместимости'}
         >
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <div className="w-10 h-10 rounded-2xl bg-violet-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-violet-600/25 group-hover:scale-105 transition-transform">
-              <Sparkles className="w-4 h-4" />
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="w-9 h-9 rounded-[10px] bg-[var(--surface-2)] text-[var(--text-2)] flex items-center justify-center shrink-0">
+              <Heart className="w-[17px] h-[17px] stroke-[1.5]" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-black text-[var(--text)] leading-tight flex items-center gap-1">
-                <span className={hasCompatibilityData ? 'text-purple-600 dark:text-purple-400' : ''}>
-                  {hasCompatibilityData ? `${compatibilityPercent}%` : null}
+              <div className="text-[15px] font-semibold text-[var(--text)] leading-tight tabular-nums flex items-center gap-1.5">
+                <span>
+                  {hasCompatibilityData ? `${compatibilityPercent}%` : 'Тесты'}
                 </span>
-                <span className="text-[10px] text-[var(--text-3)] font-semibold hidden sm:inline">
-                  {hasCompatibilityData ? '• Паспорт' : '• Тесты'}
-                </span>
+                {hasCompatibilityData && (
+                  <span className="text-[12px] text-[var(--text-3)] font-normal hidden sm:inline">
+                    Паспорт
+                  </span>
+                )}
               </div>
-              <div className="text-[11px] text-[var(--text-2)] font-bold leading-snug mt-0.5 whitespace-nowrap">
-                {hasCompatibilityData ? compatibilityStatus : 'Пройти тест'}
+              <div className="text-[12px] text-[var(--text-3)] font-normal leading-snug mt-0.5 truncate">
+                {hasCompatibilityData ? compatibilityStatus : 'Открыть разбор'}
               </div>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all shrink-0" />
-        </motion.button>
+          <ChevronRight className="w-4 h-4 stroke-[1.5] text-[var(--text-3)] shrink-0" />
+        </button>
 
         {/* Стрик активности пары */}
-        <motion.button
+        <button
           type="button"
-          whileHover={{ y: -1.5 }}
-          whileTap={{ scale: 0.97 }}
           onClick={() => {
             triggerHaptic('selection');
             setShowStreakModal(true);
           }}
-          className="p-3.5 sm:p-4 rounded-[24px] bg-[#FFF4DC] dark:bg-[#261C12] border border-amber-300/85 dark:border-amber-500/35 hover:border-amber-500/80 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex items-center justify-between gap-2 transition-all text-left select-none cursor-pointer group relative overflow-hidden"
-          title="Узнать о стрике пары"
+          className="p-4 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-2)] flex items-center justify-between gap-2 transition-colors active:scale-[0.98] text-left select-none cursor-pointer"
+          title="Узнать о серии пары"
         >
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <div
-              className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${
-                streakDaysCount > 0
-                  ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/25'
-                  : 'bg-amber-200/75 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400'
-              }`}
-            >
-              <Flame className={`w-4 h-4 ${streakDaysCount > 0 ? 'fill-white animate-pulse' : ''}`} />
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="w-9 h-9 rounded-[10px] bg-[var(--surface-2)] text-[var(--text-2)] flex items-center justify-center shrink-0">
+              <Flame className={`w-[17px] h-[17px] stroke-[1.5] ${streakDaysCount > 0 ? 'text-[var(--accent)]' : ''}`} />
             </div>
             <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-black text-[var(--text)] leading-tight flex items-center gap-1">
-                <span className={streakDaysCount > 0 ? 'text-amber-600 dark:text-amber-400' : ''}>
-                  {streakDaysCount > 0
-                    ? `${streakDaysCount} ${formatRussianPlural(streakDaysCount, 'день', 'дня', 'дней')}`
-                    : '0 дней'}
-                </span>
+              <div className="text-[15px] font-semibold text-[var(--text)] leading-tight tabular-nums">
+                {streakDaysCount > 0
+                  ? `${streakDaysCount} ${formatRussianPlural(streakDaysCount, 'день', 'дня', 'дней')}`
+                  : '0 дней'}
               </div>
-              <div className="text-[11px] text-[var(--text-2)] font-bold leading-snug mt-0.5 whitespace-nowrap truncate">
+              <div className="text-[12px] text-[var(--text-3)] font-normal leading-snug mt-0.5 truncate">
                 {currentTier.label}
               </div>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-amber-500 group-hover:translate-x-0.5 transition-all shrink-0" />
-        </motion.button>
+          <ChevronRight className="w-4 h-4 stroke-[1.5] text-[var(--text-3)] shrink-0" />
+        </button>
       </section>
 
       {/* Streak Info Modal */}

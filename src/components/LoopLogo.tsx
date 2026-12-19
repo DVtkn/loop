@@ -6,103 +6,53 @@ interface LoopLogoProps {
   withSparkles?: boolean;
 }
 
+/**
+ * Flat geometric Loop mark — clean interlocking heart glyph on solid brand accent.
+ * No gradients, glows, inner highlights, or decorative sparkles.
+ */
 export const LoopLogo: React.FC<LoopLogoProps> = ({
   size = 'md',
   className = '',
-  withSparkles = true,
 }) => {
   const sizeClasses = {
-    xs: 'w-6 h-6 rounded-[7px]',
-    sm: 'w-8 h-8 rounded-xl',
-    md: 'w-11 h-11 rounded-2xl',
-    lg: 'w-12 h-12 rounded-[18px]',
-    xl: 'w-16 h-16 rounded-[22px]',
+    xs: 'w-6 h-6 rounded-[6px]',
+    sm: 'w-8 h-8 rounded-[8px]',
+    md: 'w-9 h-9 rounded-[10px]',
+    lg: 'w-11 h-11 rounded-[12px]',
+    xl: 'w-14 h-14 rounded-[14px]',
   };
 
-  const heartSizes = {
+  const glyphSizes = {
     xs: 12,
     sm: 16,
-    md: 20,
-    lg: 26,
-    xl: 34,
+    md: 18,
+    lg: 22,
+    xl: 28,
   };
 
-  const currentHeartSize = heartSizes[size];
+  const glyphSize = glyphSizes[size];
 
   return (
     <div
-      className={`relative flex items-center justify-center shrink-0 overflow-hidden select-none bg-gradient-to-br from-[#FF453A] via-[#FF2D55] to-[#D91B42] text-white shadow-md shadow-[#FF2D55]/30 border border-white/25 transition-transform active:scale-95 ${sizeClasses[size]} ${className}`}
-      style={{
-        boxShadow: '0 4px 14px -2px rgba(255, 45, 85, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4)',
-      }}
-      aria-label="Loop Logo"
+      className={`flex items-center justify-center shrink-0 select-none bg-[var(--accent)] text-white ${sizeClasses[size]} ${className}`}
+      aria-label="Loop"
     >
-      {/* Subtle radial inner glow */}
-      <div className="absolute inset-0 bg-radial from-white/20 via-transparent to-black/10 pointer-events-none" />
-
-      {/* 3D Soft Glowing Heart */}
       <svg
-        width={currentHeartSize}
-        height={currentHeartSize}
+        width={glyphSize}
+        height={glyphSize}
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]"
+        aria-hidden="true"
       >
-        <defs>
-          <linearGradient id="logoHeartGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="40%" stopColor="#FFF0F3" />
-            <stop offset="100%" stopColor="#FFCCD5" />
-          </linearGradient>
-          <linearGradient id="logoHeartShine" x1="12" y1="2" x2="12" y2="14" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
         <path
-          d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-          fill="url(#logoHeartGrad)"
-        />
-        <path
-          d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-          fill="url(#logoHeartShine)"
+          d="M12 20.5C12 20.5 4 15.1 4 9.25C4 6.35 6.3 4 9.15 4C10.8 4 12.25 4.8 13.15 6.05C12.75 6.65 12.35 7.25 12 7.8C11.65 7.25 11.25 6.65 10.85 6.05M12 20.5C12 20.5 20 15.1 20 9.25C20 6.35 17.7 4 14.85 4C13.2 4 11.75 4.8 10.85 6.05"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
-
-      {/* Sparkles matching home screen app icon */}
-      {withSparkles && (
-        <>
-          {/* Top-Right Glint */}
-          <div
-            className="absolute z-20 pointer-events-none top-[12%] right-[12%] text-white drop-shadow-[0_0_4px_rgba(255,255,255,0.9)]"
-            style={{
-              width: size === 'xs' ? '4px' : size === 'sm' ? '6px' : '8px',
-              height: size === 'xs' ? '4px' : size === 'sm' ? '6px' : '8px',
-            }}
-          >
-            <svg viewBox="0 0 100 100" fill="white" className="w-full h-full">
-              <path d="M50 0 C50 30 70 50 100 50 C70 50 50 70 50 100 C50 70 30 50 0 50 C30 50 50 30 50 0 Z" />
-            </svg>
-          </div>
-
-          {/* Bottom-Left subtle glint */}
-          {size !== 'xs' && (
-            <div
-              className="absolute z-20 pointer-events-none bottom-[16%] left-[14%] text-pink-100/90"
-              style={{
-                width: size === 'sm' ? '4px' : '6px',
-                height: size === 'sm' ? '4px' : '6px',
-              }}
-            >
-              <svg viewBox="0 0 100 100" fill="white" className="w-full h-full">
-                <path d="M50 0 C50 30 70 50 100 50 C70 50 50 70 50 100 C50 70 30 50 0 50 C30 50 50 30 50 0 Z" />
-              </svg>
-            </div>
-          )}
-        </>
-      )}
     </div>
   );
 };

@@ -123,20 +123,18 @@ export const UsView: React.FC = () => {
     <PageLayout hideHeader>
       <div className="space-y-6 pb-6">
         
-        {/* ============================================================ */}
         {/* TOP 3-SEGMENTED SWITCHER: Паспорт | Испытания | Моменты */}
-        {/* ============================================================ */}
-        <div className="bg-[var(--surface-2)] p-1.5 rounded-2xl flex items-center gap-1.5 border border-[var(--divider)]/70 select-none shadow-2xs">
+        <div className="bg-[var(--surface-2)] p-1 rounded-xl flex items-center gap-1 border border-[var(--divider)] select-none">
           <button
             type="button"
             onClick={() => handleSegmentChange('passport')}
-            className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+            className={`flex-1 py-2 px-3 rounded-lg text-[13px] transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
               activeSubTab === 'passport'
-                ? 'bg-[var(--surface-solid)] text-[var(--accent)] shadow-xs border border-[var(--accent)]/15 scale-102'
-                : 'text-[var(--text-2)] hover:text-[var(--text)]'
+                ? 'bg-[var(--surface-solid)] text-[var(--text)] font-medium border border-[var(--divider)]'
+                : 'text-[var(--text-2)] hover:text-[var(--text)] font-normal border border-transparent'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Heart className="w-4 h-4 stroke-[1.5]" />
             <span>Паспорт</span>
           </button>
           <button
@@ -179,23 +177,23 @@ export const UsView: React.FC = () => {
           <div className="space-y-5">
             
             {/* 1. Core Editorial Hero: Days together & Couple presence */}
-            <div className="p-6 sm:p-7 rounded-[32px] bg-[#FFE8EE] dark:bg-[#231422] border border-[var(--surface-blush-border)] relative overflow-hidden space-y-5 shadow-[var(--card-shadow)]">
+            <div className="p-5 sm:p-6 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-5">
 
-              <div className="flex items-start justify-between gap-4 relative z-10">
+              <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--surface-2)] border border-[var(--divider)] text-[var(--text-2)] font-semibold text-[11px] mb-1">
-                    <span>О вас</span>
+                  <div className="text-[12px] text-[var(--text-3)] font-medium">
+                    Паспорт пары
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] tracking-tight">
+                  <h1 className="text-2xl sm:text-[28px] font-semibold text-[var(--text)]">
                     {isPaired ? `${currentPartner.name} и ${otherPartner.name}` : 'Вы и партнёр'}
                   </h1>
-                  <p className="text-xs text-[var(--text-2)] font-medium flex items-center gap-1.5">
+                  <p className="text-[13px] text-[var(--text-2)] font-normal flex items-center gap-1.5">
                     <span
-                      className={`w-2 h-2 rounded-full ${
-                        isPaired ? 'bg-emerald-600' : 'bg-amber-500'
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        isPaired ? 'bg-[#16A34A] dark:bg-[#4CC38A]' : 'bg-[var(--text-3)]'
                       }`}
                     />
-                    <span>{isPaired ? 'Вы в паре' : 'Ожидаем подключения партнёра'}</span>
+                    <span>{isPaired ? 'Синхронизация активна' : 'Ожидаем подключения партнёра'}</span>
                   </p>
                 </div>
 
@@ -215,43 +213,43 @@ export const UsView: React.FC = () => {
                 </div>
               </div>
 
-              {/* Dominant Metric */}
-              <div className="pt-2 border-t border-[var(--divider)] relative z-10">
+              {/* Dominant Metric (One Accent Figure) */}
+              <div className="pt-4 border-t border-[var(--divider)]">
                 <div className="flex items-baseline gap-2.5">
-                  <span className="text-5xl sm:text-6xl font-black gradient-text-love tracking-tight">
+                  <span className="text-4xl sm:text-5xl font-semibold text-[var(--accent)] tabular-nums leading-none">
                     {validDays}
                   </span>
-                  <span className="text-lg sm:text-xl font-black text-[var(--accent)]">
+                  <span className="text-base sm:text-lg font-medium text-[var(--text-2)]">
                     {isPaired ? 'дней вместе' : 'день в Loop'}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-3 mt-1.5 flex-wrap">
-                  <p className="text-xs sm:text-sm text-[var(--text-2)] font-semibold">
+                <div className="flex items-center justify-between gap-3 mt-2 flex-wrap">
+                  <p className="text-[13px] text-[var(--text-2)] font-normal">
                     {displayTimeTogether}
                   </p>
                   {isPaired && nextMilestone && nextMilestone.left > 0 && (
-                    <span className="text-xs font-medium text-[var(--text-2)] bg-[var(--surface-2)] px-2.5 py-0.5 rounded-full border border-[var(--divider)]">
+                    <span className="text-[12px] font-normal text-[var(--text-3)] tabular-nums">
                       До {nextMilestone.text}: {nextMilestone.left} дн.
                     </span>
                   )}
                 </div>
               </div>
 
-              {/* Secondary stats inline (Editorial typography) */}
-              <div className="flex items-center gap-4 text-xs text-[var(--text-2)] font-semibold pt-3 border-t border-[var(--divider)] flex-wrap relative z-10">
+              {/* Secondary stats inline */}
+              <div className="flex items-center gap-4 text-[13px] text-[var(--text-2)] font-normal pt-3 border-t border-[var(--divider)] flex-wrap tabular-nums">
                 <span className="flex items-center gap-1.5">
-                  <Compass className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  <span><strong className="text-[var(--text)] font-black">{testsCompleted}</strong> из {tests.length} исследований</span>
+                  <Compass className="w-4 h-4 stroke-[1.5] text-[var(--text-3)]" />
+                  <span><strong className="text-[var(--text)] font-medium">{testsCompleted}</strong> из {tests.length} тестов</span>
                 </span>
-                <span>•</span>
+                <span className="text-[var(--text-3)]">·</span>
                 <span className="flex items-center gap-1.5">
-                  <Heart className="w-3.5 h-3.5 text-rose-500" />
-                  <span><strong className="text-[var(--text)] font-black">{totalDates}</strong> свиданий</span>
+                  <Calendar className="w-4 h-4 stroke-[1.5] text-[var(--text-3)]" />
+                  <span><strong className="text-[var(--text)] font-medium">{totalDates}</strong> свиданий</span>
                 </span>
-                <span>•</span>
+                <span className="text-[var(--text-3)]">·</span>
                 <span className="flex items-center gap-1.5">
-                  <Camera className="w-3.5 h-3.5 text-amber-500" />
-                  <span><strong className="text-[var(--text)] font-black">{feedCount}</strong> воспоминаний</span>
+                  <Camera className="w-4 h-4 stroke-[1.5] text-[var(--text-3)]" />
+                  <span><strong className="text-[var(--text)] font-medium">{feedCount}</strong> воспоминаний</span>
                 </span>
               </div>
             </div>
@@ -504,43 +502,42 @@ export const UsView: React.FC = () => {
           <div className="space-y-4">
             
             {/* Week Progress Hero Banner */}
-            <div className="p-5 sm:p-6 rounded-3xl bg-[#FFF4DC] dark:bg-[#261C12] border border-amber-300/80 dark:border-amber-500/35 space-y-4 shadow-[var(--card-shadow)] relative overflow-hidden">
+            <div className="p-5 sm:p-6 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-4">
 
-              <div className="flex items-start justify-between gap-3 relative z-10">
+              <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500 text-white font-bold text-xs">
-                    <Flame className="w-3.5 h-3.5 text-amber-100" />
-                    <span>Испытания недели</span>
+                  <div className="text-[12px] text-[var(--text-3)] font-medium">
+                    Испытания недели
                   </div>
-                  <h2 className="text-lg sm:text-xl font-black text-[var(--text)] tracking-tight">
-                    Маленькие шаги к большой близости
+                  <h2 className="text-lg sm:text-xl font-semibold text-[var(--text)]">
+                    Маленькие шаги к близости
                   </h2>
-                  <p className="text-xs text-[var(--text-2)] leading-relaxed font-medium">
-                    За каждое выполненное задание начисляется +50 XP в копилку союза.
+                  <p className="text-[13px] text-[var(--text-2)] leading-relaxed font-normal">
+                    За каждое выполненное задание начисляется 50 XP в копилку пары
                   </p>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-2xl sm:text-3xl font-black gradient-text-gold">
+                  <span className="text-2xl sm:text-3xl font-semibold text-[var(--text)] tabular-nums">
                     +{myCompletedChallenges * 50}
                   </span>
-                  <span className="block text-[11px] font-bold text-[var(--text-3)]">
-                    XP заработано
+                  <span className="block text-[12px] font-normal text-[var(--text-3)]">
+                    XP за неделю
                   </span>
                 </div>
               </div>
 
               {/* Weekly completion bar */}
-              <div className="space-y-1.5 relative z-10 pt-1">
-                <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-2)]">
-                  <span>Прогресс недели: {myCompletedChallenges} из {challenges.length} готово</span>
-                  <span className="font-black text-[var(--accent)]">
+              <div className="space-y-1.5 pt-1">
+                <div className="flex items-center justify-between text-[12px] font-normal text-[var(--text-2)] tabular-nums">
+                  <span>Выполнено {myCompletedChallenges} из {challenges.length}</span>
+                  <span className="font-medium text-[var(--text)]">
                     {Math.round((myCompletedChallenges / (challenges.length || 1)) * 100)}%
                   </span>
                 </div>
-                <div className="w-full h-2.5 rounded-full bg-[var(--surface-solid)]/80 overflow-hidden border border-amber-300/60 dark:border-amber-500/30">
+                <div className="w-full h-1.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-orange-500 transition-all duration-500"
+                    className="h-full rounded-full bg-[var(--accent)] transition-all duration-300"
                     style={{ width: `${Math.min(100, Math.round((myCompletedChallenges / (challenges.length || 1)) * 100))}%` }}
                   />
                 </div>
@@ -566,37 +563,37 @@ export const UsView: React.FC = () => {
                       toggleChallenge(c.id);
                       triggerHaptic('success');
                     }}
-                    className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 active:scale-98 ${
+                    className={`p-4 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-3 active:scale-[0.99] ${
                       myDone
-                        ? 'bg-[#E3FCEF] dark:bg-emerald-950/35 border-emerald-400/70 dark:border-emerald-500/35 shadow-2xs'
-                        : 'bg-[var(--surface-solid)] border-[var(--card-border)] hover:border-[var(--accent)]/50 hover:shadow-xs'
+                        ? 'bg-[var(--surface-2)] border-[var(--divider)]'
+                        : 'bg-[var(--surface-solid)] border-[var(--divider)] hover:bg-[var(--surface-2)]/60'
                     }`}
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform ${
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                           myDone
-                            ? 'bg-emerald-600 text-white shadow-xs scale-105'
+                            ? 'bg-[#16A34A] dark:bg-[#4CC38A] text-white dark:text-[#161513]'
                             : 'bg-[var(--surface-2)] text-[var(--text-3)] border border-[var(--divider)]'
                         }`}
                       >
-                        <CheckCircle2 className="w-5 h-5" />
+                        <CheckCircle2 className="w-4 h-4 stroke-[1.75]" />
                       </div>
                       <div className="min-w-0">
                         <div
-                          className={`text-sm font-bold ${
+                          className={`text-[14px] font-medium ${
                             myDone
-                              ? 'line-through text-[var(--text-2)]'
+                              ? 'line-through text-[var(--text-3)]'
                               : 'text-[var(--text)]'
                           }`}
                         >
                           {c.title}
                         </div>
-                        <div className="text-xs text-[var(--text-3)] flex items-center gap-2 mt-0.5 flex-wrap">
+                        <div className="text-[12px] text-[var(--text-3)] flex items-center gap-2 mt-0.5 flex-wrap">
                           <span>{c.description || 'Совместное задание'}</span>
                           {partnerDone && (
-                            <span className="text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.2 rounded-full border border-emerald-500/20">
-                              ✓ {otherPartner.name || 'Партнёр'} выполнил(а)
+                            <span className="text-[#16A34A] dark:text-[#4CC38A] font-medium">
+                              · {otherPartner.name || 'Партнёр'} выполнил(а)
                             </span>
                           )}
                         </div>
@@ -604,13 +601,13 @@ export const UsView: React.FC = () => {
                     </div>
 
                     <span
-                      className={`text-xs font-black px-3 py-1 rounded-full shrink-0 shadow-2xs ${
+                      className={`text-[12px] font-medium tabular-nums shrink-0 ${
                         myDone
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-[#FFF4DC] dark:bg-amber-950/45 text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-amber-500/35'
+                          ? 'text-[#16A34A] dark:text-[#4CC38A]'
+                          : 'text-[var(--text-3)]'
                       }`}
                     >
-                      {myDone ? 'Готово (+50 XP) 🎉' : '+50 XP ⭐'}
+                      {myDone ? 'Готово' : '+50 XP'}
                     </span>
                   </div>
                 );

@@ -6,12 +6,13 @@
   --sab: env(safe-area-inset-bottom, 0px);
   --sal: env(safe-area-inset-left, 0px);
   --sar: env(safe-area-inset-right, 0px);
-  --radius-hero: 32px;
-  --radius-3xl: 28px;
-  --radius-xl: 24px;
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --radius-sm: 10px;
+  --radius-hero: 16px;
+  --radius-3xl: 16px;
+  --radius-xl: 14px;
+  --radius-lg: 12px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
   --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-system: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-golos: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -40,88 +41,89 @@
   --font-main: var(--font-manrope);
 }
 
-/* Vibrant Saturated Warm Palette — bright, juicy, high-contrast, crisp */
+/* Unslop Warm Paper & Ink Palette (unslop by @heydamir, CC BY 4.0) */
+/* Quiet warm neutral chrome + one deliberate crimson-coral accent */
 :root, [data-theme="aurora"] {
-  --bg: #FFF5F2;
-  --bg-subtle: #FFE8E2;
-  --surface: rgba(255, 255, 255, 0.96);
-  --surface-solid: #FFFFFF;
-  --surface-2: #FFF0EC;
-  --surface-hover: #FFE3DC;
-  --surface-3: #FFD5CA;
-  --surface-blush: #FFDCE6;
-  --surface-blush-border: rgba(244, 38, 86, 0.34);
-  --text: #16141C;
-  --text-2: #4A4458;
-  --text-secondary: #4A4458;
-  --text-3: #7A728A;
-  --divider: rgba(244, 38, 86, 0.12);
-  --divider-subtle: rgba(244, 38, 86, 0.06);
-  --accent: #F42656;
-  --accent-rgb: 244, 38, 86;
-  --accent-hover: #DC1645;
-  --accent-dark: #B80D36;
-  --accent-light: rgba(244, 38, 86, 0.15);
-  --accent-blush: #FFDCE6;
-  --accent-glow: rgba(244, 38, 86, 0.36);
-  --accent-gradient: #F42656;
-  --accent-gradient-warm: #FF5733;
-  --accent-gradient-purple: #7C3AED;
-  --accent-gradient-gold: #F59E0B;
-  --accent-2: #FF6238;
-  --accent-3: #00C875;
+  --bg: #F7F4EE;
+  --bg-subtle: #EFE9DF;
+  --surface: #FDFBF7;
+  --surface-solid: #FDFBF7;
+  --surface-2: #EFE9DF;
+  --surface-hover: #E8E0D4;
+  --surface-3: #E0D7C9;
+  --surface-blush: #F7EAE9;
+  --surface-blush-border: rgba(217, 56, 72, 0.22);
+  --text: #1F1B16;
+  --text-2: #5E554A;
+  --text-secondary: #5E554A;
+  --text-3: #7B7266;
+  --divider: rgba(31, 27, 22, 0.08);
+  --divider-subtle: rgba(31, 27, 22, 0.05);
+  --accent: #D93848;
+  --accent-rgb: 217, 56, 72;
+  --accent-hover: #C22D3C;
+  --accent-dark: #A62331;
+  --accent-light: rgba(217, 56, 72, 0.09);
+  --accent-blush: #F7EAE9;
+  --accent-glow: rgba(31, 27, 22, 0.06);
+  --accent-gradient: #D93848;
+  --accent-gradient-warm: #D93848;
+  --accent-gradient-purple: #1F1B16;
+  --accent-gradient-gold: #1F1B16;
+  --accent-2: #5E554A;
+  --accent-3: #16A34A;
   --accent-blue: #2563EB;
-  --accent-orange: #FF5E00;
-  --tabbar-bg: rgba(255, 250, 249, 0.94);
-  --header-bg: rgba(255, 245, 242, 0.92);
-  --card-shadow: 0 2px 6px rgba(244, 38, 86, 0.07), 0 12px 28px -6px rgba(244, 38, 86, 0.12);
-  --card-shadow-hover: 0 4px 12px rgba(244, 38, 86, 0.12), 0 16px 34px -6px rgba(244, 38, 86, 0.18);
-  --card-border: rgba(244, 38, 86, 0.14);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.30);
-  --mesh-opacity: 0.72;
+  --accent-orange: #C2410C;
+  --tabbar-bg: #FDFBF7;
+  --header-bg: #F7F4EE;
+  --card-shadow: 0 1px 2px rgba(31, 27, 22, 0.05);
+  --card-shadow-hover: 0 4px 12px rgba(31, 27, 22, 0.07);
+  --card-border: rgba(31, 27, 22, 0.08);
+  --card-highlight: none;
+  --btn-highlight: none;
+  --mesh-opacity: 0;
 }
 
-/* Vibrant Deep Plum-Obsidian Dark Theme — rich contrast, luminous jewel accents */
+/* Unslop Warm Dark Palette (unslop by @heydamir, CC BY 4.0) */
 [data-theme="night"], .dark {
-  --bg: #0D0A14;
-  --bg-subtle: #151020;
-  --surface: rgba(25, 20, 36, 0.95);
-  --surface-solid: #191424;
-  --surface-2: #241D33;
-  --surface-hover: #2E2542;
-  --surface-3: #382E50;
-  --surface-blush: rgba(255, 51, 102, 0.24);
-  --surface-blush-border: rgba(255, 51, 102, 0.45);
-  --text: #FAF8FF;
-  --text-2: #B8B0C9;
-  --text-secondary: #B8B0C9;
-  --text-3: #847B99;
-  --divider: rgba(255, 110, 148, 0.14);
-  --divider-subtle: rgba(255, 110, 148, 0.07);
-  --accent: #FF3366;
-  --accent-rgb: 255, 51, 102;
-  --accent-hover: #FF527D;
-  --accent-dark: #E61E50;
-  --accent-light: rgba(255, 51, 102, 0.22);
-  --accent-blush: rgba(255, 51, 102, 0.24);
-  --accent-glow: rgba(255, 51, 102, 0.44);
-  --accent-gradient: #FF3366;
-  --accent-gradient-warm: #FF6B42;
-  --accent-gradient-purple: #9333EA;
-  --accent-gradient-gold: #FBBF24;
-  --accent-2: #FF7043;
-  --accent-3: #00E589;
+  --bg: #161513;
+  --bg-subtle: #12110F;
+  --surface: #1C1A18;
+  --surface-solid: #1C1A18;
+  --surface-2: #262421;
+  --surface-hover: #2E2B27;
+  --surface-3: #36322D;
+  --surface-blush: #2A1D1D;
+  --surface-blush-border: rgba(235, 77, 94, 0.28);
+  --text: #EFE9DE;
+  --text-2: #AAA398;
+  --text-secondary: #AAA398;
+  --text-3: #8A847A;
+  --divider: rgba(239, 233, 222, 0.08);
+  --divider-subtle: rgba(239, 233, 222, 0.05);
+  --accent: #EB4D5E;
+  --accent-rgb: 235, 77, 94;
+  --accent-hover: #F26372;
+  --accent-dark: #D93848;
+  --accent-light: rgba(235, 77, 94, 0.14);
+  --accent-blush: #2A1D1D;
+  --accent-glow: rgba(0, 0, 0, 0.25);
+  --accent-gradient: #EB4D5E;
+  --accent-gradient-warm: #EB4D5E;
+  --accent-gradient-purple: #EFE9DE;
+  --accent-gradient-gold: #EFE9DE;
+  --accent-2: #AAA398;
+  --accent-3: #4CC38A;
   --accent-blue: #60A5FA;
-  --accent-orange: #FF8533;
-  --tabbar-bg: rgba(20, 15, 30, 0.94);
-  --header-bg: rgba(13, 10, 20, 0.92);
-  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 12px 28px -6px rgba(255, 51, 102, 0.16);
-  --card-shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.55), 0 18px 36px -6px rgba(255, 51, 102, 0.24);
-  --card-border: rgba(255, 110, 148, 0.18);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  --mesh-opacity: 0.65;
+  --accent-orange: #FB923C;
+  --tabbar-bg: #12110F;
+  --header-bg: #161513;
+  --card-shadow: none;
+  --card-shadow-hover: none;
+  --card-border: rgba(239, 233, 222, 0.08);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --mesh-opacity: 0;
 }
 
 html, body {
@@ -175,21 +177,21 @@ html, body, #root, button, input, textarea, select, h1, h2, h3, h4, h5, h6, p, s
   font-family: var(--font-main);
 }
 
-/* Instagram & Apple Typography Hierarchy Rules (+1 step weight for headers, 600 for actionable labels) */
+/* Unslop Typography Hierarchy: weights 400 to 600, size creates hierarchy (never 800/900 shouting) */
 .font-black {
-  font-weight: 800 !important;
+  font-weight: 600 !important;
 }
 
 .font-extrabold {
-  font-weight: 750 !important;
+  font-weight: 600 !important;
 }
 
 .font-bold {
-  font-weight: 700 !important;
+  font-weight: 600 !important;
 }
 
 .font-semibold {
-  font-weight: 600 !important;
+  font-weight: 500 !important;
 }
 
 .font-medium {
@@ -200,27 +202,27 @@ html, body, #root, button, input, textarea, select, h1, h2, h3, h4, h5, h6, p, s
   font-weight: 400 !important;
 }
 
-/* Enhanced Header Hierarchy: Manrope geometric warmth for headings + crisp focus rings */
+/* Headings: calm editorial weight (500–600), zero negative tracking on small text */
 h1, h2, h3 {
   font-family: var(--font-manrope);
 }
 
 h1 {
-  font-weight: 800;
-  letter-spacing: -0.026em;
-  line-height: 1.24;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 h2 {
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 h3 {
-  font-weight: 700;
-  letter-spacing: -0.014em;
-  line-height: 1.32;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
 }
 
 button:focus-visible,
@@ -343,34 +345,29 @@ body.in-chat-view .bottom-nav {
   background: var(--text-2);
 }
 
-/* Apple Card & Surface utilities with high-end physical depth & frosted glass */
+/* Plain raised surfaces with 1px hairlines (no glassmorphism, no glows) */
 .app-card {
   background-color: var(--surface);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
   border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 150ms var(--ease-unslop), border-color 150ms var(--ease-unslop);
 }
 
 .app-card-interactive {
   background-color: var(--surface);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
   border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+  transition: background-color 150ms var(--ease-unslop), border-color 150ms var(--ease-unslop), transform 150ms var(--ease-unslop);
 }
 
 .app-card-interactive:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--card-shadow-hover);
+  background-color: var(--surface-2);
 }
 
 .app-card-interactive:active {
-  transform: scale(0.985) translateY(0);
+  transform: scale(0.98);
 }
 
 .app-surface-2 {
@@ -406,27 +403,24 @@ body.in-chat-view .bottom-nav {
   background-color: var(--surface-2);
 }
 
-/* Vibrant Flat Primary Button (UI/UX Pro Max — solid color, zero gradients) */
+/* Unslop Primary Button: solid accent, control radius, crisp press */
 .apple-btn-primary {
   background-color: var(--accent);
   color: #FFFFFF;
-  font-weight: 700;
+  font-weight: 500;
   border-radius: var(--radius-md);
-  padding: 12px 24px;
-  box-shadow: 0 4px 14px -2px var(--accent-glow);
+  padding: 10px 18px;
   border: none;
-  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s ease, box-shadow 0.15s ease;
+  box-shadow: var(--btn-highlight);
+  transition: background-color 150ms var(--ease-unslop), transform 150ms var(--ease-unslop);
 }
 
 .apple-btn-primary:hover {
   background-color: var(--accent-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px -2px var(--accent-glow);
 }
 
 .apple-btn-primary:active {
-  transform: scale(0.965);
-  box-shadow: 0 2px 8px var(--accent-glow);
+  transform: scale(0.98);
 }
 
 .apple-btn-secondary {
@@ -515,36 +509,35 @@ body.in-chat-view .bottom-nav {
 }
 
 .hug-btn-primary {
-  background: var(--accent-gradient);
+  background-color: var(--accent);
   color: #FFFFFF;
-  border-radius: 9999px;
-  box-shadow: 0 4px 16px -2px var(--accent-glow), 0 2px 4px rgba(22, 22, 26, 0.08), var(--btn-highlight);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  border-radius: var(--radius-md);
+  box-shadow: var(--btn-highlight);
+  border: none;
+  transition: background-color 150ms var(--ease-unslop), transform 150ms var(--ease-unslop);
 }
 
 .hug-btn-primary:hover {
-  filter: brightness(1.04);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 22px -2px var(--accent-glow), 0 3px 6px rgba(22, 22, 26, 0.10), var(--btn-highlight);
+  background-color: var(--accent-hover);
 }
 
 .hug-btn-primary:active {
   transform: scale(0.98);
-  filter: brightness(0.96);
-  box-shadow: 0 2px 6px rgba(22, 22, 26, 0.10);
 }
 
 .gradient-text-love {
-  color: var(--accent);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 .gradient-text-gold {
-  color: #EA580C;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 .gradient-text-purple {
-  color: #7C3AED;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 .glow-accent {

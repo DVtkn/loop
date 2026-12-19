@@ -15,9 +15,9 @@ export const AmbientBackground: React.FC = () => {
       aria-hidden="true"
     >
       <div
-        className="absolute inset-0 transition-colors duration-300"
+        className="absolute inset-0 transition-colors duration-200"
         style={{
-          backgroundColor: isDark ? '#0D0A14' : '#FFF5F2',
+          backgroundColor: isDark ? '#161513' : '#F7F4EE',
         }}
       />
     </div>

@@ -49,8 +49,8 @@ const DATE_COLLECTIONS = [
     title: 'Гастро-романтика',
     subtitle: 'Уютный столик при свечах, дегустации и неспешный ужин',
     emoji: '🍷',
-    bgGradient: 'bg-[#FFE8EE] dark:bg-[#241320]',
-    border: 'border-rose-300/80 dark:border-rose-500/35',
+    bgGradient: 'bg-[var(--surface-solid)] hover:bg-[var(--surface-2)]/60',
+    border: 'border-[var(--divider)]',
     presetText: 'Приглашаю тебя на романтический ужин при свечах в красивом ресторане',
   },
   {
@@ -58,8 +58,8 @@ const DATE_COLLECTIONS = [
     title: 'Огни ночного города',
     subtitle: 'Крыша на закате, тихие улочки и прогулка под фонарями',
     emoji: '🏙',
-    bgGradient: 'bg-[#FFF4DC] dark:bg-[#261C12]',
-    border: 'border-amber-300/85 dark:border-amber-500/35',
+    bgGradient: 'bg-[var(--surface-solid)] hover:bg-[var(--surface-2)]/60',
+    border: 'border-[var(--divider)]',
     presetText: 'Хочу встретить с тобой закат на панорамной крыше или погулять по ночному городу',
   },
   {
@@ -67,8 +67,8 @@ const DATE_COLLECTIONS = [
     title: 'Домашний уют',
     subtitle: 'Кино под теплым пледом, кулинарный батл или вечер СПА',
     emoji: '🛋',
-    bgGradient: 'bg-[#F2EBFF] dark:bg-[#1E1630]',
-    border: 'border-violet-300/80 dark:border-violet-500/35',
+    bgGradient: 'bg-[var(--surface-solid)] hover:bg-[var(--surface-2)]/60',
+    border: 'border-[var(--divider)]',
     presetText: 'Предлагаю устроить уютный вечер дома: приготовим что-то вкусное и посмотрим кино под пледом',
   },
   {
@@ -76,8 +76,8 @@ const DATE_COLLECTIONS = [
     title: 'Новый опыт',
     subtitle: 'Гончарный круг, мастер-класс или спонтанный квест для двоих',
     emoji: '🎨',
-    bgGradient: 'bg-[#E3FCEF] dark:bg-[#112620]',
-    border: 'border-emerald-300/80 dark:border-emerald-500/35',
+    bgGradient: 'bg-[var(--surface-solid)] hover:bg-[var(--surface-2)]/60',
+    border: 'border-[var(--divider)]',
     presetText: 'Давай сходим на необычный творческий мастер-класс и создадим что-то вместе!',
   },
 ];
@@ -446,17 +446,17 @@ export const DatesView: React.FC = () => {
           <div className="space-y-4">
             {/* 1. HERO CARD: Любовный билет или Запланировать свидание */}
             {activeInvite ? (
-              <article className="p-4 sm:p-5 rounded-[26px] bg-[var(--surface-solid)] border border-[var(--card-border)] shadow-md relative overflow-hidden space-y-3">
-                <div className="flex items-center justify-between gap-2 border-b border-dashed border-[var(--divider)] pb-3">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-8 h-8 rounded-xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center shrink-0">
-                      <Calendar className="w-4 h-4" aria-hidden="true" />
+              <article className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-3">
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--divider)] pb-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-8 h-8 rounded-lg bg-[var(--surface-2)] text-[var(--text-2)] flex items-center justify-center shrink-0">
+                      <Calendar className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <span className="text-[10px] uppercase tracking-wider font-semibold text-[var(--text-3)] block truncate">
+                      <span className="text-[12px] font-normal text-[var(--text-3)] block truncate">
                         Приглашение на свидание
                       </span>
-                      <p className="text-xs font-bold text-[var(--text)] truncate">
+                      <p className="text-[13px] font-medium text-[var(--text)] truncate">
                         {activeInvite.senderId === currentPartnerId
                           ? `Для ${otherPartner.name}`
                           : `От ${otherPartner.name}`}
@@ -464,21 +464,21 @@ export const DatesView: React.FC = () => {
                     </div>
                   </div>
                   <span
-                    className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full border shadow-2xs shrink-0 ${
+                    className={`text-[12px] font-medium shrink-0 ${
                       activeInvite.status === 'CONFIRMED'
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
-                        : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'
+                        ? 'text-[#16A34A] dark:text-[#4CC38A]'
+                        : 'text-[var(--text-3)]'
                     }`}
                   >
-                    {activeInvite.status === 'CONFIRMED' ? '🥂 Подтверждено' : '⏳ Ожидает ответа'}
+                    {activeInvite.status === 'CONFIRMED' ? 'Подтверждено' : 'Ожидает ответа'}
                   </span>
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-base font-extrabold text-[var(--text)] tracking-tight">
-                    {activeInvite.chosenLocation || 'Особенный романтический вечер'}
+                  <h3 className="text-base font-semibold text-[var(--text)]">
+                    {activeInvite.chosenLocation || 'Особенный вечер вдвоём'}
                   </h3>
-                  <p className="text-xs text-[var(--text-2)] italic line-clamp-2">
+                  <p className="text-[13px] text-[var(--text-2)] line-clamp-2">
                     «{activeInvite.invitationNote}»
                   </p>
                   {(activeInvite.chosenDate || activeInvite.chosenTime) && (
@@ -529,17 +529,16 @@ export const DatesView: React.FC = () => {
                 </div>
               </article>
             ) : (
-              <article className="p-4 sm:p-5 rounded-[26px] bg-[#FFE8EE] dark:bg-[#231422] border border-[var(--surface-blush-border)] shadow-xs relative overflow-hidden">
-                <div className="relative z-10 space-y-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--surface-solid)] text-[var(--accent)] text-[11px] font-bold border border-[var(--accent)]/20 shadow-2xs">
-                    <Sparkles className="w-3 h-3" />
-                    <span>Время для двоих</span>
+              <article className="p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)]">
+                <div className="space-y-2">
+                  <div className="text-[12px] font-medium text-[var(--text-3)]">
+                    Время для двоих
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-[var(--text)] tracking-tight">
+                  <h3 className="text-lg font-semibold text-[var(--text)]">
                     Запланируйте вечер вдвоём
                   </h3>
-                  <p className="text-xs text-[var(--text-2)] leading-relaxed max-w-md">
-                    Отправьте приглашение с местом и временем — оно появится в общих планах.
+                  <p className="text-[13px] text-[var(--text-2)] leading-relaxed max-w-md">
+                    Отправьте приглашение с местом и временем — оно появится в общих планах
                   </p>
                   <div className="pt-1.5">
                     <button

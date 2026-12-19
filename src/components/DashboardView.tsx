@@ -388,31 +388,31 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
 
         {/* Мягкий баннер включения системных push-уведомлений для пары */}
         {isPaired && showPushBanner && (
-          <div className="flex items-center justify-between p-3.5 bg-[#FFE8EE] dark:bg-rose-950/35 rounded-2xl border border-rose-300/70 dark:border-rose-800/50 shadow-xs transition-all">
+          <div className="flex items-center justify-between p-3.5 bg-[var(--surface-solid)] rounded-2xl border border-[var(--divider)] transition-colors">
             <div className="flex items-center gap-3 min-w-0 pr-2">
-              <div className="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
-                <Bell className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-[10px] bg-[var(--surface-2)] text-[var(--text-2)] flex items-center justify-center shrink-0">
+                <Bell className="w-4 h-4 stroke-[1.5]" />
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-semibold text-stone-900 dark:text-stone-100 truncate">Включите уведомления</div>
-                <div className="text-[11px] text-stone-500 dark:text-stone-400 line-clamp-1">Узнавайте, когда партнёр обнимает вас или пишет</div>
+                <div className="text-[13px] font-medium text-[var(--text)] truncate">Уведомления пары</div>
+                <div className="text-[12px] text-[var(--text-3)] line-clamp-1">Сообщения, касания и ответы на вопрос дня</div>
               </div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={handleEnablePushBanner}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-500 text-white shadow-xs hover:bg-rose-600 active:scale-95 transition-all cursor-pointer"
+                className="px-3 py-1.5 text-[12px] font-medium rounded-lg bg-[var(--text)] text-[var(--surface-solid)] hover:opacity-90 active:scale-[0.98] transition-opacity cursor-pointer"
               >
                 Включить
               </button>
               <button
                 type="button"
                 onClick={handleDismissPushBanner}
-                className="p-1.5 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 cursor-pointer"
+                className="p-1.5 text-[var(--text-3)] hover:text-[var(--text)] cursor-pointer"
                 aria-label="Закрыть"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 stroke-[1.5]" />
               </button>
             </div>
           </div>

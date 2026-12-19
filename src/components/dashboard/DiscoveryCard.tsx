@@ -21,8 +21,8 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Книга заботы пары',
     description: 'Сохраните любимые цветы, маленькие хотелки и вишлист — партнёр всегда будет знать, чем вас порадовать.',
     cta: 'Открыть Книгу заботы',
-    iconBg: 'bg-[#F42656] text-white',
-    accentText: 'text-rose-600 dark:text-rose-400',
+    iconBg: 'bg-[var(--surface-2)] text-[var(--text-2)]',
+    accentText: 'text-[var(--text)]',
     icon: Flower2,
     action: 'care',
   },
@@ -32,8 +32,8 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Рулетка честного быта',
     description: 'Не можете решить, кто моет посуду или готовит ужин? Крутите рулетку и решайте быт весело.',
     cta: 'Крутить рулетку',
-    iconBg: 'bg-orange-500 text-white',
-    accentText: 'text-amber-600 dark:text-amber-400',
+    iconBg: 'bg-[var(--surface-2)] text-[var(--text-2)]',
+    accentText: 'text-[var(--text)]',
     icon: Dices,
     action: 'roulette',
   },
@@ -43,8 +43,8 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Капсулы времени',
     description: 'Напишите письмо или обещание друг другу, которое откроется только в важную дату.',
     cta: 'Создать капсулу',
-    iconBg: 'bg-violet-600 text-white',
-    accentText: 'text-violet-600 dark:text-violet-400',
+    iconBg: 'bg-[var(--surface-2)] text-[var(--text-2)]',
+    accentText: 'text-[var(--text)]',
     icon: Clock,
     action: 'capsules',
   },
@@ -54,8 +54,8 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Deep Talk карточки',
     description: 'Глубокие вопросы для сближения без телефонов — с подсказкой, как лучше обсудить и отправить в чат.',
     cta: 'Вытянуть карточку',
-    iconBg: 'bg-fuchsia-600 text-white',
-    accentText: 'text-purple-600 dark:text-purple-400',
+    iconBg: 'bg-[var(--surface-2)] text-[var(--text-2)]',
+    accentText: 'text-[var(--text)]',
     icon: MessageCircleHeart,
     action: 'deeptalk',
   },
@@ -65,8 +65,8 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Сова в общем чате',
     description: 'Переключите чат в режим «Вместе» и нажмите «Позвать Сову» — ИИ бережно поможет договориться.',
     cta: 'Открыть чат пары',
-    iconBg: 'bg-emerald-600 text-white',
-    accentText: 'text-emerald-600 dark:text-emerald-400',
+    iconBg: 'bg-[var(--surface-2)] text-[var(--text-2)]',
+    accentText: 'text-[var(--text)]',
     icon: Bot,
     action: 'owl_together',
   },
@@ -76,8 +76,8 @@ const DISCOVERY_FEATURES: DiscoveryFeature[] = [
     title: 'Поиск общего времени',
     description: 'Добавьте дела на день — Loop сам найдёт свободные окна, когда вы оба можете провести вечер вместе.',
     cta: 'Открыть расписание',
-    iconBg: 'bg-blue-600 text-white',
-    accentText: 'text-blue-600 dark:text-blue-400',
+    iconBg: 'bg-[var(--surface-2)] text-[var(--text-2)]',
+    accentText: 'text-[var(--text)]',
     icon: Calendar,
     action: 'schedule',
   },
@@ -105,14 +105,13 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ onAction }) => {
         triggerHaptic('selection');
         onAction(feature.action);
       }}
-      className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] hover:border-[var(--accent)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-2)]/40 flex flex-col justify-between gap-3.5 transition-colors cursor-pointer group select-none"
     >
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--divider)] text-[11px] font-semibold text-[var(--text-2)]">
-            <Sparkles className="w-3 h-3 text-[var(--accent)]" />
-            <span>Попробуйте · {feature.badge}</span>
-          </div>
+          <span className="text-[12px] font-medium text-[var(--text-3)]">
+            {feature.badge}
+          </span>
 
           <button
             type="button"

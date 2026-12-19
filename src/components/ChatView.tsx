@@ -252,42 +252,42 @@ export const ChatView: React.FC = () => {
                 type="button"
                 disabled={!isPaired || isAITyping}
                 onClick={() => sendPartnerMessage('Сова, помоги нам разобраться с этим.', false)}
-                className="px-3.5 py-1.5 whitespace-nowrap rounded-full bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm shadow-violet-500/25 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer active:scale-95"
+                className="px-3 py-1.5 whitespace-nowrap rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text)] border border-[var(--divider)] text-[12px] font-medium flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
                 title={isPaired ? 'Позвать Сову в чат' : 'Подключите партнёра для совместного чата'}
               >
-                <Bot className="w-3.5 h-3.5" />
-                <span>{isAITyping ? 'Сова думает...' : 'Позвать Сову'}</span>
+                <Bot className="w-3.5 h-3.5 stroke-[1.5] text-[var(--text-2)]" />
+                <span>{isAITyping ? 'Сова думает' : 'Позвать Сову'}</span>
               </button>
             )}
           </div>
         </div>
 
-        {/* Mode Segment Switcher */}
-        <div className="grid grid-cols-2 gap-1.5 mt-2 p-1 bg-[var(--surface-2)] rounded-2xl border border-[var(--divider)] shadow-2xs">
+        {/* Mode Segment Switcher (Quiet neutral chrome, single crisp selection) */}
+        <div className="grid grid-cols-2 gap-1 mt-2 p-1 bg-[var(--surface-2)] rounded-xl border border-[var(--divider)]">
           <button
             type="button"
             id="chat-mode-solo"
             onClick={() => setOwlMode('solo')}
-            className={`py-2 px-2.5 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`py-1.5 px-2.5 rounded-lg text-[13px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               owlMode === 'solo'
-                ? 'bg-violet-600 text-white shadow-sm shadow-violet-500/25 font-bold'
-                : 'text-[var(--text-2)] hover:text-[var(--text)] font-semibold'
+                ? 'bg-[var(--surface-solid)] text-[var(--text)] font-medium border border-[var(--divider)]'
+                : 'text-[var(--text-2)] hover:text-[var(--text)] font-normal border border-transparent'
             }`}
           >
-            <Bot className="w-4 h-4 shrink-0" />
-            <span>Сова (ИИ)</span>
+            <Bot className={`w-4 h-4 stroke-[1.5] shrink-0 ${owlMode === 'solo' ? 'text-[var(--accent)]' : 'text-[var(--text-3)]'}`} />
+            <span>Сова</span>
           </button>
           <button
             type="button"
             id="chat-mode-together"
             onClick={() => setOwlMode('together')}
-            className={`py-2 px-2.5 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`py-1.5 px-2.5 rounded-lg text-[13px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               owlMode === 'together'
-                ? 'bg-[var(--accent)] text-white shadow-sm shadow-[var(--accent-glow)] font-bold'
-                : 'text-[var(--text-2)] hover:text-[var(--text)] font-semibold'
+                ? 'bg-[var(--surface-solid)] text-[var(--text)] font-medium border border-[var(--divider)]'
+                : 'text-[var(--text-2)] hover:text-[var(--text)] font-normal border border-transparent'
             }`}
           >
-            <Users className="w-4 h-4 shrink-0" />
+            <Users className={`w-4 h-4 stroke-[1.5] shrink-0 ${owlMode === 'together' ? 'text-[var(--accent)]' : 'text-[var(--text-3)]'}`} />
             <span className="truncate">Чат с {otherPartner.name}</span>
           </button>
         </div>

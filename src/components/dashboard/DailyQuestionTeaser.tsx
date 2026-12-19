@@ -80,33 +80,32 @@ export const DailyQuestionTeaser: React.FC<DailyQuestionTeaserProps> = ({
       <section
         id="block-daily-question"
         onClick={handleOpen}
-        className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--surface-blush-border)] hover:border-[var(--accent)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none"
+        className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-2)]/50 flex flex-col justify-between gap-3.5 transition-colors cursor-pointer group select-none"
       >
-        {/* Card Header Badge */}
+        {/* Card Header Meta */}
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] font-semibold text-xs">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Вопрос дня</span>
-          </div>
+          <span className="text-[12px] font-medium text-[var(--text-3)]">
+            Вопрос дня
+          </span>
 
           {bothAnswered ? (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/12 px-2.5 py-1 rounded-full">
-              <Unlock className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#16A34A] dark:text-[#4CC38A]">
+              <Unlock className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
               <span>Оба ответили</span>
             </span>
           ) : hasMyAnswer ? (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/12 px-2.5 py-1 rounded-full">
-              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--text-2)]">
+              <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
               <span>Вы ответили</span>
             </span>
           ) : hasPartnerAnswer ? (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-[var(--accent)] px-2.5 py-1 rounded-full">
-              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)]">
+              <Lock className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
               <span>{partnerName} ответил(а)</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 dark:text-amber-400 bg-amber-500/12 px-2.5 py-1 rounded-full">
-              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-[12px] font-normal text-[var(--text-3)]">
+              <Lock className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
               <span>Ответ скрыт</span>
             </span>
           )}

@@ -68,10 +68,10 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'love',
       icon: Heart,
-      iconStyle: 'bg-[#F42656] text-white',
-      cardBg: 'bg-[#FFE8EE] dark:bg-[#241320] border-rose-300/80 dark:border-rose-500/30',
-      labelColor: 'text-rose-600 dark:text-rose-300',
-      tipBg: 'bg-white/90 dark:bg-rose-950/40 border-rose-200/80 dark:border-rose-500/25',
+      iconStyle: 'bg-[var(--surface-solid)] text-[var(--text-2)] border border-[var(--divider)]',
+      cardBg: 'bg-[var(--surface-2)]/65 border-[var(--divider)]',
+      labelColor: 'text-[var(--text-3)]',
+      tipBg: 'bg-[var(--surface-solid)] border-[var(--divider)]',
       label: subjectPsych.topLoveLanguage && !subjectPsych.topLoveLanguage.includes('Ожидает')
         ? subjectPsych.topLoveLanguage
         : 'Язык любви',
@@ -87,10 +87,10 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'stress',
       icon: Shield,
-      iconStyle: 'bg-blue-600 text-white',
-      cardBg: 'bg-[#E6F4FF] dark:bg-[#121E2E] border-sky-300/80 dark:border-sky-500/30',
-      labelColor: 'text-sky-700 dark:text-sky-300',
-      tipBg: 'bg-white/90 dark:bg-sky-950/40 border-sky-200/80 dark:border-sky-500/25',
+      iconStyle: 'bg-[var(--surface-solid)] text-[var(--text-2)] border border-[var(--divider)]',
+      cardBg: 'bg-[var(--surface-2)]/65 border-[var(--divider)]',
+      labelColor: 'text-[var(--text-3)]',
+      tipBg: 'bg-[var(--surface-solid)] border-[var(--divider)]',
       label: subjectPsych.stressPattern && !subjectPsych.stressPattern.includes('Ожидает')
         ? subjectPsych.stressPattern
         : 'Поддержка в стрессе',
@@ -106,10 +106,10 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'conflict',
       icon: MessageCircle,
-      iconStyle: 'bg-violet-600 text-white',
-      cardBg: 'bg-[#F2EBFF] dark:bg-[#1E1630] border-violet-300/80 dark:border-violet-500/30',
-      labelColor: 'text-violet-700 dark:text-violet-300',
-      tipBg: 'bg-white/90 dark:bg-violet-950/40 border-violet-200/80 dark:border-violet-500/25',
+      iconStyle: 'bg-[var(--surface-solid)] text-[var(--text-2)] border border-[var(--divider)]',
+      cardBg: 'bg-[var(--surface-2)]/65 border-[var(--divider)]',
+      labelColor: 'text-[var(--text-3)]',
+      tipBg: 'bg-[var(--surface-solid)] border-[var(--divider)]',
       label: 'Мягкий старт',
       title: 'В моменты разногласий',
       body: isAboutPartner
@@ -123,10 +123,10 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
     {
       key: 'joy',
       icon: Smile,
-      iconStyle: 'bg-emerald-600 text-white',
-      cardBg: 'bg-[#E3FCEF] dark:bg-[#112620] border-emerald-300/80 dark:border-emerald-500/30',
-      labelColor: 'text-emerald-700 dark:text-emerald-300',
-      tipBg: 'bg-white/90 dark:bg-emerald-950/40 border-emerald-200/80 dark:border-emerald-500/25',
+      iconStyle: 'bg-[var(--surface-solid)] text-[var(--text-2)] border border-[var(--divider)]',
+      cardBg: 'bg-[var(--surface-2)]/65 border-[var(--divider)]',
+      labelColor: 'text-[var(--text-3)]',
+      tipBg: 'bg-[var(--surface-solid)] border-[var(--divider)]',
       label: 'Маленькие радости',
       title: isAboutPartner ? 'Чем порадовать без повода' : 'Что поднимает мне настроение',
       body: '',
@@ -173,11 +173,11 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
   };
 
   return (
-    <section className="p-5 sm:p-6 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] space-y-5">
+    <section className="p-5 sm:p-6 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-5">
       {/* Header and Toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
-          <span className="text-[11px] font-semibold text-[var(--text-3)] uppercase tracking-wider">
+          <span className="text-[12px] font-medium text-[var(--text-3)]">
             Памятка пары
           </span>
           <h3 className="text-lg sm:text-xl font-bold text-[var(--text)] tracking-tight">
@@ -195,17 +195,17 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
         </div>
 
         {/* Switcher: О партнёре vs Обо мне */}
-        <div className="bg-[var(--surface-2)] p-1 rounded-2xl flex items-center shrink-0 border border-[var(--divider)] self-start sm:self-auto">
+        <div className="bg-[var(--surface-2)] p-1 rounded-[10px] flex items-center shrink-0 border border-[var(--divider)] self-start sm:self-auto">
           <button
             type="button"
             onClick={() => {
               triggerHaptic('selection');
               setViewTarget('aboutPartner');
             }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-[12px] transition-colors cursor-pointer ${
               isAboutPartner
-                ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
-                : 'text-[var(--text-2)] hover:text-[var(--text)]'
+                ? 'bg-[var(--surface-solid)] text-[var(--text)] font-medium border border-[var(--divider)]'
+                : 'text-[var(--text-2)] hover:text-[var(--text)] font-normal border border-transparent'
             }`}
           >
             {isPaired ? `О ${partnerName}` : 'О партнёре'}
@@ -216,10 +216,10 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
               triggerHaptic('selection');
               setViewTarget('aboutMe');
             }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-[12px] transition-colors cursor-pointer ${
               !isAboutPartner
-                ? 'bg-[var(--surface-solid)] text-[var(--text)] shadow-xs'
-                : 'text-[var(--text-2)] hover:text-[var(--text)]'
+                ? 'bg-[var(--surface-solid)] text-[var(--text)] font-medium border border-[var(--divider)]'
+                : 'text-[var(--text-2)] hover:text-[var(--text)] font-normal border border-transparent'
             }`}
           >
             Обо мне

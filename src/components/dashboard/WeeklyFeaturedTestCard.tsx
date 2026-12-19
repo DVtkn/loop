@@ -70,18 +70,17 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
     <section
       id="block-weekly-featured-test"
       onClick={handleClick}
-      className="p-4 sm:p-5 rounded-3xl bg-[#F4EEFF] dark:bg-[#1E1630] border border-purple-300/80 dark:border-purple-500/35 hover:border-purple-500/80 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-2)]/40 flex flex-col gap-3.5 transition-colors cursor-pointer group select-none"
     >
-      {/* Header Badge */}
-      <div className="flex items-center justify-between z-10">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-600 text-white font-bold text-xs">
-          <HeartHandshake className="w-3.5 h-3.5" />
-          <span>Тест недели</span>
-        </div>
+      {/* Header Meta */}
+      <div className="flex items-center justify-between">
+        <span className="text-[12px] font-medium text-[var(--text-3)]">
+          Тест недели
+        </span>
 
-        <div className="flex items-center gap-1 text-xs text-[var(--text-3)] font-medium bg-[var(--surface-2)] px-2.5 py-0.5 rounded-full">
-          <Clock className="w-3 h-3 text-[var(--text-2)]" />
-          <span>~{estimatedMin} мин</span>
+        <div className="flex items-center gap-1 text-[12px] text-[var(--text-3)] font-normal tabular-nums">
+          <Clock className="w-3.5 h-3.5 stroke-[1.5]" />
+          <span>{estimatedMin} мин</span>
         </div>
       </div>
 
@@ -129,22 +128,22 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
           </div>
         </div>
 
-        {/* Motivational Status Text */}
-        <div className="text-[11px] text-[var(--text-2)] font-medium pt-0.5 flex items-center justify-between">
+        {/* Status Text */}
+        <div className="text-[12px] text-[var(--text-3)] font-normal pt-0.5 flex items-center justify-between gap-2">
           {bothDone ? (
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-              <span>🎉 Оба завершили! Результаты синхронизированы</span>
+            <span className="text-[#16A34A] dark:text-[#4CC38A] font-medium">
+              Оба завершили — разбор готов
             </span>
           ) : partnerDone && !myDone ? (
-            <span className="text-[var(--accent)] font-semibold flex items-center gap-1">
-              <span>🔥 {partnerName} уже ждёт ваш ответ (+100 XP)</span>
+            <span className="text-[var(--accent)] font-medium">
+              {partnerName} ждёт ваш ответ
             </span>
           ) : myDone && !partnerDone ? (
-            <span className="text-purple-600 dark:text-purple-400 font-medium">
-              Вы ответили! Ждём завершения от {partnerName}
+            <span className="text-[var(--text-2)]">
+              Вы ответили, ждём {partnerName}
             </span>
           ) : (
-            <span>Пройдите тест вместе, чтобы открыть карту близости</span>
+            <span>Откройте карту близости вдвоём</span>
           )}
 
           <button
@@ -153,27 +152,24 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
               e.stopPropagation();
               onOpenAllTests();
             }}
-            className="text-[var(--accent)] hover:underline font-bold text-[10px] shrink-0 cursor-pointer"
+            className="text-[var(--text-2)] hover:text-[var(--text)] font-medium text-[12px] shrink-0 cursor-pointer tabular-nums"
           >
-            Все тесты ({tests.length})
+            Все ({tests.length})
           </button>
         </div>
       </div>
 
       {/* Bottom CTA Button */}
-      <div className="pt-0.5 z-10">
-        <div className="w-full py-3 px-4 rounded-2xl bg-violet-600 group-hover:bg-violet-700 text-white font-bold text-xs sm:text-sm flex items-center justify-between shadow-sm shadow-violet-600/25 transition-all">
-          <span className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-200" />
-            <span>
-              {bothDone
-                ? 'Посмотреть радар совместимости'
-                : !myDone
-                ? 'Пройти тест прямо сейчас'
-                : `Напомнить ${partnerName}`}
-            </span>
+      <div className="pt-0.5">
+        <div className="w-full py-2.5 px-3.5 rounded-[10px] bg-[var(--surface-2)] group-hover:bg-[var(--surface-hover)] text-[var(--text)] font-medium text-[13px] flex items-center justify-between border border-[var(--divider)] transition-colors">
+          <span>
+            {bothDone
+              ? 'Открыть радар совместимости'
+              : !myDone
+              ? 'Пройти тест'
+              : `Напомнить ${partnerName}`}
           </span>
-          <ChevronRight className="w-4 h-4 text-white/90 group-hover:translate-x-0.5 transition-all" />
+          <ChevronRight className="w-4 h-4 stroke-[1.5] text-[var(--text-3)]" />
         </div>
       </div>
     </section>

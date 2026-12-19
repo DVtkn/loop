@@ -98,27 +98,27 @@ export const Navigation: React.FC<NavigationProps> = ({
     <>
       {/* DESKTOP SLEEK SIDEBAR */}
       {variant !== 'bottom' && (
-        <aside className="hidden md:flex flex-col w-64 bg-[var(--surface-solid)] text-[var(--text)] min-h-screen border-r border-[var(--divider)] shrink-0 sticky top-0 h-screen justify-between z-30 select-none transition-colors">
+        <aside className="hidden md:flex flex-col w-60 bg-[var(--bg-subtle)] text-[var(--text)] min-h-screen border-r border-[var(--divider)] shrink-0 sticky top-0 h-screen justify-between z-30 select-none transition-colors">
           
           {/* Brand Header */}
           <div>
-            <div className="px-5 py-4 border-b border-[var(--divider)] flex items-center justify-between gap-2">
-              <div className="flex items-center gap-3 min-w-0">
-                <LoopLogo size="md" />
+            <div className="px-4 h-16 border-b border-[var(--divider)] flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <LoopLogo size="sm" />
                 <div className="min-w-0">
-                  <div className="font-extrabold text-base tracking-tight text-[var(--text)] whitespace-nowrap">Loop</div>
-                  <p className="text-[11px] text-[var(--text-3)] font-medium truncate">Пространство пары</p>
+                  <div className="font-semibold text-[16px] leading-none text-[var(--text)] whitespace-nowrap">Loop</div>
+                  <p className="text-[12px] text-[var(--text-3)] mt-1 truncate">Пространство пары</p>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => setTheme(theme === 'night' ? 'aurora' : 'night')}
-                className="w-9 h-9 shrink-0 rounded-full bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] flex items-center justify-center transition-colors border border-[var(--divider)] active:scale-95 cursor-pointer"
+                className="w-8 h-8 shrink-0 rounded-lg bg-transparent hover:bg-[var(--surface-2)] text-[var(--text-3)] hover:text-[var(--text)] flex items-center justify-center transition-colors cursor-pointer"
                 title="Переключить тему"
                 aria-label="Переключить тему"
               >
-                {theme === 'night' ? <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" /> : <Moon className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />}
+                {theme === 'night' ? <Sun className="w-4 h-4 stroke-[1.5]" aria-hidden="true" /> : <Moon className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />}
               </button>
             </div>
 
@@ -133,36 +133,26 @@ export const Navigation: React.FC<NavigationProps> = ({
                   key={item.id}
                   id={`desktop-nav-${item.id}`}
                   onClick={() => handleTabClick(item.id)}
-                  className={`relative w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-2xl text-sm font-semibold transition-colors group cursor-pointer ${
+                  className={`relative w-full h-9 flex items-center justify-between px-2.5 rounded-lg text-[14px] transition-colors cursor-pointer ${
                     active
-                      ? 'text-[var(--accent)]'
-                      : 'text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]/70'
+                      ? 'bg-[var(--surface-solid)] text-[var(--text)] font-medium border border-[var(--divider)]'
+                      : 'text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] font-normal border border-transparent'
                   }`}
                 >
-                  {/* Sliding animated active indicator */}
-                  {active && (
-                    <motion.div
-                      layoutId="desktopActiveTabIndicator"
-                      className="absolute inset-0 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)]"
-                      transition={{ type: "spring", stiffness: 460, damping: 36 }}
-                    />
-                  )}
-
-                  <div className="relative z-10 flex items-center gap-3 min-w-0">
-                    <div
-                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all ${
-                        active
-                          ? 'bg-[var(--accent)] text-white shadow-sm shadow-[var(--accent-glow)]'
-                          : 'bg-[var(--surface-2)] text-[var(--text-2)] group-hover:text-[var(--accent)]'
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <span className="font-semibold whitespace-nowrap truncate">{item.label}</span>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-5 flex items-center justify-center shrink-0">
+                      <Icon
+                        className={`w-[17px] h-[17px] stroke-[1.5] ${
+                          active ? 'text-[var(--accent)]' : 'text-[var(--text-3)]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="whitespace-nowrap truncate">{item.label}</span>
                   </div>
 
                   {item.badge !== undefined && item.badge > 0 && (
-                    <span className="relative z-10 px-2 py-0.5 text-[11px] font-bold tabular-nums rounded-full bg-[var(--accent)] text-white shrink-0">
+                    <span className="text-[12px] font-medium tabular-nums text-[var(--text-3)] shrink-0">
                       {item.badge > 99 ? '99+' : item.badge}
                     </span>
                   )}
@@ -173,55 +163,55 @@ export const Navigation: React.FC<NavigationProps> = ({
         </div>
 
         {/* Sidebar Footer: Couple Stats */}
-        <div className="p-4 border-t border-[var(--divider)] space-y-2.5">
+        <div className="p-3 border-t border-[var(--divider)] space-y-2">
           {onOpenAchievements && (
             <button
               type="button"
               onClick={onOpenAchievements}
-              className="w-full min-h-[44px] p-2.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--divider)] flex items-center justify-between transition-all cursor-pointer group active:scale-98 shadow-2xs"
+              className="w-full h-9 px-2.5 rounded-lg hover:bg-[var(--surface-hover)] flex items-center justify-between transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-2 min-w-0">
-                <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
-                <span className="text-xs font-bold text-[var(--text)] whitespace-nowrap truncate">Награды и уровень</span>
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-5 flex items-center justify-center shrink-0">
+                  <Award className="w-[17px] h-[17px] stroke-[1.5] text-[var(--text-3)]" aria-hidden="true" />
+                </span>
+                <span className="text-[13px] font-normal text-[var(--text-2)] whitespace-nowrap truncate">Награды</span>
               </div>
-              <span className="text-xs font-semibold tabular-nums text-[var(--accent)] shrink-0">
+              <span className="text-[12px] font-medium tabular-nums text-[var(--text-3)] shrink-0">
                 {achievements?.filter(a => a.unlocked)?.length || 0}
               </span>
             </button>
           )}
 
-          <div className="p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--divider)] flex items-center justify-between shadow-2xs">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex -space-x-2 overflow-hidden shrink-0">
-                <div className="w-7 h-7 rounded-full bg-[var(--accent)] text-white font-semibold text-xs flex items-center justify-center ring-2 ring-[var(--surface)] shadow-2xs">
-                  {(partner1.name || '?').charAt(0).toUpperCase()}
-                </div>
-                <div className="w-7 h-7 rounded-full bg-[var(--accent-2)] text-white font-semibold text-xs flex items-center justify-center ring-2 ring-[var(--surface)] shadow-2xs">
-                  {(partner2.name || '?').charAt(0).toUpperCase()}
-                </div>
+          <div className="p-2.5 rounded-xl bg-[var(--surface-solid)] border border-[var(--divider)] flex items-center gap-2.5">
+            <div className="flex -space-x-1.5 overflow-hidden shrink-0">
+              <div className="w-7 h-7 rounded-full bg-[var(--text)] text-[var(--surface-solid)] font-medium text-xs flex items-center justify-center ring-2 ring-[var(--surface-solid)]">
+                {(partner1.name || '?').charAt(0).toUpperCase()}
               </div>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-[var(--text)] leading-tight truncate">
-                  {currentUser?.partnerLogin ? `${partner1.name} и ${partner2.name}` : (currentUser?.name || partner1.name)}
-                </p>
-                <p className="text-xs text-[var(--text-2)] tabular-nums truncate">
-                  {currentUser?.partnerLogin ? `${formattedTimeTogether} вместе` : 'Партнёр пока не подключён'}
-                </p>
+              <div className="w-7 h-7 rounded-full bg-[var(--surface-2)] text-[var(--text)] font-medium text-xs flex items-center justify-center ring-2 ring-[var(--surface-solid)] border border-[var(--divider)]">
+                {(partner2.name || '?').charAt(0).toUpperCase()}
               </div>
+            </div>
+            <div className="min-w-0">
+              <p className="text-[13px] font-medium text-[var(--text)] leading-tight truncate">
+                {currentUser?.partnerLogin ? `${partner1.name} и ${partner2.name}` : (currentUser?.name || partner1.name)}
+              </p>
+              <p className="text-[12px] text-[var(--text-3)] tabular-nums truncate mt-0.5">
+                {currentUser?.partnerLogin ? `${formattedTimeTogether} вместе` : 'Партнёр не подключён'}
+              </p>
             </div>
           </div>
         </div>
       </aside>
       )}
 
-      {/* MOBILE BOTTOM TAB BAR (Native iOS Tabbar Style - 5 permanent tabs) */}
+      {/* MOBILE BOTTOM TAB BAR (Quiet chrome, hairline top border, single accent) */}
       {variant !== 'sidebar' && (
       <nav 
         aria-label="Основная навигация"
-        className="bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 select-none bg-[var(--surface-solid)]/92 dark:bg-[var(--surface-solid)]/95 backdrop-blur-2xl border-t border-[var(--divider)] shadow-[0_-4px_20px_rgba(0,0,0,0.04)] pb-[max(0.45rem,env(safe-area-inset-bottom,0px))]"
+        className="bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 select-none bg-[var(--tabbar-bg)] border-t border-[var(--divider)] pb-[max(0.45rem,env(safe-area-inset-bottom,0px))]"
       >
         <div className="max-w-md mx-auto px-2">
-          <div className="grid grid-cols-5 h-[54px] items-center">
+          <div className="grid grid-cols-5 h-[56px] items-center">
             {navItems.map((item) => {
               const active = isTabActive(item.id);
               const Icon = item.icon;
@@ -232,27 +222,19 @@ export const Navigation: React.FC<NavigationProps> = ({
                   id={`mobile-tab-${item.id}`}
                   onClick={() => handleTabClick(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative flex flex-col items-center justify-center min-h-[44px] h-full py-1 transition-all active:scale-95 cursor-pointer ${
-                    active ? 'text-[var(--accent)] font-bold' : 'text-[var(--text-3)] hover:text-[var(--text-2)]'
+                  className={`relative flex flex-col items-center justify-center min-h-[44px] h-full py-1 transition-colors active:scale-[0.97] cursor-pointer ${
+                    active ? 'text-[var(--accent)]' : 'text-[var(--text-3)] hover:text-[var(--text-2)]'
                   }`}
                 >
-                  {/* Radiant active background */}
-                  {active && (
-                    <motion.div
-                      layoutId="mobileActiveTab"
-                      className="absolute inset-x-1 inset-y-1 rounded-2xl bg-[var(--surface-blush)] border border-[var(--surface-blush-border)] shadow-xs -z-10"
-                      transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                    />
-                  )}
                   <div className="relative">
-                    <Icon className={`w-5 h-5 transition-transform ${active ? 'stroke-[2.4] scale-105' : 'stroke-[1.8]'}`} />
+                    <Icon className={`w-[19px] h-[19px] ${active ? 'stroke-[2]' : 'stroke-[1.5]'}`} />
                     {item.badge !== undefined && item.badge > 0 && (
-                      <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[var(--accent)] text-white text-[9px] font-bold tabular-nums flex items-center justify-center shadow-xs leading-none">
+                      <span className="absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[var(--accent)] text-white text-[10px] font-medium tabular-nums flex items-center justify-center leading-none">
                         {item.badge > 99 ? '99+' : item.badge}
                       </span>
                     )}
                   </div>
-                  <span className={`text-[10.5px] mt-0.5 tracking-tight leading-none whitespace-nowrap ${active ? 'font-bold text-[var(--accent)]' : 'font-medium text-[var(--text-3)]'}`}>
+                  <span className={`text-[11px] mt-1 leading-none whitespace-nowrap ${active ? 'font-medium text-[var(--accent)]' : 'font-normal text-[var(--text-3)]'}`}>
                     {item.label}
                   </span>
                 </button>

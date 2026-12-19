@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { validateBody } from "../../shared/middleware/validation.ts";
 import { requireAuth, AuthenticatedRequest } from "../../shared/middleware/auth.middleware.ts";
+import { isUserAuthorizedForCouple } from "../../shared/middleware/requirePairOwnership.ts";
 import { touchEventSchema } from "../../shared/validators/touch.validator.ts";
 import {
   sendQuickTouch,
@@ -10,6 +11,8 @@ import {
   handleHeartbeat,
   getEventsPoll,
 } from "./realtime.service.ts";
+import { findUserByLogin } from "../../services/storageService.ts";
+import { getVapidPublicKey, savePushSubscription, sendPushToUser } from "../../services/pushService.ts";
 import { logger } from "../../shared/utils/logger.ts";
 
 export const realtimeRouter = Router();
@@ -36,9 +39,18 @@ realtimeRouter.get("/events-poll", requireAuth, async (req: AuthenticatedRequest
     if (!login) {
       return res.status(400).json({ error: "Не указан логин" });
     }
+    const requestedCoupleId = typeof req.query?.coupleId === "string" ? req.query.coupleId.trim() : undefined;
+    if (requestedCoupleId && !(await isUserAuthorizedForCouple(requestedCoupleId, login))) {
+      logger.security("Отказ в доступе (IDOR: events-poll coupleId)", {
+        userLogin: login,
+        coupleId: requestedCoupleId,
+        ip: req.ip,
+      });
+      return res.status(403).json({ error: "Нет доступа" });
+    }
     const result = await getEventsPoll({
       login,
-      coupleId: req.query?.coupleId as string,
+      coupleId: requestedCoupleId,
       lastEventId: req.query?.lastEventId as string,
       since: req.query?.since as string,
     });
@@ -50,9 +62,44 @@ realtimeRouter.get("/events-poll", requireAuth, async (req: AuthenticatedRequest
 });
 
 // Endpoint for sending a quick touch action to partner (supports both /touch and /touches)
-realtimeRouter.post(["/touch", "/touches"], requireAuth, validateBody(touchEventSchema), async (req: AuthenticatedRequest, res, next) => {
+realtimeRouter.post(["/touch", "/touches"], requireAuth, validateBody(touchEventSchema), async (req: AuthenticatedRequest, res) => {
   try {
-    const result = await sendQuickTouch(req.body);
+    const authLogin = String(req.user?.login || "").toLowerCase().trim().replace(/^@/, "");
+    if (!authLogin) {
+      return res.status(401).json({ error: "Необходима авторизация" });
+    }
+
+    const providedSender = String(req.body.senderLogin || "").toLowerCase().trim().replace(/^@/, "");
+    if (providedSender && providedSender !== authLogin) {
+      logger.security("Отказ в доступе (спуфинг senderLogin в /touch)", {
+        userLogin: authLogin,
+        providedSender,
+        ip: req.ip,
+      });
+      return res.status(403).json({ error: "Нельзя отправлять касания от чужого имени" });
+    }
+
+    const targetLogin = String(req.body.targetLogin || "").toLowerCase().trim().replace(/^@/, "");
+    const currentUser = await findUserByLogin(authLogin);
+    const actualPartner = currentUser?.partnerLogin
+      ? String(currentUser.partnerLogin).toLowerCase().trim().replace(/^@/, "")
+      : null;
+
+    if (!actualPartner || targetLogin !== actualPartner) {
+      logger.security("Отказ в доступе (IDOR: отправка касания постороннему пользователю)", {
+        userLogin: authLogin,
+        targetLogin,
+        actualPartner,
+        ip: req.ip,
+      });
+      return res.status(403).json({ error: "Касания можно отправлять только вашему текущему партнёру" });
+    }
+
+    const result = await sendQuickTouch({
+      ...req.body,
+      senderLogin: authLogin,
+      targetLogin,
+    });
     return res.json(result);
   } catch (err) {
     logger.error("Ошибка отправки быстрого касания", err);
@@ -61,7 +108,7 @@ realtimeRouter.post(["/touch", "/touches"], requireAuth, validateBody(touchEvent
 });
 
 // Endpoint for fetching recent touches for a user (polling fallback)
-realtimeRouter.get("/touches/:login", requireAuth, async (req: AuthenticatedRequest, res, next) => {
+realtimeRouter.get("/touches/:login", requireAuth, async (req: AuthenticatedRequest, res) => {
   try {
     const paramLogin = String(req.params.login || "").toLowerCase().replace(/^@/, "");
     if (!req.user?.login || paramLogin !== req.user.login) {
@@ -107,8 +154,6 @@ realtimeRouter.get("/events-stream/:login", requireAuth, (req: AuthenticatedRequ
   });
 });
 
-import { getVapidPublicKey, savePushSubscription, sendPushToUser } from "../../services/pushService.ts";
-
 export const pushRouter = Router();
 
 pushRouter.get("/vapid-public-key", (_req, res) => {
@@ -122,10 +167,18 @@ pushRouter.post("/subscribe", requireAuth, async (req: AuthenticatedRequest, res
     if (!userLogin) {
       return res.status(401).json({ error: "Неавторизован" });
     }
+    let validatedCoupleId: string | null = null;
+    if (coupleId) {
+      const cleanCoupleId = String(coupleId).trim();
+      if (!(await isUserAuthorizedForCouple(cleanCoupleId, userLogin))) {
+        return res.status(403).json({ error: "Нет доступа к указанной паре" });
+      }
+      validatedCoupleId = cleanCoupleId;
+    }
     if (subscription) {
       await savePushSubscription({
         userLogin,
-        coupleId: coupleId || null,
+        coupleId: validatedCoupleId,
         subscription,
       });
     }

@@ -1,3 +1,12 @@
+/**
+ * @file: src/api/pair.api.ts
+ * @description: Клиентские вызовы API объединения в пару и статуса партнерства.
+ * @responsibilities:
+ *  - Отправка, принятие и отклонение заявок на создание пары
+ *  - Получение статуса пары (/api/pair/status/:login) с безопасным encodeURIComponent
+ *  - Разрыв связи пары (/api/pair/disconnect)
+ */
+
 import { User, PairRequest } from "../types.ts";
 
 export async function sendPairRequestApi(fromLogin: string, toLogin: string, token: string): Promise<{ request?: PairRequest; message?: string; error?: string }> {

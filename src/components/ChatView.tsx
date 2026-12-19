@@ -1,3 +1,12 @@
+/**
+ * @file: src/components/ChatView.tsx
+ * @description: Экран диалогов пары и ИИ-медиатора Совы.
+ * @responsibilities:
+ *  - Диалоги с ИИ-психологом "Сова" (Gemini Flash)
+ *  - Личный защищенный чат между партнерами
+ *  - Голосовые сообщения, быстрые подсказки и телефон доверия
+ */
+
 import React, { useState, useRef, useEffect } from 'react';
 import Markdown from 'react-markdown';
 import { PageLayout } from './ui/PageLayout';

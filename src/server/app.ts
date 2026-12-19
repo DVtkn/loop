@@ -11,6 +11,7 @@ import { config } from "./core/config";
 import { logger } from "./shared/utils/logger";
 import { callGroqChat } from "./modules/chat/chat.service";
 import { errorHandler } from "./shared/middleware/errorHandler";
+import { errorLogLimiter } from "./shared/middleware/rateLimiter";
 import { writeEmergencyFile } from "./services/storageService";
 
 import { authRouter } from "./modules/auth/auth.routes";
@@ -392,7 +393,11 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+        scriptSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          ...(config.nodeEnv === "production" ? [] : ["'unsafe-eval'"]),
+        ],
         styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
         imgSrc: ["'self'", "data:", "blob:", "https://*"],
@@ -517,16 +522,22 @@ apiRouter.post("/admin/clear-all-data", async (req, res) => {
   }
 });
 
-// Client observability error logger
-apiRouter.post("/log-error", (req, res) => {
+// Client observability error logger (rate-limited, bounded payload, never writes to repo disk)
+apiRouter.post("/log-error", errorLogLimiter, (req, res) => {
   try {
-    if (process.env.NODE_ENV !== "production") {
-      import("fs").then((fs) => {
-        fs.appendFileSync("client-errors.log", JSON.stringify(req.body) + "\n");
-      }).catch(() => {});
-    } else {
-      logger.warn("Client error reported:", { clientError: req.body });
-    }
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const sanitizeStr = (val: unknown, maxLen: number) =>
+      typeof val === "string" ? val.slice(0, maxLen) : undefined;
+
+    const clientError = {
+      type: sanitizeStr(body.type, 40) || "client_error",
+      message: sanitizeStr(body.message, 500) || "Unknown client error",
+      filename: sanitizeStr(body.filename, 200),
+      lineno: typeof body.lineno === "number" ? body.lineno : undefined,
+      colno: typeof body.colno === "number" ? body.colno : undefined,
+      stack: sanitizeStr(body.stack, 1500),
+    };
+    logger.warn("Client error reported:", { clientError, ip: req.ip });
   } catch (err: unknown) {
     logger.error("Failed to process client-error:", err);
   }
@@ -548,6 +559,9 @@ apiRouter.use("/push", pushRouter);
 
 // Universal mount: allows both /api/* and /* (handles Vercel rewrite prefix stripping)
 app.use("/api", apiRouter);
+app.use("/api", (_req, res) => {
+  res.status(404).json({ error: "API route not found", code: "NOT_FOUND" });
+});
 app.use("/", apiRouter);
 
 // Global Error Handler

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --sat: env(safe-area-inset-top, 0px);
@@ -762,6 +763,121 @@ body.in-chat-view .bottom-nav {
 
 .ambient-noise {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   RETRO CO-OP & TAMAGOTCHI GAME MODE (Y2K Arcade Aesthetics)
+   ========================================================================== */
+
+.retro-border {
+  border: 3px solid #1E1B4B;
+}
+
+.retro-border-thick {
+  border: 4px solid #1E1B4B;
+}
+
+.retro-shadow-sm {
+  box-shadow: 3px 3px 0 #1E1B4B;
+}
+
+.retro-shadow {
+  box-shadow: 4px 4px 0 #1E1B4B;
+}
+
+.retro-shadow-lg {
+  box-shadow: 6px 6px 0 #1E1B4B;
+}
+
+.retro-btn-3d {
+  box-shadow: 0 6px 0 #1E1B4B;
+  transition: all 0.08s ease-in-out;
+}
+
+.retro-btn-3d:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #1E1B4B;
+}
+
+.retro-btn-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #1E1B4B;
+}
+
+.pixel-lcd-bg {
+  background-color: #E2FCE5;
+  background-image: 
+    radial-gradient(#1e1b4b 9%, transparent 10%),
+    radial-gradient(#1e1b4b 9%, transparent 10%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.pixel-lcd-bg-amber {
+  background-color: #FEF3C7;
+  background-image: 
+    radial-gradient(#1e1b4b 8%, transparent 9%),
+    radial-gradient(#1e1b4b 8%, transparent 9%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.stripes-pattern {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.4) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+@keyframes bobAnimation {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+.animate-bob {
+  animation: bobAnimation 2s ease-in-out infinite;
+}
+
+@keyframes pulseHeartAnimation {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.heart-beat {
+  animation: pulseHeartAnimation 1.2s ease-in-out infinite;
+}
+
+.retro-dot-bg {
+  background-image: radial-gradient(#F43F5E 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+.font-rubik {
+  font-family: 'Rubik', sans-serif;
+}
+
+.font-spacemono {
+  font-family: 'Space Mono', monospace;
+}
+
+@keyframes retro-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.animate-retro-blink {
+  animation: retro-blink 1.2s infinite ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

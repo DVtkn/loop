@@ -1,4 +1,13 @@
-import { useState } from 'react';
+/**
+ * @file: src/context/hooks/useCoupleAuth.ts
+ * @description: Хук управления авторизацией, профилями пользователей и сессионными токенами Loop.
+ * @responsibilities:
+ *  - Регистрация, вход, выход и смена пароля с сохранением JWT-токена в loop_auth_token
+ *  - Автоматическое восстановление сессии и обработка 401 Unauthorized событий
+ *  - Синхронизация профилей пользователей и реестра аккаунтов
+ */
+
+import { useState, useEffect } from 'react';
 import { apiFetch } from '../../utils/api.ts';
 import { UserAccount, PairRequest } from '../../types.ts';
 import { safeGetStorage, safeSetStorage, getUserStorageKey } from '../../utils/safeStorage.ts';
@@ -136,7 +145,7 @@ export function useCoupleAuth(
       if (!data.alreadyExisted && onRegisterResetState) {
         onRegisterResetState(safeUser);
       } else {
-        apiFetch(`/api/pair/status/${cleanLogin}`)
+        apiFetch(`/api/pair/status/${encodeURIComponent(cleanLogin)}`)
           .then((r) => r.json())
           .then((statusData) => {
             if (statusData.incomingRequests) {
@@ -199,7 +208,7 @@ export function useCoupleAuth(
       setIsOnboarded(true);
       triggerConfetti();
 
-      apiFetch(`/api/pair/status/${cleanLogin}`)
+      apiFetch(`/api/pair/status/${encodeURIComponent(cleanLogin)}`)
         .then((r) => r.json())
         .then((statusData) => {
           if (statusData.incomingRequests) {
@@ -270,6 +279,46 @@ export function useCoupleAuth(
     setIsOnboarded(false);
     onLogoutResetState?.();
   };
+
+  // Проверка целостности сессии при загрузке: если пользователь сохранен, но токена нет
+  useEffect(() => {
+    const rawToken = safeGetStorage<string | null>('loop_auth_token', null);
+    const hasValidToken = Boolean(rawToken && rawToken !== 'null' && rawToken !== 'undefined' && String(rawToken).trim());
+    if (currentUser && !hasValidToken) {
+      const cleanLogin = currentUser.login.toLowerCase().replace(/^@/, '');
+      const savedPass = accountsDb[cleanLogin]?.password;
+      if (savedPass) {
+        authLogin(cleanLogin, savedPass).catch(() => {
+          authLogout();
+        });
+      } else {
+        authLogout();
+      }
+    }
+  }, []);
+
+  // Обработка 401 Unauthorized: автоматическое переподключение или безопасный сброс без зацикливания
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      const current = safeGetStorage<UserAccount | null>('together_current_user', null);
+      if (current?.login) {
+        const cleanLogin = current.login.toLowerCase().replace(/^@/, '');
+        const savedPass = accountsDb[cleanLogin]?.password;
+        if (savedPass) {
+          authLogin(cleanLogin, savedPass).catch(() => {
+            authLogout();
+          });
+          return;
+        }
+      }
+      authLogout();
+    };
+
+    window.addEventListener('loop:auth_unauthorized', handleUnauthorized);
+    return () => {
+      window.removeEventListener('loop:auth_unauthorized', handleUnauthorized);
+    };
+  }, [accountsDb]);
 
   const switchAccount = (_targetLogin: string) => {
     authLogout();

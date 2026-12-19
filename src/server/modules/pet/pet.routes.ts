@@ -20,8 +20,8 @@ import { logger } from "../../shared/utils/logger.ts";
 
 export const petRouter = Router();
 
-// GET /api/pet — get pet state with auto-init
-petRouter.get("/", requireAuth, async (req: AuthenticatedRequest, res, next) => {
+// GET /api/pet and /api/pet/state — get pet state with auto-init
+const handleGetPetState = async (req: AuthenticatedRequest, res: any, next: any) => {
   try {
     const login = req.user?.login;
     if (!login) {
@@ -33,7 +33,10 @@ petRouter.get("/", requireAuth, async (req: AuthenticatedRequest, res, next) => 
     logger.error("Ошибка получения состояния питомца", err);
     next(err);
   }
-});
+};
+
+petRouter.get("/", requireAuth, handleGetPetState);
+petRouter.get("/state", requireAuth, handleGetPetState);
 
 // POST /api/pet/birth — complete onboarding (create pet)
 petRouter.post("/birth", requireAuth, validateBody(petBirthSchema), async (req: AuthenticatedRequest, res, next) => {

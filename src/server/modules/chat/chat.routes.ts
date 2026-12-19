@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { validateBody } from "../../shared/middleware/validation.ts";
 import { requireAuth, AuthenticatedRequest } from "../../shared/middleware/auth.middleware.ts";
-import { requirePairOwnership, isUserInCouple } from "../../shared/middleware/requirePairOwnership.ts";
+import { requirePairOwnership, isUserAuthorizedForCouple } from "../../shared/middleware/requirePairOwnership.ts";
 import { aiLimiter } from "../../shared/middleware/rateLimiter.ts";
 import { findUserByLogin } from "../../services/storageService.ts";
 import {
@@ -52,8 +52,13 @@ chatRouter.get(["/messages", "/messages/:coupleId", "/message"], requireAuth, as
       coupleId = partner ? [cleanUser, partner].sort().join("_") : cleanUser;
     }
 
-    // IDOR protection
-    if (!isUserInCouple(coupleId, userLogin)) {
+    // Strict DB-backed IDOR protection
+    if (!(await isUserAuthorizedForCouple(coupleId, userLogin))) {
+      logger.security("Отказ в доступе к истории чата (IDOR)", {
+        userLogin,
+        coupleId,
+        ip: req.ip,
+      });
       return res.status(403).json({ error: "Нет доступа к данной переписке" });
     }
 
@@ -82,8 +87,13 @@ chatRouter.post(["/messages", "/message"], requireAuth, validateBody(chatMessage
       coupleId = partner ? [cleanUser, partner].sort().join("_") : cleanUser;
     }
 
-    // IDOR protection
-    if (!isUserInCouple(coupleId, userLogin)) {
+    // Strict DB-backed IDOR protection
+    if (!(await isUserAuthorizedForCouple(coupleId, userLogin))) {
+      logger.security("Отказ в отправке сообщения в чужую переписку (IDOR)", {
+        userLogin,
+        coupleId,
+        ip: req.ip,
+      });
       return res.status(403).json({ error: "Нет доступа к данной переписке" });
     }
 
@@ -204,10 +214,13 @@ aiRouter.get("/messages/:login", requireAuth, requirePairOwnership, async (req: 
 
 aiRouter.post("/chat", aiLimiter, requireAuth, validateBody(aiChatMessageSchema), async (req: AuthenticatedRequest, res, next) => {
   try {
-    const { messages, userLogin: bodyLogin } = req.body;
+    const { messages } = req.body;
     const coupleContext = req.body.context || req.body.coupleContext;
     const currentPartner = req.body.currentPartner;
-    const callerLogin = req.user?.login || bodyLogin;
+    const callerLogin = req.user?.login;
+    if (!callerLogin) {
+      return res.status(401).json({ error: "Необходима авторизация" });
+    }
 
     const partnerName = currentPartner?.name || "Партнёр";
     const partner2Name = coupleContext?.user2?.name || "Второй партнёр";

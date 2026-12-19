@@ -31,6 +31,7 @@ export const PetAvatarLiving: React.FC<PetAvatarLivingProps> = ({
   className = '',
 }) => {
   const [imgError, setImgError] = useState(false);
+  const [triedFallback, setTriedFallback] = useState(false);
   const [tapEmotes, setTapEmotes] = useState<Array<{ id: number; emoji: string; x: number; y: number }>>([]);
   const [localBounce, setLocalBounce] = useState(false);
 
@@ -119,7 +120,7 @@ export const PetAvatarLiving: React.FC<PetAvatarLivingProps> = ({
   const useSleepImage = status.isDeeplySleepy;
   const imageSrc = useSleepImage
     ? SLEEP_IMAGE
-    : speciesMeta?.image || '/assets/tamagotchi/dog-happy.png';
+    : speciesMeta?.image || '/assets/tamagotchi/dog-happy.svg';
   const imageFallback = useSleepImage
     ? SLEEP_IMAGE_FALLBACK
     : speciesMeta?.imageFallback || '';
@@ -176,10 +177,10 @@ export const PetAvatarLiving: React.FC<PetAvatarLivingProps> = ({
           {/* Main Pet Image */}
           {!imgError ? (
             <img
-              src={imageSrc}
-              onError={(e) => {
-                if (imageFallback) {
-                  (e.target as HTMLImageElement).src = imageFallback;
+              src={triedFallback && imageFallback ? imageFallback : imageSrc}
+              onError={() => {
+                if (!triedFallback && imageFallback) {
+                  setTriedFallback(true);
                 } else {
                   setImgError(true);
                 }

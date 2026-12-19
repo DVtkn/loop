@@ -1,72 +1,56 @@
-import { StrictMode, Component, ReactNode, ErrorInfo } from 'react';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Sparkles } from 'lucide-react';
 import App from './App';
 import './index.css';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { initServiceWorker } from './utils/pushManager';
-import { safeGetStorage } from './utils/safeStorage';
 
-// Guard against cross-origin iframe sandbox and third-party script errors
+// Bounded, noise-filtered client error reporting (replaces legacy inline script in index.html)
 if (typeof window !== 'undefined') {
-  window.addEventListener('unhandledrejection', (event) => {
-    console.warn('[Loop Safe Handler] Handled rejection:', event.reason);
-  });
-}
+  let reportedCount = 0;
+  const MAX_REPORTS_PER_SESSION = 5;
+  const IGNORED_PATTERNS = /ResizeObserver loop|Script error\.?|Extension context invalidated/i;
 
-interface ErrorBoundaryProps {
-  children: ReactNode;
-}
-
-interface ErrorBoundaryState {
-  hasError: boolean;
-  error?: Error;
-}
-
-class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
-  state: ErrorBoundaryState = {
-    hasError: false,
+  const reportClientError = (payload: Record<string, unknown>) => {
+    if (reportedCount >= MAX_REPORTS_PER_SESSION) return;
+    const msg = typeof payload.message === 'string' ? payload.message : '';
+    if (!msg || IGNORED_PATTERNS.test(msg)) return;
+    reportedCount += 1;
+    fetch('/api/log-error', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
   };
 
-  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    return { hasError: true, error };
-  }
+  window.addEventListener('error', (event) => {
+    reportClientError({
+      type: 'error',
+      message: event.message,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+      stack: event.error instanceof Error ? event.error.stack : undefined,
+    });
+  });
 
-  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('App caught error:', error, errorInfo);
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-6 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-rose-600/20 text-rose-400 flex items-center justify-center mb-4 border border-rose-500/30">
-            <Sparkles className="w-8 h-8 text-rose-400" />
-          </div>
-          <h1 className="text-xl font-bold text-white mb-2">Loop • Гармония пары</h1>
-          <p className="text-sm text-slate-300 max-w-sm mb-6">
-            Произошла небольшая заминка при загрузке. Нажмите кнопку ниже для обновления.
-          </p>
-          <button
-            onClick={() => {
-              this.setState({ hasError: false });
-              window.location.reload();
-            }}
-            className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl text-sm transition-colors shadow-lg"
-          >
-            Перезагрузить приложение
-          </button>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
+  window.addEventListener('unhandledrejection', (event) => {
+    const reason = event.reason;
+    const message = reason instanceof Error ? reason.message : String(reason || 'Unhandled rejection');
+    console.warn('[Loop Safe Handler] Handled rejection:', reason);
+    reportClientError({
+      type: 'unhandledrejection',
+      message,
+      stack: reason instanceof Error ? reason.stack : undefined,
+    });
+  });
 }
 
 const rootElement = document.getElementById('root');
 if (rootElement) {
   createRoot(rootElement).render(
     <StrictMode>
-      <ErrorBoundary>
+      <ErrorBoundary variant="app">
         <App />
       </ErrorBoundary>
     </StrictMode>,
@@ -80,9 +64,8 @@ if (typeof window !== 'undefined') {
       if (window.self === window.top) {
         initServiceWorker().catch(() => {});
       }
-    } catch {}
+    } catch {
+      // ignore cross-origin iframe restriction
+    }
   });
 }
-
-
-

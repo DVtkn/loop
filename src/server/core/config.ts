@@ -1,7 +1,10 @@
+import crypto from "crypto";
 import dotenv from "dotenv";
 import { logger } from "./logger.ts";
 
 dotenv.config();
+
+const EPHEMERAL_DEV_JWT_SECRET = crypto.randomBytes(32).toString("hex");
 
 export interface ServerConfig {
   port: number;
@@ -44,9 +47,9 @@ export function loadConfig(): ServerConfig {
       logger.warn('ВНИМАНИЕ: Переменная DATABASE_URL / NEON_DATABASE_URL отсутствует в переменных окружения Vercel. Добавьте строку подключения к Neon PostgreSQL в настройках проекта Vercel.');
     }
   } else {
-    if (!jwtSecret) {
-      logger.warn('JWT_SECRET is missing from environment. Using fallback (NOT safe for production).');
-      jwtSecret = 'loop_secret_fallback_12345';
+    if (!jwtSecret || jwtSecret.trim() === '') {
+      logger.warn('JWT_SECRET is missing from environment. Generated an ephemeral in-memory secret for this process (set JWT_SECRET in .env for persistent sessions).');
+      jwtSecret = EPHEMERAL_DEV_JWT_SECRET;
     }
   }
 

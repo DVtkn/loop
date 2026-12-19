@@ -1,35 +1,15 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <script>
-      window.addEventListener('error', function(e) {
-        fetch('/api/log-error', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: e.message, filename: e.filename, lineno: e.lineno, colno: e.colno, error: e.error ? e.error.stack : null })
-        }).catch(function(){});
-      });
-      window.addEventListener('unhandledrejection', function(e) {
-        fetch('/api/log-error', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: e.reason ? e.reason.toString() : 'Promise Rejection', stack: e.reason && e.reason.stack })
-        }).catch(function(){});
-      });
-    </script>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <!-- Prevent Caching (Обход кеша на мобильных) -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    <title>Loop • Психология отношений и гармония пары</title>
-    <meta name="description" content="Loop — умное приложение для двоих: глубокие тесты совместимости Готтмана и ЭФТ, детальная аналитика отношений, планирование свиданий и ИИ-психолог Сова." />
-    
-    <!-- Google Fonts: Inter (Instagram default), Golos Text, Manrope with full Cyrillic support -->
+    <title>Loop — Психология отношений и гармония пары</title>
+    <meta name="description" content="Умное приложение для двоих: тесты совместимости, детальная аналитика отношений, планирование свиданий и ИИ-психолог" />
+
+    <!-- Google Fonts: Inter, Golos Text, Manrope with full Cyrillic support -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -42,25 +22,26 @@
     <meta name="apple-mobile-web-app-title" content="Loop" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#FF3B30" />
-    <meta name="msapplication-navbutton-color" content="#FF3B30" />
-    <meta name="apple-touch-fullscreen" content="yes" />
+    <meta name="theme-color" content="#FF2E63" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0C0A0E" media="(prefers-color-scheme: dark)" />
+    <meta name="msapplication-navbutton-color" content="#FF2E63" />
 
-    <!-- Apple Touch Icons -->
-    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <!-- Apple Touch Icons & Favicon -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
     <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon.png" />
     <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 
     <!-- Web App Manifest -->
     <link rel="manifest" href="/manifest.json" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Loop • Психология отношений и гармония пары" />
-    <meta property="og:description" content="Научные тесты Готтмана и ЭФТ, детальная аналитика точек роста, свидания и ИИ-психолог Сова." />
+    <meta property="og:title" content="Loop — Психология отношений и гармония пары" />
+    <meta property="og:description" content="Умное приложение для двоих: тесты совместимости, детальная аналитика отношений, планирование свиданий и ИИ-психолог" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/icon.svg" />
+    <meta property="og:image" content="/icon-512.png" />
   </head>
   <body class="overflow-x-hidden select-none overscroll-none antialiased font-sans">
     <div id="root">

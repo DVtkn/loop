@@ -90,3 +90,15 @@ export const photoUploadLimiter = rateLimit({
     });
   },
 });
+
+export const errorLogLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: isTestEnvironment,
+  handler: (_req: Request, res: Response) => {
+    res.status(429).json({ error: "Too many error reports" });
+  },
+});
+

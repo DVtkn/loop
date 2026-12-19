@@ -7,8 +7,9 @@ import { AuthView } from './components/AuthView.tsx';
 import { DashboardView } from './components/DashboardView.tsx';
 import { IOSInstallPrompt } from './components/IOSInstallPrompt.tsx';
 import { AmbientBackground } from './components/AmbientBackground.tsx';
-import { NavigationTab } from './types.ts';
 import { PartnerTouchToast } from './components/PartnerTouchToast.tsx';
+import { ErrorBoundary } from './components/ErrorBoundary.tsx';
+import { OfflineIndicator } from './components/OfflineIndicator.tsx';
 
 // Code splitting / lazy loading for non-initial views
 const UsView = lazy(() => import('./components/UsView.tsx').then((m) => ({ default: m.UsView })));
@@ -71,8 +72,9 @@ const MainLayout: React.FC = () => {
 
   if (!currentUser) {
     return (
-      <div className="h-full w-full text-[var(--text)] selection:bg-[var(--accent)]/20 selection:text-[var(--accent)] transition-colors overflow-hidden relative">
+      <div className="h-full w-full flex flex-col text-[var(--text)] selection:bg-[var(--accent)]/20 selection:text-[var(--accent)] transition-colors overflow-hidden relative">
         <AmbientBackground />
+        <OfflineIndicator />
         <AuthView />
         <IOSInstallPrompt />
       </div>
@@ -169,6 +171,7 @@ const MainLayout: React.FC = () => {
       </div>
 
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden relative z-0">
+        <OfflineIndicator />
         {!isChatTab && (
           <div className="shrink-0 z-10 md:hidden">
             <Header 
@@ -188,7 +191,9 @@ const MainLayout: React.FC = () => {
             transition={{ duration: 0.2, ease: [0.25, 1, 0.5, 1] }}
             className="flex-1 flex flex-col min-h-0 h-full w-full"
           >
-            {renderActiveView()}
+            <ErrorBoundary variant="view" resetKey={isChatTab ? 'chat' : activeTab}>
+              {renderActiveView()}
+            </ErrorBoundary>
           </motion.div>
         </AnimatePresence>
         

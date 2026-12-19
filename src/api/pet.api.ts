@@ -9,10 +9,10 @@ import {
   PetSpecies
 } from "../types.ts";
 
-const API_BASE = import.meta.env.VITE_API_BASE || "";
+const API_BASE = (import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
-function getErrorMessage(err: any): string {
-  return err.error || err.message || "Неизвестная ошибка";
+function getErrorMessage(err: any, fallbackStatus?: number): string {
+  return err?.error || err?.message || (fallbackStatus ? `Ошибка сервера (${fallbackStatus})` : "Неизвестная ошибка");
 }
 
 async function fetchWithAuth(endpoint: string, options: RequestInit, token: string) {
@@ -25,8 +25,8 @@ async function fetchWithAuth(endpoint: string, options: RequestInit, token: stri
     },
   });
   if (!res.ok) {
-    const err = await res.json();
-    throw new Error(getErrorMessage(err));
+    const err = await res.json().catch(() => ({}));
+    throw new Error(getErrorMessage(err, res.status));
   }
   return res.json();
 }

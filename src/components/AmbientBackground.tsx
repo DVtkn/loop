@@ -1,3 +1,11 @@
+/**
+ * @file: src/components/AmbientBackground.tsx
+ * @description: Глобальный адаптивный фон приложения (Apple Aurora Mesh).
+ * @responsibilities:
+ *  - Отрисовывает адаптивный фоновый холст без нагрузки на мобильный рендеринг
+ *  - Адаптируется к светлой и темной темам
+ */
+
 import React from 'react';
 import { useCouple } from '../context/CoupleContext';
 

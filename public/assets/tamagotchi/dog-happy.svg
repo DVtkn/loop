@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="bgDog" cx="50%" cy="55%" r="48%">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5" stop-opacity="0.3"/>
+    </radialGradient>
+    <linearGradient id="furDog" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="earInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDA4AF"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="105" r="82" fill="url(#bgDog)"/>
+  <!-- Wagging tail -->
+  <path d="M148 136 Q172 115 166 96" stroke="#D97706" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <!-- Body -->
+  <ellipse cx="100" cy="142" rx="44" ry="34" fill="url(#furDog)" stroke="#78350F" stroke-width="3.5"/>
+  <ellipse cx="100" cy="148" rx="25" ry="22" fill="#FEF3C7"/>
+  <!-- Paws -->
+  <ellipse cx="76" cy="168" rx="13" ry="9" fill="#FEF3C7" stroke="#78350F" stroke-width="3"/>
+  <ellipse cx="124" cy="168" rx="13" ry="9" fill="#FEF3C7" stroke="#78350F" stroke-width="3"/>
+  <!-- Collar -->
+  <path d="M72 121 Q100 132 128 121" stroke="#FF2E63" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <circle cx="100" cy="129" r="6" fill="#FBBF24" stroke="#78350F" stroke-width="2"/>
+  <!-- Left & Right Ears -->
+  <path d="M56 76 L32 34 Q54 28 76 58 Z" fill="url(#furDog)" stroke="#78350F" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M54 68 L41 43 Q55 41 68 58 Z" fill="url(#earInner)"/>
+  <path d="M144 76 L168 34 Q146 28 124 58 Z" fill="url(#furDog)" stroke="#78350F" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M146 68 L159 43 Q145 41 132 58 Z" fill="url(#earInner)"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="88" rx="48" ry="42" fill="url(#furDog)" stroke="#78350F" stroke-width="3.5"/>
+  <!-- Cream face patch -->
+  <ellipse cx="100" cy="100" rx="34" ry="25" fill="#FEF3C7"/>
+  <!-- Eyes -->
+  <circle cx="80" cy="84" r="9" fill="#1C1917"/>
+  <circle cx="83" cy="81" r="3.2" fill="#FFFFFF"/>
+  <circle cx="77" cy="87" r="1.5" fill="#FFFFFF"/>
+  <circle cx="120" cy="84" r="9" fill="#1C1917"/>
+  <circle cx="123" cy="81" r="3.2" fill="#FFFFFF"/>
+  <circle cx="117" cy="87" r="1.5" fill="#FFFFFF"/>
+  <!-- Cheeks -->
+  <ellipse cx="66" cy="96" rx="7" ry="4" fill="#FB7185" opacity="0.45"/>
+  <ellipse cx="134" cy="96" rx="7" ry="4" fill="#FB7185" opacity="0.45"/>
+  <!-- Nose & happy smile -->
+  <ellipse cx="100" cy="96" rx="6.5" ry="4.8" fill="#1C1917"/>
+  <path d="M90 104 Q95 110 100 104 Q105 110 110 104" stroke="#78350F" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <path d="M96 108 Q100 117 104 108 Z" fill="#FB7185"/>
+</svg>

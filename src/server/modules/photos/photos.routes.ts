@@ -2,7 +2,7 @@ import { Router } from "express";
 import multer from "multer";
 import { photoUploadLimiter } from "../../shared/middleware/rateLimiter.ts";
 import { requireAuth, AuthenticatedRequest } from "../../shared/middleware/auth.middleware.ts";
-import { isUserInCouple, requirePairOwnership } from "../../shared/middleware/requirePairOwnership.ts";
+import { isUserAuthorizedForCouple, requirePairOwnership } from "../../shared/middleware/requirePairOwnership.ts";
 import { photoStorage, detectMimeType } from "./photos.service.ts";
 import { logger } from "../../shared/utils/logger.ts";
 
@@ -47,7 +47,7 @@ photoRouter.post(
       const width = req.body.width ? parseInt(String(req.body.width), 10) : undefined;
       const height = req.body.height ? parseInt(String(req.body.height), 10) : undefined;
 
-      if (!coupleId || !isUserInCouple(coupleId, userLogin)) {
+      if (!coupleId || !(await isUserAuthorizedForCouple(coupleId, userLogin))) {
         logger.security("Отказ в доступе: попытка загрузки фото в чужую пару (IDOR)", {
           userLogin,
           coupleId,
@@ -124,7 +124,7 @@ photoRouter.get("/image/:id", requireAuth, async (req: AuthenticatedRequest, res
       return res.status(404).json({ error: "Фотография не найдена" });
     }
 
-    if (!isUserInCouple(photo.coupleId, userLogin)) {
+    if (!(await isUserAuthorizedForCouple(photo.coupleId, userLogin))) {
       logger.security("Несанкционированная попытка просмотра фото (IDOR)", {
         userLogin,
         photoId,
@@ -156,7 +156,7 @@ photoRouter.delete("/:id", requireAuth, async (req: AuthenticatedRequest, res) =
       return res.status(404).json({ error: "Фотография не найдена" });
     }
 
-    const canDelete = isUserInCouple(photo.coupleId, userLogin) || photo.uploaderLogin === userLogin;
+    const canDelete = (await isUserAuthorizedForCouple(photo.coupleId, userLogin)) || photo.uploaderLogin === userLogin;
     if (!canDelete) {
       logger.security("Несанкционированная попытка удаления фото (IDOR)", {
         userLogin,

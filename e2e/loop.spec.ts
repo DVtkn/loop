@@ -21,8 +21,8 @@ test.describe('Loop E2E Scenarios', () => {
   });
 
   test.afterAll(async () => {
-    await context1.close();
-    await context2.close();
+    await context1?.close();
+    await context2?.close();
   });
 
   test('СЦЕНАРИЙ 1: Пользователь 1 использует соло-функции', async () => {

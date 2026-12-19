@@ -1,3 +1,13 @@
+/**
+ * @file: src/types.ts
+ * @description: Глобальные TypeScript интерфейсы, типы и перечисления для приложения Loop.
+ * @responsibilities:
+ *  - Типизация сущностей пары, пользователей, партнеров и сессий
+ *  - Модели психометрических тестов, шкал, радара и аналитики союза
+ *  - Типы режимов отображения (стандартный эмпатичный / ретро-геймифицированный тамагочи)
+ *  - Типы чата, свиданий, вишлистов и навигационных экранов
+ */
+
 export type PartnerId = 'partner1' | 'partner2';
 export type Gender = 'male' | 'female';
 
@@ -444,7 +454,30 @@ export interface Achievement {
 }
 
 export type AppTheme = 'aurora' | 'night';
+export type AppUIMode = 'standard' | 'game';
 export type AppFont = 'inter' | 'system' | 'golos' | 'manrope';
+
+export type RetroPetId = 'cat' | 'bunny' | 'hamster' | 'panda' | 'fox' | 'dragon';
+
+export interface RetroPetInfo {
+  id: RetroPetId;
+  name: string;
+  trait: string;
+  icon: string;
+  minLevel: number;
+  requiredXp?: number;
+  isNew?: boolean;
+  isLocked?: boolean;
+}
+
+export interface RetroTamagotchiState {
+  satiety: number; // 0-100%
+  joy: number; // 0-100%
+  sleep: number; // 0-100%
+  love: number; // 0-100%
+  lastFedAt?: string;
+  lastPlayedAt?: string;
+}
 export type AppScreen = 'landing' | 'app';
 export type UsSubTab = 'passport' | 'challenges' | 'moments' | 'book' | 'tests' | 'capsule' | 'cards' | 'photobook';
 export type DatesSubTab = 'wheel' | 'invite' | 'places' | 'history' | 'games';

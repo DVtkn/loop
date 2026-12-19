@@ -426,6 +426,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
           onSendSpecificTap={handleSendSpecificTap}
         />
 
+        {/* Быстрая сводка: Совместимость + Стрик пары в 1 касание */}
+        <CompatibilityAndStreak
+          hasCompatibilityData={hasCompatibilityData}
+          compatibilityPercent={compatibilityPercent}
+          compatibilityStatus={compatibilityStatus}
+          streakDaysCount={streakDaysCount}
+          onOpenPassport={() => {
+            setUsSubTab('passport');
+            setActiveTab('us');
+          }}
+          onOpenTests={() => setActiveTab('tests')}
+        />
+
         {/* Интерактивный мини-трекер ритуала пары (3/3 шага) */}
         <DailyHabitTracker
           hasHugSent={hasHugSentToday}

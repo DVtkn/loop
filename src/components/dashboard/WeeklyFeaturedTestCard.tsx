@@ -70,11 +70,11 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
     <section
       id="block-weekly-featured-test"
       onClick={handleClick}
-      className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-white via-violet-50/85 to-rose-50/80 dark:from-[var(--surface-solid)] dark:via-violet-950/30 dark:to-rose-950/25 border border-violet-300/60 dark:border-violet-500/30 hover:border-violet-500/70 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-3.5 transition-all cursor-pointer group select-none relative overflow-hidden"
     >
       {/* Header Badge */}
       <div className="flex items-center justify-between z-10">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--accent)] font-semibold text-xs border border-[var(--divider)]">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-bold text-xs shadow-xs shadow-violet-500/25">
           <HeartHandshake className="w-3.5 h-3.5" />
           <span>Тест недели</span>
         </div>
@@ -137,7 +137,7 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
             </span>
           ) : partnerDone && !myDone ? (
             <span className="text-[var(--accent)] font-semibold flex items-center gap-1">
-              <span>🔥 {partnerName} уже ждёт ваш ответ (+50 XP)</span>
+              <span>🔥 {partnerName} уже ждёт ваш ответ (+100 XP)</span>
             </span>
           ) : myDone && !partnerDone ? (
             <span className="text-purple-600 dark:text-purple-400 font-medium">
@@ -162,9 +162,9 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
 
       {/* Bottom CTA Button */}
       <div className="pt-0.5 z-10">
-        <div className="w-full py-3 px-4 rounded-2xl bg-[var(--surface-solid)] group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-pink-600 text-[var(--text)] group-hover:text-white font-black text-xs sm:text-sm flex items-center justify-between shadow-2xs group-hover:shadow-md border border-[var(--divider)] group-hover:border-transparent transition-all">
+        <div className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-[#FF2A66] text-white font-bold text-xs sm:text-sm flex items-center justify-between shadow-md shadow-fuchsia-500/25 group-hover:brightness-105 transition-all">
           <span className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-purple-500 group-hover:text-white transition-colors" />
+            <Sparkles className="w-4 h-4 text-amber-200" />
             <span>
               {bothDone
                 ? 'Посмотреть радар совместимости'
@@ -173,7 +173,7 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
                 : `Напомнить ${partnerName}`}
             </span>
           </span>
-          <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+          <ChevronRight className="w-4 h-4 text-white/90 group-hover:translate-x-0.5 transition-all" />
         </div>
       </div>
     </section>

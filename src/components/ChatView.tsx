@@ -252,7 +252,7 @@ export const ChatView: React.FC = () => {
                 type="button"
                 disabled={!isPaired || isAITyping}
                 onClick={() => sendPartnerMessage('Сова, помоги нам разобраться с этим.', false)}
-                className="px-3 py-1.5 whitespace-nowrap rounded-full bg-[var(--surface-2)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white border border-[var(--divider)] text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                className="px-3.5 py-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white hover:brightness-105 text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm shadow-violet-500/30 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer active:scale-95"
                 title={isPaired ? 'Позвать Сову в чат' : 'Подключите партнёра для совместного чата'}
               >
                 <Bot className="w-3.5 h-3.5" />
@@ -270,12 +270,12 @@ export const ChatView: React.FC = () => {
             onClick={() => setOwlMode('solo')}
             className={`py-2 px-2.5 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               owlMode === 'solo'
-                ? 'bg-[var(--surface-solid)] text-[var(--accent)] shadow-xs font-bold border border-[var(--accent)]/15 scale-101'
+                ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-sm shadow-violet-500/30 font-bold'
                 : 'text-[var(--text-2)] hover:text-[var(--text)] font-semibold'
             }`}
           >
-            <User className="w-4 h-4" />
-            <span>Соло (с Совой)</span>
+            <Bot className="w-4 h-4 shrink-0" />
+            <span>Сова (ИИ)</span>
           </button>
           <button
             type="button"
@@ -283,12 +283,12 @@ export const ChatView: React.FC = () => {
             onClick={() => setOwlMode('together')}
             className={`py-2 px-2.5 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               owlMode === 'together'
-                ? 'bg-[var(--surface-solid)] text-[var(--accent)] shadow-xs font-bold border border-[var(--accent)]/15 scale-101'
+                ? 'bg-gradient-to-r from-[#FF2A66] to-[#FF6238] text-white shadow-sm shadow-[var(--accent-glow)] font-bold'
                 : 'text-[var(--text-2)] hover:text-[var(--text)] font-semibold'
             }`}
           >
             <Users className="w-4 h-4 shrink-0" />
-            <span className="truncate">Вместе (с {otherPartner.name})</span>
+            <span className="truncate">Чат с {otherPartner.name}</span>
           </button>
         </div>
       </header>

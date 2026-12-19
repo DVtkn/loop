@@ -49,8 +49,8 @@ const DATE_COLLECTIONS = [
     title: 'Гастро-романтика',
     subtitle: 'Уютный столик при свечах, дегустации и неспешный ужин',
     emoji: '🍷',
-    bgGradient: 'from-rose-500/15 via-rose-500/5 to-transparent',
-    border: 'border-rose-500/25',
+    bgGradient: 'from-rose-100/95 via-pink-50/85 to-white dark:from-rose-950/45 dark:via-rose-900/20 dark:to-transparent',
+    border: 'border-rose-300/75 dark:border-rose-500/35',
     presetText: 'Приглашаю тебя на романтический ужин при свечах в красивом ресторане',
   },
   {
@@ -58,8 +58,8 @@ const DATE_COLLECTIONS = [
     title: 'Огни ночного города',
     subtitle: 'Крыша на закате, тихие улочки и прогулка под фонарями',
     emoji: '🏙',
-    bgGradient: 'from-amber-500/15 via-amber-500/5 to-transparent',
-    border: 'border-amber-500/25',
+    bgGradient: 'from-amber-100/95 via-orange-50/85 to-white dark:from-amber-950/45 dark:via-orange-900/20 dark:to-transparent',
+    border: 'border-amber-300/75 dark:border-amber-500/35',
     presetText: 'Хочу встретить с тобой закат на панорамной крыше или погулять по ночному городу',
   },
   {
@@ -67,8 +67,8 @@ const DATE_COLLECTIONS = [
     title: 'Домашний уют',
     subtitle: 'Кино под теплым пледом, кулинарный батл или вечер СПА',
     emoji: '🛋',
-    bgGradient: 'from-purple-500/15 via-purple-500/5 to-transparent',
-    border: 'border-purple-500/25',
+    bgGradient: 'from-violet-100/95 via-purple-50/85 to-white dark:from-violet-950/45 dark:via-purple-900/20 dark:to-transparent',
+    border: 'border-violet-300/75 dark:border-violet-500/35',
     presetText: 'Предлагаю устроить уютный вечер дома: приготовим что-то вкусное и посмотрим кино под пледом',
   },
   {
@@ -76,8 +76,8 @@ const DATE_COLLECTIONS = [
     title: 'Новый опыт',
     subtitle: 'Гончарный круг, мастер-класс или спонтанный квест для двоих',
     emoji: '🎨',
-    bgGradient: 'from-teal-500/15 via-teal-500/5 to-transparent',
-    border: 'border-teal-500/25',
+    bgGradient: 'from-emerald-100/95 via-teal-50/85 to-white dark:from-emerald-950/45 dark:via-teal-900/20 dark:to-transparent',
+    border: 'border-emerald-300/75 dark:border-emerald-500/35',
     presetText: 'Давай сходим на необычный творческий мастер-класс и создадим что-то вместе!',
   },
 ];

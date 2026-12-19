@@ -437,27 +437,18 @@ export const ChatView: React.FC = () => {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* 3. QUICK CHIPS: Single row horizontal scroll (hidden when keyboard open via .chat-chips) */}
-      <div className="chat-chips shrink-0 flex gap-2 overflow-x-auto no-scrollbar px-3 py-2 bg-[var(--bg)] border-t border-[var(--divider)]/40">
+      {/* 3. QUICK CHIPS: Clean single row horizontal scroll */}
+      <div className="chat-chips shrink-0 flex gap-2 overflow-x-auto no-scrollbar px-3 py-2 bg-[var(--bg)] border-t border-[var(--divider)]">
         {promptChips.map((chip, idx) => {
           const IconComp = chip.icon;
-          const token = getSemanticToken(chip.color as SemanticColorType);
           return (
             <button
               key={idx}
               type="button"
               onClick={() => handlePromptChipClick(chip.text)}
-              className="shrink-0 px-3 py-1.5 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-2)] text-xs sm:text-sm font-semibold text-[var(--text)] border border-[var(--divider)] shadow-2xs transition-all active:scale-95 whitespace-nowrap flex items-center gap-2 cursor-pointer"
+              className="shrink-0 h-8 px-3 rounded-full bg-[var(--surface-solid)] hover:bg-[var(--surface-2)] text-[12px] font-medium text-[var(--text)] border border-[var(--divider)] transition-colors active:scale-[0.98] whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
             >
-              <div
-                className="w-5 h-5 rounded-lg flex items-center justify-center shrink-0 text-white"
-                style={{
-                  background: token.gradient,
-                  boxShadow: `inset 0 1px 1px rgba(255,255,255,0.4), 0 2px 4px ${token.glow}`,
-                }}
-              >
-                <IconComp className="w-3 h-3 text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)]" />
-              </div>
+              <IconComp className="w-3.5 h-3.5 stroke-[1.75] text-[var(--text-3)] shrink-0" />
               <span>{chip.label}</span>
             </button>
           );
@@ -465,32 +456,32 @@ export const ChatView: React.FC = () => {
       </div>
 
       {/* 4. CRISIS NOTE: (hidden when keyboard open via .crisis-note) */}
-      <p className="crisis-note shrink-0 text-xs text-center text-[var(--text-2)] py-1.5 opacity-80 bg-[var(--bg)] font-normal">
+      <p className="crisis-note shrink-0 text-[11px] text-center text-[var(--text-3)] py-1 bg-[var(--bg)] font-normal">
         В кризисной ситуации Сова предложит связаться со специалистом
       </p>
 
-      {/* 5. INPUT BAR - Telegram Style */}
+      {/* 5. INPUT BAR - Clean modern capsule composer */}
       <form
         onSubmit={handleSend}
-        className={`shrink-0 flex items-center gap-2 px-3 py-2 bg-[var(--surface)] border-t border-[var(--divider)] backdrop-blur-md transition-all ${
+        className={`shrink-0 flex items-center gap-2 px-3 pt-2 bg-[var(--surface-solid)] border-t border-[var(--divider)] transition-colors ${
           isInputFocused
-            ? 'pb-2.5 shadow-md'
-            : 'pb-[max(10px,calc(env(safe-area-inset-bottom,0px)+8px))]'
+            ? 'pb-2.5'
+            : 'pb-[max(12px,calc(env(safe-area-inset-bottom,0px)+8px))]'
         }`}
       >
         {supportsSpeechRecognition && (
           <button
             type="button"
             onClick={toggleRecording}
-            className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all cursor-pointer ${
+            className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
               isRecording
-                ? 'bg-rose-500 text-white animate-pulse'
+                ? 'bg-[var(--accent)] text-white'
                 : 'bg-[var(--surface-2)] text-[var(--text-2)] hover:text-[var(--text)] active:scale-95'
             }`}
             title={isRecording ? 'Остановить запись' : 'Голосовой ввод'}
             aria-label={isRecording ? 'Остановить голосовой ввод' : 'Голосовой ввод'}
           >
-            {isRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+            {isRecording ? <MicOff className="w-4 h-4 stroke-[1.75]" /> : <Mic className="w-4 h-4 stroke-[1.75]" />}
           </button>
         )}
 
@@ -513,17 +504,17 @@ export const ChatView: React.FC = () => {
               }
             }, 200);
           }}
-          placeholder={owlMode === 'solo' ? "Напишите сообщение Сове..." : "Напишите сообщение партнёру..."}
-          className="flex-1 bg-[var(--surface-2)] px-3.5 py-2.5 text-base sm:text-[15px] font-normal rounded-xl text-[var(--text)] placeholder:text-[var(--text-2)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] border border-transparent focus:border-[var(--accent)]/30 transition-all"
+          placeholder={owlMode === 'solo' ? 'Напишите Сове...' : `Напишите ${partnerDisplayName}...`}
+          className="flex-1 bg-[var(--surface-2)] px-4 h-10 text-[15px] font-normal rounded-full text-[var(--text)] placeholder:text-[var(--text-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 border border-[var(--divider)] focus:border-[var(--accent)]/40 transition-colors"
         />
 
         <button
           type="submit"
           disabled={!inputMessage.trim() || (owlMode === 'solo' && isAITyping) || (owlMode === 'together' && !isPaired)}
-          className="w-11 h-11 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white flex items-center justify-center shrink-0 disabled:opacity-30 transition-all shadow-sm active:scale-95 cursor-pointer"
+          className="w-10 h-10 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white flex items-center justify-center shrink-0 disabled:opacity-35 transition-colors active:scale-95 cursor-pointer"
           title="Отправить"
         >
-          <Send className="w-4 h-4 fill-white" />
+          <Send className="w-4 h-4 stroke-[2]" />
         </button>
       </form>
 

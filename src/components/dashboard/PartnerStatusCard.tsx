@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, UserPlus, CalendarHeart, Heart, Sparkles, Battery } from 'lucide-react';
+import { ChevronRight, UserPlus, CalendarHeart, Heart, Sparkles, Battery, Flame } from 'lucide-react';
 import { ColoredAvatar } from '../ColoredIcon.tsx';
 import {
   getBatteryTier,
@@ -191,7 +191,7 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
       <section
         id="block-1-partner-status-empty"
         onClick={onGoToProfile}
-        className="p-4 sm:p-5 rounded-[28px] bg-[var(--surface-solid)] border border-dashed border-[var(--divider)] shadow-xs flex items-center justify-between gap-3 transition-all hover:border-[var(--accent)]/50 hover:shadow-md cursor-pointer group select-none"
+        className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-dashed border-[var(--divider)] shadow-[var(--card-shadow)] flex items-center justify-between gap-3 transition-all hover:border-[var(--accent)]/50 hover:shadow-[var(--card-shadow-hover)] cursor-pointer group select-none"
       >
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-12 h-12 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center shrink-0">
@@ -243,7 +243,7 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
     <section
       id="block-1-partner-status"
       onClick={onOpenDetails}
-      className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] hover:border-[var(--accent)]/35 flex flex-col gap-3 transition-all cursor-pointer group select-none relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col gap-3 transition-all cursor-pointer group select-none relative overflow-hidden"
     >
       {/* Row 1: Header with Avatars, Names, Online Status and Chevron */}
       <div className="flex items-center justify-between gap-3 w-full z-10">
@@ -328,19 +328,19 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
         {/* Right Action: Chevron and Streak */}
         <div className="flex items-center gap-2 shrink-0 z-10">
           {streakDaysCount > 0 && (
-            <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFF4DC] dark:bg-amber-950/45 text-amber-700 dark:text-amber-300 font-black text-xs border border-amber-300/80 dark:border-amber-500/35 shadow-2xs">
-              <span className="animate-pulse">🔥</span>
+            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--text)] font-semibold text-[12px] tabular-nums border border-[var(--divider)]">
+              <Flame className="w-3.5 h-3.5 text-[var(--accent)] stroke-[2]" aria-hidden="true" />
               <span>{streakDaysCount} дн.</span>
             </div>
           )}
-          <div className="w-8 h-8 rounded-full bg-[var(--surface-2)] text-[var(--text-3)] group-hover:text-white group-hover:bg-[var(--accent)] flex items-center justify-center transition-all shadow-2xs">
-            <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+          <div className="w-8 h-8 rounded-full bg-[var(--surface-2)] text-[var(--text-3)] group-hover:text-[var(--text)] group-hover:bg-[var(--surface-hover)] flex items-center justify-center transition-colors">
+            <ChevronRight className="w-4 h-4 stroke-[1.75]" />
           </div>
         </div>
       </div>
 
-      {/* Row 2: Tactile Status Chips for Mobile First (Never Collides) */}
-      <div className="flex items-center gap-2 flex-wrap z-10 pt-1">
+      {/* Row 2: Tactile Status Chips */}
+      <div className="flex items-center gap-2 flex-wrap z-10 pt-0.5">
         {onOpenMyStatus && (
           <button
             type="button"
@@ -348,11 +348,11 @@ export const PartnerStatusCard: React.FC<PartnerStatusCardProps> = ({
               e.stopPropagation();
               onOpenMyStatus();
             }}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)] bg-[var(--surface-2)] hover:bg-[var(--surface-3)] px-3 py-1.5 rounded-full border border-[var(--divider)] transition-all cursor-pointer active:scale-95 shadow-2xs"
+            className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--text)] bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] px-3 py-1.5 rounded-[10px] border border-[var(--divider)] transition-colors cursor-pointer active:scale-[0.98]"
             title="Указать мой заряд и настроение"
           >
-            <span>{myEnergy !== undefined ? myBatteryTier?.icon : '🔋'}</span>
-            <span>{myEnergy !== undefined ? `Мой заряд: ${myEnergy}%` : 'Указать мой заряд'}</span>
+            <Battery className="w-3.5 h-3.5 text-[var(--text-2)] stroke-[1.75]" aria-hidden="true" />
+            <span className="tabular-nums">{myEnergy !== undefined ? `Мой заряд: ${myEnergy}%` : 'Указать мой заряд'}</span>
           </button>
         )}
 

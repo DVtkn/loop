@@ -367,9 +367,55 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ setActiveTab }) =>
     };
   }, [isPaired, handleQuickHug, partnerName]);
 
+  const todayLabel = useMemo(() => {
+    try {
+      const formatted = new Intl.DateTimeFormat('ru-RU', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+      }).format(new Date());
+      return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    } catch {
+      return 'Сегодня';
+    }
+  }, []);
+
   return (
     <PageLayout hideHeader>
       <div className="space-y-4 sm:space-y-5 pb-8 sm:pb-12">
+        {/* 0. Crisp Editorial Day Header */}
+        <div className="flex items-end justify-between gap-3 pt-1">
+          <div>
+            <p className="text-[12px] font-medium text-[var(--text-3)] leading-none">
+              {todayLabel}
+            </p>
+            <h1 className="text-[24px] sm:text-[28px] font-semibold text-[var(--text)] mt-1 leading-tight">
+              Сегодня
+            </h1>
+          </div>
+
+          {hasCompatibilityData && (
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic('selection');
+                setUsSubTab('passport');
+                setActiveTab('us');
+              }}
+              className="h-9 px-3.5 rounded-full bg-[var(--surface-solid)] hover:bg-[var(--surface-2)] border border-[var(--divider)] shadow-[var(--card-shadow)] flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+              title="Открыть паспорт совместимости"
+            >
+              <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+              <span className="text-[13px] font-semibold text-[var(--text)] tabular-nums">
+                {compatibilityPercent}%
+              </span>
+              <span className="text-[12px] text-[var(--text-3)] hidden sm:inline">
+                гармония
+              </span>
+            </button>
+          )}
+        </div>
+
         {/* 1. Зона 1: Партнёр и мгновенная связь */}
         <PartnerStatusCard
           isPaired={isPaired}

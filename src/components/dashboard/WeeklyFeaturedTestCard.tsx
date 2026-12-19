@@ -70,7 +70,7 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
     <section
       id="block-weekly-featured-test"
       onClick={handleClick}
-      className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-2)]/40 flex flex-col gap-3.5 transition-colors cursor-pointer group select-none"
+      className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none"
     >
       {/* Header Meta */}
       <div className="flex items-center justify-between">
@@ -161,7 +161,13 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
 
       {/* Bottom CTA Button */}
       <div className="pt-0.5">
-        <div className="w-full py-2.5 px-3.5 rounded-[10px] bg-[var(--surface-2)] group-hover:bg-[var(--surface-hover)] text-[var(--text)] font-medium text-[13px] flex items-center justify-between border border-[var(--divider)] transition-colors">
+        <div
+          className={`w-full py-2.5 px-4 rounded-[12px] font-medium text-[13px] flex items-center justify-between transition-colors ${
+            partnerDone && !myDone
+              ? 'bg-[var(--accent)] group-hover:bg-[var(--accent-hover)] text-white'
+              : 'bg-[var(--surface-2)] group-hover:bg-[var(--surface-hover)] text-[var(--text)] border border-[var(--divider)]'
+          }`}
+        >
           <span>
             {bothDone
               ? 'Открыть радар совместимости'
@@ -169,7 +175,11 @@ export const WeeklyFeaturedTestCard: React.FC<WeeklyFeaturedTestCardProps> = ({
               ? 'Пройти тест'
               : `Напомнить ${partnerName}`}
           </span>
-          <ChevronRight className="w-4 h-4 stroke-[1.5] text-[var(--text-3)]" />
+          <ChevronRight
+            className={`w-4 h-4 stroke-[1.75] ${
+              partnerDone && !myDone ? 'text-white/90' : 'text-[var(--text-3)]'
+            }`}
+          />
         </div>
       </div>
     </section>

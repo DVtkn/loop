@@ -13,6 +13,7 @@ import {
   Sun,
   Moon,
   ChevronRight,
+  Award,
 } from 'lucide-react';
 import { NavigationTab } from '../types';
 import { useCouple } from '../context/CoupleContext';
@@ -31,6 +32,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   activeTab,
   setActiveTab,
   onTabChange,
+  onOpenAchievements,
   variant = 'both',
 }) => {
   const {
@@ -43,6 +45,8 @@ export const Navigation: React.FC<NavigationProps> = ({
     currentUser,
     incomingRequests,
     unreadChatCount,
+    coupleXP,
+    coupleLevelInfo,
   } = useCouple();
 
   const handleTabClick = (tab: NavigationTab) => {
@@ -189,8 +193,27 @@ export const Navigation: React.FC<NavigationProps> = ({
             </nav>
           </div>
 
-          {/* Sidebar Footer: Clickable Couple Profile & Settings */}
-          <div className="p-3 border-t border-[var(--divider)]">
+          {/* Sidebar Footer: Level/XP + Clickable Couple Profile */}
+          <div className="p-3 border-t border-[var(--divider)] space-y-2">
+            {onOpenAchievements && (
+              <button
+                type="button"
+                onClick={onOpenAchievements}
+                className="w-full px-3 py-2 rounded-xl bg-[var(--surface-2)]/70 hover:bg-[var(--surface-hover)] flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                title={`Уровень ${coupleLevelInfo.level}: ${coupleLevelInfo.levelName}`}
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <Award className="w-4 h-4 stroke-[1.75] text-[var(--accent)] shrink-0" />
+                  <span className="text-[12px] font-medium text-[var(--text)] truncate">
+                    Уровень {coupleLevelInfo.level}
+                  </span>
+                </div>
+                <span className="text-[11px] font-semibold tabular-nums text-[var(--text-2)] shrink-0">
+                  {coupleXP} XP
+                </span>
+              </button>
+            )}
+
             <button
               type="button"
               id="desktop-nav-profile"

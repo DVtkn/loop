@@ -105,7 +105,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({ onAction }) => {
         triggerHaptic('selection');
         onAction(feature.action);
       }}
-      className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:bg-[var(--surface-2)]/40 flex flex-col justify-between gap-3.5 transition-colors cursor-pointer group select-none"
+      className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3.5 transition-all cursor-pointer group select-none"
     >
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">

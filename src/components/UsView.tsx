@@ -124,60 +124,56 @@ export const UsView: React.FC = () => {
       <div className="space-y-6 pb-6">
         
         {/* TOP 3-SEGMENTED SWITCHER: Паспорт | Испытания | Моменты */}
-        <div className="bg-[var(--surface-2)] p-1 rounded-xl flex items-center gap-1 border border-[var(--divider)] select-none">
-          <button
-            type="button"
-            onClick={() => handleSegmentChange('passport')}
-            className={`flex-1 py-2 px-3 rounded-lg text-[13px] transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
-              activeSubTab === 'passport'
-                ? 'bg-[var(--surface-solid)] text-[var(--text)] font-medium border border-[var(--divider)]'
-                : 'text-[var(--text-2)] hover:text-[var(--text)] font-normal border border-transparent'
-            }`}
-          >
-            <Heart className="w-4 h-4 stroke-[1.5]" />
-            <span>Паспорт</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSegmentChange('challenges')}
-            className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-              activeSubTab === 'challenges'
-                ? 'bg-[var(--surface-solid)] text-[var(--accent)] shadow-xs border border-[var(--accent)]/15 scale-102'
-                : 'text-[var(--text-2)] hover:text-[var(--text)]'
-            }`}
-          >
-            <Flame className="w-3.5 h-3.5" />
-            <span>Испытания</span>
-            {challenges.length > 0 && (
-              <span className={`text-[10px] font-black px-1.5 py-0.2 rounded-full ${
-                activeSubTab === 'challenges' ? 'bg-[var(--accent)] text-white' : 'bg-[var(--surface-3)] text-[var(--text-2)]'
-              }`}>
-                {myCompletedChallenges}/{challenges.length}
-              </span>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSegmentChange('moments')}
-            className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-              activeSubTab === 'moments'
-                ? 'bg-[var(--surface-solid)] text-[var(--accent)] shadow-xs border border-[var(--accent)]/15 scale-102'
-                : 'text-[var(--text-2)] hover:text-[var(--text)]'
-            }`}
-          >
-            <Camera className="w-3.5 h-3.5" />
-            <span>Моменты</span>
-          </button>
+        <div className="bg-[var(--surface-2)] p-1 rounded-[14px] grid grid-cols-3 gap-1 border border-[var(--divider)] select-none">
+          {[
+            { id: 'passport' as const, label: 'Паспорт', icon: Heart },
+            { id: 'challenges' as const, label: 'Испытания', icon: Flame, count: challenges.length > 0 ? `${myCompletedChallenges}/${challenges.length}` : undefined },
+            { id: 'moments' as const, label: 'Моменты', icon: Camera },
+          ].map((tab) => {
+            const active = activeSubTab === tab.id;
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleSegmentChange(tab.id)}
+                className={`relative h-9 px-2.5 rounded-[10px] text-[13px] transition-colors cursor-pointer flex items-center justify-center gap-1.5 z-10 ${
+                  active
+                    ? 'text-[var(--text)] font-semibold'
+                    : 'text-[var(--text-2)] hover:text-[var(--text)] font-medium'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="us-segment-pill"
+                    transition={{ type: 'spring', stiffness: 440, damping: 34 }}
+                    className="absolute inset-0 rounded-[10px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] -z-10"
+                  />
+                )}
+                <Icon className={`w-4 h-4 stroke-[1.75] shrink-0 ${active ? 'text-[var(--accent)]' : 'text-[var(--text-3)]'}`} />
+                <span className="truncate">{tab.label}</span>
+                {tab.count && (
+                  <span
+                    className={`text-[11px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full leading-none hidden sm:inline ${
+                      active ? 'bg-[var(--surface-blush)] text-[var(--accent)]' : 'bg-[var(--surface-3)] text-[var(--text-2)]'
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* ============================================================ */}
         {/* TAB 1: ПАСПОРТ (СТАЖ + КРАТКИЙ СКОР СОВМЕСТИМОСТИ + КАРТОЧКИ) */}
         {/* ============================================================ */}
         {activeSubTab === 'passport' && (
-          <div className="space-y-5">
+          <div className="space-y-4 sm:space-y-5">
             
             {/* 1. Core Editorial Hero: Days together & Couple presence */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-5">
+            <div className="p-5 sm:p-6 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] space-y-5">
 
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
@@ -255,13 +251,13 @@ export const UsView: React.FC = () => {
             </div>
 
             {/* 2. Couple Discovery Tests */}
-            <div className="p-5 sm:p-6 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-4 shadow-[var(--card-shadow)] relative overflow-hidden">
+            <div className="p-5 sm:p-6 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] space-y-4 shadow-[var(--card-shadow)] relative overflow-hidden">
 
               <div className="flex items-start justify-between gap-3 relative z-10">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-2xl bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center shrink-0">
-                      <Heart className="w-5 h-5" />
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-[12px] bg-[var(--surface-blush)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                      <Heart className="w-[18px] h-[18px] stroke-[1.75]" />
                     </div>
                     <div>
                       <h3 className="text-base font-bold text-[var(--text)]">
@@ -320,8 +316,8 @@ export const UsView: React.FC = () => {
               </div>
 
               <div className="pt-2 border-t border-[var(--divider)] flex items-center justify-between gap-3 flex-wrap relative z-10">
-                <span className="text-xs font-medium text-[var(--text-3)]">
-                  {testsCompleted === tests.length ? 'Все исследования пройдены 🎉' : `Осталось пройти: ${tests.length - testsCompleted}`}
+                <span className="text-[12px] font-normal text-[var(--text-3)]">
+                  {testsCompleted === tests.length ? 'Все тесты пройдены' : `Осталось пройти: ${tests.length - testsCompleted}`}
                 </span>
 
                 <div className="flex items-center gap-2">
@@ -331,9 +327,9 @@ export const UsView: React.FC = () => {
                       triggerHaptic('selection');
                       setActiveTab('report');
                     }}
-                    className="text-xs font-bold text-[var(--text-2)] hover:text-[var(--text)] px-3 py-2 rounded-xl hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
+                    className="text-[13px] font-medium text-[var(--text-2)] hover:text-[var(--text)] px-3 py-2 rounded-[10px] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                   >
-                    Аналитика союза →
+                    Аналитика союза
                   </button>
                   <button
                     type="button"
@@ -341,17 +337,17 @@ export const UsView: React.FC = () => {
                       triggerHaptic('selection');
                       setActiveTab('tests');
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-black hover:bg-[var(--accent-hover)] active:scale-95 transition-all cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-[var(--accent)] text-white text-[13px] font-medium hover:bg-[var(--accent-hover)] active:scale-[0.98] transition-colors cursor-pointer"
                   >
                     <span>Исследовать</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
+                    <ChevronRight className="w-4 h-4 stroke-[1.75]" />
                   </button>
                 </div>
               </div>
             </div>
 
             {/* 3. Bento Hub: Главные пространства пары сразу на виду */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Card A: Книга заботы */}
               <button
                 type="button"
@@ -359,29 +355,29 @@ export const UsView: React.FC = () => {
                   triggerHaptic('selection');
                   setActiveTab('care');
                 }}
-                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] relative overflow-hidden"
+                className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group"
               >
-                <div className="flex items-start justify-between gap-3 w-full relative z-10">
+                <div className="flex items-start justify-between gap-3 w-full">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 flex items-center justify-center shrink-0">
-                      <Gift className="w-5 h-5" aria-hidden="true" />
+                    <div className="w-10 h-10 rounded-[12px] bg-[var(--surface-2)] text-[var(--text-2)] flex items-center justify-center shrink-0">
+                      <Gift className="w-[18px] h-[18px] stroke-[1.75]" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-bold text-[var(--text)] leading-tight">
+                      <div className="text-[14px] font-semibold text-[var(--text)] leading-tight">
                         Книга заботы
                       </div>
-                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-normal">
+                      <div className="text-[12px] text-[var(--text-2)] mt-0.5 font-normal">
                         Цветы, хотелки и вишлист
                       </div>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 stroke-[1.75] text-[var(--text-3)] group-hover:text-[var(--text)] transition-colors shrink-0" />
                 </div>
-                <div className="w-full pt-2 border-t border-[var(--divider)] flex items-center justify-between text-xs text-[var(--text-2)] relative z-10">
-                  <span className="font-medium text-[var(--text-2)] bg-[var(--surface-2)] px-2 py-0.5 rounded-lg text-[11px] truncate max-w-[140px]">
+                <div className="w-full pt-2.5 border-t border-[var(--divider)] flex items-center justify-between text-[12px] text-[var(--text-2)]">
+                  <span className="font-medium text-[var(--text-2)] bg-[var(--surface-2)] px-2.5 py-0.5 rounded-[8px] text-[11px] truncate max-w-[150px]">
                     {partnerFlowers.length > 0 ? partnerFlowers[0] : 'Цветы партнёра'}
                   </span>
-                  <span className="text-[11px] font-medium text-[var(--text-3)] shrink-0">
+                  <span className="text-[11px] font-medium text-[var(--text-3)] tabular-nums shrink-0">
                     {smallCravings.length} · {wishlist.length}
                   </span>
                 </div>
@@ -394,26 +390,26 @@ export const UsView: React.FC = () => {
                   triggerHaptic('selection');
                   setActiveTab('deeptalk');
                 }}
-                className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--divider)] hover:border-[var(--accent)]/40 flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] relative overflow-hidden"
+                className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between gap-3 transition-all cursor-pointer text-left group"
               >
-                <div className="flex items-start justify-between gap-3 w-full relative z-10">
+                <div className="flex items-start justify-between gap-3 w-full">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-violet-500/14 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400 flex items-center justify-center shrink-0">
-                      <MessageCircle className="w-5 h-5" aria-hidden="true" />
+                    <div className="w-10 h-10 rounded-[12px] bg-[var(--surface-2)] text-[var(--text-2)] flex items-center justify-center shrink-0">
+                      <MessageCircle className="w-[18px] h-[18px] stroke-[1.75]" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-bold text-[var(--text)] leading-tight">
+                      <div className="text-[14px] font-semibold text-[var(--text)] leading-tight">
                         Вопросы для двоих
                       </div>
-                      <div className="text-xs text-[var(--text-2)] mt-0.5 font-normal">
+                      <div className="text-[12px] text-[var(--text-2)] mt-0.5 font-normal">
                         Глубокие темы для вечера
                       </div>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 stroke-[1.75] text-[var(--text-3)] group-hover:text-[var(--text)] transition-colors shrink-0" />
                 </div>
-                <div className="w-full pt-2 border-t border-[var(--divider)] relative z-10">
-                  <p className="text-[11px] text-[var(--text-2)] italic line-clamp-1">
+                <div className="w-full pt-2.5 border-t border-[var(--divider)]">
+                  <p className="text-[12px] text-[var(--text-2)] line-clamp-1">
                     {deepTalkTeaser ? `«${deepTalkTeaser.question}»` : 'Подборка вопросов для разговора'}
                   </p>
                 </div>
@@ -438,7 +434,7 @@ export const UsView: React.FC = () => {
           <div className="space-y-4">
             
             {/* Week Progress Hero Banner */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-4">
+            <div className="p-5 sm:p-6 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] space-y-4">
 
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">

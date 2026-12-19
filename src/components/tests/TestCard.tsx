@@ -73,66 +73,67 @@ export const TestCard: React.FC<TestCardProps> = ({ test, onClick = () => {}, st
   return (
     <div
       onClick={onClick}
-      className="p-4 sm:p-5 rounded-3xl bg-[var(--surface-solid)] border border-[var(--card-border)] hover:border-[var(--accent)]/50 transition-all cursor-pointer group space-y-3 shadow-[var(--card-shadow)] hover:shadow-md"
+      className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all cursor-pointer group space-y-3"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1 min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-black text-[var(--accent)]">
-              {meta.categoryIcon} {meta.categoryLabel}
+          <div className="flex items-center gap-2 text-[12px] text-[var(--text-3)]">
+            <span className="font-medium text-[var(--text-2)]">
+              {meta.categoryLabel}
             </span>
-            <span className="text-[11px] text-[var(--text-3)]">•</span>
-            <span className="text-[11px] text-[var(--text-2)] font-semibold">
+            <span>·</span>
+            <span className="tabular-nums">
               {meta.estimatedMinutes} мин
             </span>
           </div>
 
-          <h4 className="text-base font-black text-[var(--text)] group-hover:text-[var(--accent)] transition-colors leading-snug">
+          <h4 className="text-[15px] sm:text-base font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors leading-snug">
             {meta.emotionalTitle}
           </h4>
 
-          <div className="text-xs text-[var(--text-2)] font-medium">{meta.tagline}</div>
+          <div className="text-[12px] text-[var(--text-2)] font-normal">{meta.tagline}</div>
         </div>
 
         {/* Status Badge */}
         <div className="shrink-0 text-right">
           {activeStatus.state === 'BOTH_DONE' ? (
-            <div className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-black flex items-center gap-1 border border-emerald-500/25 shadow-2xs">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+            <div className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[11px] font-medium flex items-center gap-1 border border-emerald-500/20">
+              <CheckCircle2 className="w-3.5 h-3.5 stroke-[2]" />
               <span>{activeStatus.label}</span>
             </div>
           ) : activeStatus.state === 'WAITING_PARTNER' ? (
-            <div className="px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold border border-amber-500/25 shadow-2xs">
+            <div className="px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--text-2)] text-[11px] font-medium border border-[var(--divider)]">
               {activeStatus.label}
             </div>
           ) : activeStatus.state === 'PARTNER_READY' ? (
-            <div className="px-3 py-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[11px] font-black border border-rose-500/25 shadow-2xs animate-pulse">
-              {activeStatus.label}
+            <div className="px-2.5 py-1 rounded-full bg-[var(--surface-blush)] text-[var(--accent)] text-[11px] font-semibold border border-[var(--surface-blush-border)] flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+              <span>{activeStatus.label}</span>
             </div>
           ) : (
-            <div className="text-[11px] text-[var(--text-3)] font-semibold bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--divider)]">
+            <div className="text-[11px] text-[var(--text-3)] font-medium bg-[var(--surface-2)] px-2.5 py-1 rounded-full">
               {activeStatus.label}
             </div>
           )}
         </div>
       </div>
 
-      <p className="text-xs text-[var(--text-2)] leading-relaxed font-normal">
+      <p className="text-[13px] text-[var(--text-2)] leading-relaxed font-normal">
         {meta.discoveryText}
       </p>
 
-      <div className="pt-2.5 border-t border-[var(--divider)] flex items-center justify-between text-xs">
-        <span className="text-[11px] text-[var(--text-3)] font-medium">{activeStatus.sublabel}</span>
+      <div className="pt-2.5 border-t border-[var(--divider)] flex items-center justify-between text-[12px]">
+        <span className="text-[var(--text-3)] font-normal">{activeStatus.sublabel}</span>
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
             onClick();
           }}
-          className="font-black text-[var(--accent)] hover:opacity-85 flex items-center gap-1 cursor-pointer"
+          className="font-medium text-[var(--accent)] hover:opacity-80 flex items-center gap-1 cursor-pointer"
         >
           <span>{activeStatus.actionText.replace(/\s*→\s*$/, '')}</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" />
         </button>
       </div>
     </div>

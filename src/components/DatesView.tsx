@@ -420,21 +420,19 @@ export const DatesView: React.FC = () => {
   return (
     <PageLayout title="Свидания" hideHeader>
       <div className="w-full space-y-5 pb-12 animate-fadeIn">
-        {/* Top Header & XP Indicator */}
-        <header className="flex items-end justify-between pt-2">
+        {/* Top Header */}
+        <header className="flex items-end justify-between pt-1">
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
-                Свидания
-              </h1>
-            </div>
-            <p className="text-xs sm:text-sm text-[var(--text-2)] mt-0.5">
-              Идеи, приглашения и любимые места
+            <p className="text-[12px] font-medium text-[var(--text-3)] leading-none">
+              Идеи и планы
             </p>
+            <h1 className="text-[24px] sm:text-[28px] font-semibold text-[var(--text)] mt-1 leading-tight">
+              Свидания
+            </h1>
           </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 shrink-0">
-            <Award className="w-4 h-4" />
-            <span className="text-xs font-extrabold">{coupleXP} XP</span>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] text-[var(--text)] shrink-0">
+            <Award className="w-3.5 h-3.5 text-[var(--accent)] stroke-[1.75]" />
+            <span className="text-[12px] font-semibold tabular-nums">{coupleXP} XP</span>
           </div>
         </header>
 
@@ -446,7 +444,7 @@ export const DatesView: React.FC = () => {
           <div className="space-y-4">
             {/* 1. HERO CARD: Любовный билет или Запланировать свидание */}
             {activeInvite ? (
-              <article className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-3">
+              <article className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] space-y-3">
                 <div className="flex items-center justify-between gap-2 border-b border-[var(--divider)] pb-3">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className="w-8 h-8 rounded-lg bg-[var(--surface-2)] text-[var(--text-2)] flex items-center justify-center shrink-0">
@@ -529,7 +527,7 @@ export const DatesView: React.FC = () => {
                 </div>
               </article>
             ) : (
-              <article className="p-5 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)]">
+              <article className="p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)]">
                 <div className="space-y-2">
                   <div className="text-[12px] font-medium text-[var(--text-3)]">
                     Время для двоих
@@ -692,10 +690,10 @@ export const DatesView: React.FC = () => {
 
             {/* 4. БЕНТО-КОЛЛЕКЦИИ: 4 формата свиданий */}
             <section className="space-y-2.5 pt-1">
-              <h3 className="text-sm font-extrabold text-[var(--text)] tracking-tight">
-                Коллекции форматов свиданий
+              <h3 className="text-[14px] font-semibold text-[var(--text)]">
+                Форматы свиданий
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {DATE_COLLECTIONS.map((c) => (
                   <article
                     key={c.id}
@@ -704,22 +702,22 @@ export const DatesView: React.FC = () => {
                       setInviteNote(c.presetText);
                       setShowInviteModal(true);
                     }}
-                    className={`p-4 rounded-[24px] ${c.bgGradient} border ${c.border} shadow-2xs hover:shadow-xs transition-all cursor-pointer group flex flex-col justify-between space-y-2`}
+                    className={`p-4 sm:p-5 rounded-[20px] ${c.bgGradient} border ${c.border} shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all cursor-pointer group flex flex-col justify-between space-y-2.5`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-2xl p-2 rounded-2xl bg-[var(--surface-solid)] shadow-2xs border border-[var(--divider)]">
+                      <span className="w-10 h-10 rounded-[12px] bg-[var(--surface-2)] flex items-center justify-center text-lg">
                         {c.emoji}
                       </span>
-                      <span className="text-[10px] font-bold text-[var(--text-3)] group-hover:text-[var(--accent)] transition-colors flex items-center gap-0.5">
+                      <span className="text-[12px] font-medium text-[var(--text-3)] group-hover:text-[var(--accent)] transition-colors flex items-center gap-0.5">
                         <span>Выбрать</span>
-                        <span>→</span>
+                        <ChevronRight className="w-3.5 h-3.5 stroke-[1.75]" />
                       </span>
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                      <h4 className="text-[14px] font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                         {c.title}
                       </h4>
-                      <p className="text-xs text-[var(--text-2)] mt-0.5 leading-relaxed">
+                      <p className="text-[12px] text-[var(--text-2)] mt-1 leading-relaxed">
                         {c.subtitle}
                       </p>
                     </div>
@@ -730,17 +728,17 @@ export const DatesView: React.FC = () => {
 
             {/* 5. БЫСТРЫЙ ДОСТУП К ИГРАМ & РУЛЕТКЕ БЫТА */}
             <section className="space-y-2.5 pt-1">
-              <h3 className="text-sm font-extrabold text-[var(--text)] tracking-tight">
+              <h3 className="text-[14px] font-semibold text-[var(--text)]">
                 Игры для двоих и честный быт
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <article
                   onClick={() => {
                     triggerHaptic('selection');
                     setSelectedGame('household_roulette');
                     setSubTab('games');
                   }}
-                  className="p-4 rounded-[24px] bg-[var(--surface-solid)] border border-[var(--card-border)] shadow-xs hover:border-[var(--accent)]/40 transition-all cursor-pointer group flex items-center justify-between gap-3"
+                  className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all cursor-pointer group flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0 text-xl group-hover:scale-105 transition-transform">

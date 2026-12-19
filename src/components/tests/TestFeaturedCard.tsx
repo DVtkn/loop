@@ -15,7 +15,7 @@ export const TestFeaturedCard: React.FC<TestFeaturedCardProps> = ({
   const meta = getTestMeta(featuredTest);
 
   return (
-    <div className="p-5 sm:p-6 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-4">
+    <div className="p-5 sm:p-6 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1 min-w-0">
           <div className="text-[12px] font-medium text-[var(--text-3)]">

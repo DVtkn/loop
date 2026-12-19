@@ -246,35 +246,35 @@ export const HugButtonWithMenu: React.FC<HugButtonWithMenuProps> = ({
           dismissLongPressHint();
           triggerHaptic('light');
         }}
-        className={`w-full py-4 sm:py-4.5 px-6 rounded-full flex items-center justify-between gap-4 cursor-pointer relative overflow-hidden transition-all duration-300 select-none ${
-          quickHugSent ? 'bg-emerald-600 text-white shadow-md' : 'hug-btn-primary'
+        className={`w-full py-3.5 sm:py-4 px-5 rounded-[18px] flex items-center justify-between gap-4 cursor-pointer relative overflow-hidden transition-all duration-200 select-none ${
+          quickHugSent ? 'bg-emerald-600 text-white shadow-sm' : 'hug-btn-primary'
         }`}
-        title="Тап — обнять. Удержание (~380мс) или три точки — выбор знака внимания"
+        title="Тап — обнять. Удержание или меню справа — выбор знака внимания"
       >
-        <div className="flex items-center gap-3 relative z-10 min-w-0">
+        <div className="flex items-center gap-3.5 relative z-10 min-w-0">
           <div
-            className={`w-10 h-10 rounded-full flex items-center justify-center shadow-inner shrink-0 text-white transition-all ${
-              quickHugSent ? 'bg-white/25' : 'bg-white/20 animate-heartbeat'
+            className={`w-10 h-10 rounded-[12px] flex items-center justify-center shrink-0 text-white transition-colors ${
+              quickHugSent ? 'bg-white/20' : 'bg-white/18'
             }`}
           >
             {quickHugSent ? <CheckCircle2 className="w-5 h-5 text-white" /> : <Heart className="w-5 h-5 fill-white text-white" />}
           </div>
           <div className="text-left min-w-0">
-            <div className="text-base font-bold tracking-tight text-white leading-tight truncate">
-              {quickHugSent ? 'Объятие доставлено!' : `Обнять ${partnerName}`}
+            <div className="text-[15px] sm:text-base font-semibold text-white leading-tight truncate">
+              {quickHugSent ? 'Объятие доставлено' : `Обнять ${partnerName}`}
             </div>
-            <div className="text-xs font-medium text-white/80 leading-tight mt-0.5 truncate">
+            <div className="text-[12px] font-normal text-white/80 leading-tight mt-0.5 truncate">
               {quickHugSent
-                ? 'Партнёр чувствует ваше тепло ❤️'
-                : 'Мгновенное нежное касание'}
+                ? 'Партнёр получил ваше касание'
+                : 'Нажмите для касания · зажмите для выбора знака'}
             </div>
           </div>
         </div>
 
         {quickHugSent ? (
-          <div className="relative z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-xs text-white text-xs font-bold shrink-0">
+          <div className="relative z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-white/20 text-white text-[12px] font-medium shrink-0">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Доставлено</span>
+            <span>Отправлено</span>
           </div>
         ) : (
           <div
@@ -301,9 +301,9 @@ export const HugButtonWithMenu: React.FC<HugButtonWithMenuProps> = ({
                 setShowRadialMenu(true);
               }
             }}
-            className="relative z-20 flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 hover:bg-white/30 active:scale-90 text-white transition-all cursor-pointer shrink-0 backdrop-blur-xs shadow-2xs group/more"
+            className="relative z-20 flex items-center justify-center w-9 h-9 rounded-[11px] bg-white/18 hover:bg-white/28 active:scale-95 text-white transition-colors cursor-pointer shrink-0"
           >
-            <MoreHorizontal className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-white group-hover/more:scale-110 transition-transform" />
+            <MoreHorizontal className="w-4.5 h-4.5 text-white" />
           </div>
         )}
       </motion.button>

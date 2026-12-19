@@ -53,7 +53,7 @@ export const DailyHabitTracker: React.FC<DailyHabitTrackerProps> = ({
   return (
     <section
       id="block-daily-habit-tracker"
-      className="p-4 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] flex flex-col gap-3 select-none"
+      className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] flex flex-col gap-3.5 select-none"
     >
       {/* Top Header: Title & Progress Bar */}
       <div className="flex items-center justify-between gap-2">
@@ -103,10 +103,10 @@ export const DailyHabitTracker: React.FC<DailyHabitTrackerProps> = ({
                 triggerHaptic('light');
                 h.action();
               }}
-              className={`h-10 px-2.5 rounded-[10px] border text-[13px] font-medium flex items-center justify-center gap-1.5 transition-colors active:scale-[0.98] cursor-pointer ${
+              className={`h-10 px-3 rounded-[12px] border text-[13px] font-medium flex items-center justify-center gap-1.5 transition-colors active:scale-[0.98] cursor-pointer ${
                 h.done
-                  ? 'bg-[var(--surface-2)] border-[var(--divider)] text-[var(--text)]'
-                  : 'bg-transparent hover:bg-[var(--surface-2)] border-[var(--divider)] text-[var(--text-2)] hover:text-[var(--text)]'
+                  ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-400'
+                  : 'bg-[var(--surface-2)]/70 hover:bg-[var(--surface-hover)] border-[var(--divider)] text-[var(--text-2)] hover:text-[var(--text)]'
               }`}
             >
               <span className="w-4 h-4 flex items-center justify-center shrink-0">

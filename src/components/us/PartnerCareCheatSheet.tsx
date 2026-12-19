@@ -173,7 +173,7 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
   };
 
   return (
-    <section className="p-5 sm:p-6 rounded-2xl bg-[var(--surface-solid)] border border-[var(--divider)] space-y-5">
+    <section className="p-5 sm:p-6 rounded-[20px] bg-[var(--surface-solid)] border border-[var(--divider)] shadow-[var(--card-shadow)] space-y-5">
       {/* Header and Toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
@@ -235,7 +235,7 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
           return (
             <div
               key={card.key}
-              className={`p-4 rounded-2xl border flex flex-col justify-between gap-3 ${card.cardBg}`}
+              className={`p-4 rounded-[14px] border flex flex-col justify-between gap-3 ${card.cardBg}`}
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
@@ -299,9 +299,9 @@ export const PartnerCareCheatSheet: React.FC<PartnerCareCheatSheetProps> = ({
               </div>
 
               {card.tipText && (
-                <div className={`p-3 rounded-xl border space-y-0.5 ${card.tipBg}`}>
-                  <div className={`text-[11px] font-bold ${card.labelColor}`}>{card.tipTitle}</div>
-                  <p className="text-xs text-[var(--text)] leading-relaxed font-medium">{card.tipText}</p>
+                <div className={`p-3 rounded-[10px] border-l-2 border-l-[var(--accent)] border border-[var(--divider)] space-y-0.5 ${card.tipBg}`}>
+                  <div className="text-[11px] font-semibold text-[var(--accent)]">{card.tipTitle}</div>
+                  <p className="text-[12px] text-[var(--text)] leading-relaxed font-normal">{card.tipText}</p>
                 </div>
               )}
             </div>
